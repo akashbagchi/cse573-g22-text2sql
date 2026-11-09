@@ -1,0 +1,15 @@
+# Spider data is large and fetched by scripts/download_spider.py
+data/
+
+# Per-run model output
+runs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# macOS
+.DS_Store
