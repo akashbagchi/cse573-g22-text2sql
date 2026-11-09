@@ -10,8 +10,6 @@ Repository for Group 22's CSE573 Semantic Web Mining Project — Text2SQL
 uv venv --clear --python 3.12 .venv
 # macOS/Linux:
 uv pip install --python .venv/bin/python -e '.[download, dev]'
-# Windows:
-uv pip install --python .\.venv\Scripts\python.exe -e ".[download,dev]"
 ```
 
 2. Download spider dataset
