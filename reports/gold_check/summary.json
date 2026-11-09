@@ -9,8 +9,8 @@
     "ok_but_empty_result": 1616,
     "truncated": 0,
     "max_rows_returned": 18228,
-    "total_seconds": 4.1,
-    "slowest_ms": 410.3,
+    "total_seconds": 3.8,
+    "slowest_ms": 392.6,
     "slowest_id": "train_3661"
   },
   "dev": {
@@ -21,8 +21,8 @@
     "ok_but_empty_result": 49,
     "truncated": 0,
     "max_rows_returned": 20662,
-    "total_seconds": 1.3,
-    "slowest_ms": 222.5,
+    "total_seconds": 1.2,
+    "slowest_ms": 191.1,
     "slowest_id": "dev_0472"
   }
 }
