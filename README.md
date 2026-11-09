@@ -27,3 +27,19 @@ uv pip install --python .\.venv\Scripts\python.exe -e ".[download,dev]"
 .venv/bin/python -m pytest -q
 .venv/bin/python scripts/verify_gold.py
 ```
+
+#### Usage
+
+Example of how to use the sql runner:
+
+```py
+from text2sql.spider import load_examples, load_schemas, db_path
+from text2sql.sql_runner import run_query
+
+dev = load_examples("dev")          # e.id, e.db_id, e.question, e.gold_sql
+schemas = load_schemas()            # schemas["pets_1"].tables, .foreign_keys
+
+result = run_query(db_path(dev[0].db_id), some_sql)
+result.status                       # "ok", "error" or "timeout"
+result.rows, result.error           # the rows, or why it failed
+```
