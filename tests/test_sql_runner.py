@@ -10,7 +10,7 @@ from text2sql.sql_runner import run_query
 @pytest.fixture
 def db(tmp_path):
     # The awkward directory name checks that the path is quoted correctly in the URI.
-    folder = tmp_path / "a b#c?d"
+    folder = tmp_path / "a b#c%d"
     folder.mkdir()
     path = folder / "t.sqlite"
     connection = sqlite3.connect(path)
