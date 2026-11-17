@@ -3,7 +3,13 @@ name = "text2sql"
 version = "0.1.0"
 description = "CSE573 Group 22: failure-aware Text2SQL on Spider"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    # sqlglot: SQL structure tagging. nltk, sqlparse, tqdm: the vendored official Spider evaluator.
+    "sqlglot>=25",
+    "nltk>=3.8",
+    "sqlparse>=0.4",
+    "tqdm>=4",
+]
 
 [project.optional-dependencies]
 download = ["gdown>=5.2"]
@@ -14,7 +20,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["text2sql"]
+packages = ["text2sql", "text2sql.vendor", "text2sql.vendor.test_suite_sql_eval"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

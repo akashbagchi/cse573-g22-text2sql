@@ -95,3 +95,39 @@ Generate serialized schemas and SQL structure tags for all Spider development ex
 Output: `data/processed/dev_tagged.jsonl`
 
 Each record includes the question, gold SQL, serialized schema, structure tags, and parsing error information.
+#### Evaluation
+
+Scores a run's `predictions.jsonl` (the shared format: one line per example with
+`id, db_id, question, system, run_id, status, pred_sql, raw_output, intermediate,
+attempts, latency_ms`) and prints EM, EX and VAL overall and by Spider hardness.
+
+- **EM**: official exact set match from
+  [test-suite-sql-eval](https://github.com/taoyds/test-suite-sql-eval), values ignored.
+- **EX**: official execution match. The queries run through our read-only `sql_runner`,
+  because the official executor would let a predicted `DROP TABLE` change Spider.
+- **VAL**: the prediction runs without error.
+
+The official code is vendored in `text2sql/vendor/test_suite_sql_eval/`, pinned to one
+commit (see its README).
+
+```bash
+.venv/bin/python scripts/evaluate.py runs/<run_id>
+.venv/bin/python scripts/evaluate.py runs/<run_a> runs/<run_b>   # adds a comparison table
+```
+
+Results go to `runs/<run_id>/eval/`: `metrics.json`, `metrics.md`, `per_example.jsonl`
+(with gold SQL, for failure labeling), and `pred.txt`/`gold.txt` in the official
+script's format for cross-checking.
+
+A file with a missing, duplicate or unknown `id`, a bad field, `pred_sql: ""`, or a
+`db_id` that doesn't match Spider is rejected with every problem listed. Pass
+`--partial` for smoke tests that cover only some examples. Pass `--db-dir` to point at
+the test-suite databases and get test-suite accuracy.
+
+Evaluator sanity check (gold should score 100%, and each broken case scores what it
+should):
+
+```bash
+.venv/bin/python scripts/make_sanity_runs.py
+.venv/bin/python scripts/evaluate.py runs/sanity-gold_<date>_a runs/sanity-broken_<date>_a
+```
