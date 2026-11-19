@@ -3,6 +3,7 @@
 Usage:
     python scripts/run_inference.py --system mistral7b-base --split dev --limit 20
     python scripts/run_inference.py --system flant5 --split dev --limit 20
+    python scripts/run_inference.py --system heuristic --split dev --limit 0   # whole split, CPU only
 
 Writes runs/<system>_<date>_<suffix>/predictions.jsonl and run.json, then score with:
     python scripts/evaluate.py --partial runs/<run_id>
@@ -23,9 +24,9 @@ from text2sql.inference import make_backend, run_inference
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--system", required=True, choices=["mistral7b-base", "flant5"])
+    parser.add_argument("--system", required=True, choices=["mistral7b-base", "flant5", "heuristic"])
     parser.add_argument("--split", default="dev", choices=["dev", "train"])
-    parser.add_argument("--limit", type=int, default=20, help="first N examples, in order (default 20)")
+    parser.add_argument("--limit", type=int, default=20, help="first N examples, in order (default 20; 0 = the whole split)")
     parser.add_argument("--suffix", default="a", help="last part of the run_id (default a)")
     parser.add_argument("--runs-dir", type=Path, default=Path("runs"))
     parser.add_argument("--ollama-model", default="mistral", help="model name in Ollama (mistral7b-base only)")
@@ -34,7 +35,7 @@ def main() -> int:
 
     options = {"model": args.ollama_model, "timeout_s": args.timeout} if args.system == "mistral7b-base" else {}
     backend = make_backend(args.system, **options)
-    result = run_inference(args.system, backend, args.split, args.limit, args.suffix, args.runs_dir)
+    result = run_inference(args.system, backend, args.split, args.limit or None, args.suffix, args.runs_dir)
 
     stats = result["stats"]
     print(f"\nwrote {result['run_dir']}")
