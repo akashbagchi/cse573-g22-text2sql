@@ -14,6 +14,9 @@ dependencies = [
 [project.optional-dependencies]
 download = ["gdown>=5.2"]
 dev = ["pytest>=8"]
+# Only for the flant5 system in scripts/run_inference.py (mistral7b-base needs just Ollama).
+# On Windows, pip installs a CPU-only torch; for a GPU see the README's Inference section.
+infer = ["transformers>=4.40", "torch>=2.2", "sentencepiece>=0.2"]
 
 [build-system]
 requires = ["setuptools>=68"]
