@@ -131,3 +131,16 @@ should):
 .venv/bin/python scripts/make_sanity_runs.py
 .venv/bin/python scripts/evaluate.py runs/sanity-gold_<date>_a runs/sanity-broken_<date>_a
 ```
+
+#### Inference
+
+`scripts/run_inference.py` runs Mistral-7B (through Ollama) or FLAN-T5 on the first N examples of a split and saves `runs/<run_id>/predictions.jsonl` and `run.json`. Run the two models one after the other (Windows PowerShell):
+
+```powershell
+python -m uv pip install --python .venv\Scripts\python.exe -e ".[infer]"
+# On an NVIDIA GPU, replace the CPU-only torch that pip installs:
+python -m uv pip install --python .venv\Scripts\python.exe torch --index-url https://download.pytorch.org/whl/cu124 --reinstall-package torch
+.venv\Scripts\python.exe scripts\run_inference.py --system mistral7b-base --limit 20
+.venv\Scripts\python.exe scripts\run_inference.py --system flant5 --limit 20
+.venv\Scripts\python.exe scripts\evaluate.py --partial runs\mistral7b-base_<date>_a runs\flant5_<date>_a
+```

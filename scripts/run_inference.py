@@ -1,0 +1,51 @@
+"""Run one model over the first N examples of a Spider split and write a run folder.
+
+Usage:
+    python scripts/run_inference.py --system mistral7b-base --split dev --limit 20
+    python scripts/run_inference.py --system flant5 --split dev --limit 20
+
+Writes runs/<system>_<date>_<suffix>/predictions.jsonl and run.json, then score with:
+    python scripts/evaluate.py --partial runs/<run_id>
+
+mistral7b-base needs Ollama running with the "mistral" model pulled.
+flant5 needs the optional extra:  uv pip install -e ".[infer]"
+Run the two systems one after the other, not at the same time (they share RAM and GPU).
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from text2sql.inference import make_backend, run_inference
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--system", required=True, choices=["mistral7b-base", "flant5"])
+    parser.add_argument("--split", default="dev", choices=["dev", "train"])
+    parser.add_argument("--limit", type=int, default=20, help="first N examples, in order (default 20)")
+    parser.add_argument("--suffix", default="a", help="last part of the run_id (default a)")
+    parser.add_argument("--runs-dir", type=Path, default=Path("runs"))
+    parser.add_argument("--ollama-model", default="mistral", help="model name in Ollama (mistral7b-base only)")
+    parser.add_argument("--timeout", type=float, default=120.0, help="seconds per Ollama request (mistral7b-base only)")
+    args = parser.parse_args()
+
+    options = {"model": args.ollama_model, "timeout_s": args.timeout} if args.system == "mistral7b-base" else {}
+    backend = make_backend(args.system, **options)
+    result = run_inference(args.system, backend, args.split, args.limit, args.suffix, args.runs_dir)
+
+    stats = result["stats"]
+    print(f"\nwrote {result['run_dir']}")
+    print(f"statuses: {stats['status_counts']}")
+    print(f"mean seconds/example: {stats['mean_seconds']:.2f}")
+    if stats["mean_seconds_after_first"] is not None:
+        print(f"mean seconds/example without the first (model load): {stats['mean_seconds_after_first']:.2f}")
+    print(f"median seconds/example: {stats['median_seconds']:.2f}")
+    print(f"score it:  python scripts/evaluate.py --partial {result['run_dir']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
