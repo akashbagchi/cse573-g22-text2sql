@@ -17,6 +17,8 @@ dev = ["pytest>=8"]
 # Only for the flant5 system in scripts/run_inference.py (mistral7b-base needs just Ollama).
 # On Windows, pip installs a CPU-only torch; for a GPU see the README's Inference section.
 infer = ["transformers>=4.40", "torch>=2.2", "sentencepiece>=0.2"]
+# Only for the BiLSTM baseline (scripts/train_bilstm.py, --system bilstm). Same torch note as above.
+bilstm = ["torch>=2.2", "numpy>=1.24"]
 
 [build-system]
 requires = ["setuptools>=68"]

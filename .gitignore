@@ -4,6 +4,9 @@ data/
 # Per-run model output
 runs/
 
+# Trained model checkpoints (scripts/train_bilstm.py)
+models/
+
 # Python
 .venv/
 __pycache__/
