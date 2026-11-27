@@ -131,3 +131,30 @@ should):
 .venv/bin/python scripts/make_sanity_runs.py
 .venv/bin/python scripts/evaluate.py runs/sanity-gold_<date>_a runs/sanity-broken_<date>_a
 ```
+
+#### Heuristic baseline
+
+A rule-based system (`text2sql/heuristic.py`, CPU only, no training) that gives the lower
+bound for every model. It links question words to columns, tables and cell values, joins
+the linked tables along foreign keys, and picks the query shape from cue words ("how
+many" → COUNT, "each" → GROUP BY, "with the most" → ORDER BY … LIMIT 1, "older than 40" →
+WHERE, "without any" → NOT IN). It runs through the same script as the models, so its
+output is in the shared format:
+
+```bash
+.venv/bin/python scripts/run_inference.py --system heuristic --split dev --limit 0   # 0 = whole split, ~1 s
+.venv/bin/python scripts/evaluate.py runs/heuristic_<date>_a
+```
+
+#### Inference
+
+`scripts/run_inference.py` runs Mistral-7B (through Ollama) or FLAN-T5 on the first N examples of a split and saves `runs/<run_id>/predictions.jsonl` and `run.json`. Run the two models one after the other (Windows PowerShell):
+
+```powershell
+python -m uv pip install --python .venv\Scripts\python.exe -e ".[infer]"
+# On an NVIDIA GPU, replace the CPU-only torch that pip installs:
+python -m uv pip install --python .venv\Scripts\python.exe torch --index-url https://download.pytorch.org/whl/cu124 --reinstall-package torch
+.venv\Scripts\python.exe scripts\run_inference.py --system mistral7b-base --limit 20
+.venv\Scripts\python.exe scripts\run_inference.py --system flant5 --limit 20
+.venv\Scripts\python.exe scripts\evaluate.py --partial runs\mistral7b-base_<date>_a runs\flant5_<date>_a
+```
