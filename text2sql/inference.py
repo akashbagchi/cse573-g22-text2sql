@@ -6,9 +6,10 @@ This module holds the pieces; scripts/run_inference.py is the command-line entry
     run_inference(...)     for each example: prompt -> model -> extract -> one line in
                            runs/<run_id>/predictions.jsonl, plus runs/<run_id>/run.json
 
-Three systems are supported: "mistral7b-base" (Ollama, served locally), "flant5"
-(Hugging Face transformers) and "heuristic" (rules, in text2sql/heuristic.py). Each is a
-small backend class with the same shape.
+Four systems are supported: "mistral7b-base" (Ollama, served locally), "flant5"
+(Hugging Face transformers), "heuristic" (rules, in text2sql/heuristic.py) and "bilstm"
+(the trained seq2seq baseline, in text2sql/bilstm.py). Each is a small backend class with
+the same shape.
 """
 
 from __future__ import annotations
@@ -281,7 +282,11 @@ def make_backend(system: str, **options: Any):
         from text2sql.heuristic import HeuristicBackend
 
         return HeuristicBackend(**options)
-    raise ValueError(f"unknown system {system!r}; expected mistral7b-base, flant5 or heuristic")
+    if system == "bilstm":
+        from text2sql.bilstm import BiLSTMBackend
+
+        return BiLSTMBackend(**options)
+    raise ValueError(f"unknown system {system!r}; expected mistral7b-base, flant5, heuristic or bilstm")
 
 
 # --------------------------------------------------------------------------- the run

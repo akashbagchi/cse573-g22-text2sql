@@ -146,6 +146,30 @@ output is in the shared format:
 .venv/bin/python scripts/evaluate.py runs/heuristic_<date>_a
 ```
 
+#### BiLSTM baseline
+
+The classical baseline (`text2sql/bilstm.py`): a seq2seq model with a bidirectional LSTM
+encoder and an LSTM decoder with attention and a copy mechanism, trained from scratch on
+Spider's train split. The input is `question <sep> serialize_schema(entry)`, the same
+schema text the other models get. The copy mechanism lets it write table, column and value
+names it never saw in training, which matters because dev databases are unseen. It is a
+reference point, not a tuned system.
+
+- Small enough for a CPU or a laptop GPU (CUDA or Apple MPS are picked automatically).
+- About 5% of the train databases are held out to pick the best epoch (early stopping); dev
+  is never used for training or model selection.
+- Decoding is greedy. Checkpoints go to `models/` (git-ignored).
+
+```bash
+uv pip install --python .venv/bin/python -e '.[bilstm]'   # torch (see the GPU note below)
+.venv/bin/python scripts/train_bilstm.py                   # ~1 min/epoch on an RTX 3050
+.venv/bin/python scripts/run_inference.py --system bilstm --split dev --limit 0
+.venv/bin/python scripts/evaluate.py runs/bilstm_<date>_a
+```
+
+`scripts/train_bilstm.py --help` lists every setting (epochs, sizes, learning rate, ...).
+`--limit 500 --epochs 2` is a quick smoke test.
+
 #### Inference
 
 `scripts/run_inference.py` runs Mistral-7B (through Ollama) or FLAN-T5 on the first N examples of a split and saves `runs/<run_id>/predictions.jsonl` and `run.json`. Run the two models one after the other (Windows PowerShell):
