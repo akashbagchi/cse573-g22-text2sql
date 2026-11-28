@@ -1,4 +1,5 @@
-def serialize_schema(schema: dict) -> str:
+from text2sql.spider import Schema
+def _serialize_raw_schema(schema: dict) -> str:
     """Convert a Spider database schema into consistent text."""
 
     db_id = schema["db_id"]
@@ -51,6 +52,46 @@ def serialize_schema(schema: dict) -> str:
 
             lines.append(
                 f"  - {col_name} ({col_type}){annotation_text}"
+            )
+
+    return "\n".join(lines)
+
+def serialize_schema(schema: Schema | dict) -> str:
+    """Convert a Spider schema into consistent text."""
+
+    # Support the original dictionary format
+    if isinstance(schema, dict):
+        return _serialize_raw_schema(schema)
+
+    lines = [f"Database: {schema.db_id}"]
+
+    for table in schema.tables:
+        lines.append("")
+        lines.append(f"Table: {table.name}")
+
+        for column in table.columns:
+            annotations = []
+
+            if column.is_primary_key:
+                annotations.append("PK")
+
+            for fk in schema.foreign_keys:
+                if (
+                    fk.table == table.name
+                    and fk.column == column.name
+                ):
+                    annotations.append(
+                        f"FK -> {fk.ref_table}.{fk.ref_column}"
+                    )
+
+            annotation_text = (
+                " [" + ", ".join(annotations) + "]"
+                if annotations else ""
+            )
+
+            lines.append(
+                f"  - {column.name} ({column.type})"
+                f"{annotation_text}"
             )
 
     return "\n".join(lines)
