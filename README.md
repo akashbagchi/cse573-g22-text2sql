@@ -43,22 +43,21 @@ result.rows, result.error           # the rows, or why it failed
 ```
 #### Schema Serialization
 
-Converts Spider database schemas into a consistent text format, including tables, columns, data types, primary keys, and foreign keys.
+Converts Spider database schemas into a consistent text format for model input, including tables, columns, data types, primary keys, and foreign keys.
 
 ```python
-import json
+from text2sql.spider import load_schemas
 from text2sql.schema_serializer import serialize_schema
 
-with open("data/spider/tables.json") as f:
-    schemas = json.load(f)
+schemas = load_schemas()
+schema_text = serialize_schema(schemas["concert_singer"])
 
-schema_text = serialize_schema(schemas[0])
 print(schema_text)
 ```
 
 #### SQL Structure Tagging
 
-Uses SQLGlot to extract structural features from SQL queries, including JOINs, aggregations, GROUP BY, HAVING, nested queries, set operations, ORDER BY, and LIMIT.
+Uses SQLGlot to extract structural features from SQL queries, including JOIN counts, aggregation, GROUP BY, HAVING, nesting depth, set operations, ORDER BY, and LIMIT.
 
 ```python
 from text2sql.sql_tagger import tag_sql
@@ -73,28 +72,51 @@ Example output:
 
 ```python
 {
-    'join_count': 0,
-    'has_aggregation': True,
-    'has_group_by': True,
-    'has_having': False,
-    'nesting_depth': 0,
-    'has_set_operation': False,
-    'has_order_by': False,
-    'has_limit': False
+    "join_count": 0,
+    "has_aggregation": True,
+    "has_group_by": True,
+    "has_having": False,
+    "nesting_depth": 0,
+    "has_set_operation": False,
+    "has_order_by": False,
+    "has_limit": False
 }
 ```
 
-#### Generate Tagged Dataset
+#### Generate Tagged Datasets
 
-Generate serialized schemas and SQL structure tags for all Spider development examples:
+Generate serialized schemas and SQL structure tags for both Spider development and training splits.
 
 ```bash
-.venv/bin/python scripts/prepare_data_B.py
+# Generate both splits
+.venv/bin/python -m scripts.prepare_data --split all
+
+# Generate development split only
+.venv/bin/python -m scripts.prepare_data --split dev
+
+# Generate training split only
+.venv/bin/python -m scripts.prepare_data --split train
 ```
 
-Output: `data/processed/dev_tagged.jsonl`
+Output files:
 
-Each record includes the question, gold SQL, serialized schema, structure tags, and parsing error information.
+| Split | Examples | Output |
+| --- | ---: | --- |
+| Dev | 1,034 | `data/processed/dev_tagged.jsonl` |
+| Train | 8,659 | `data/processed/train_tagged.jsonl` |
+
+Each record contains:
+
+- `id`: Shared example ID (e.g., `dev_0000`, `train_0000`)
+- `db_id`: Database identifier
+- `question`: Natural language question
+- `gold_sql`: Reference SQL query
+- `serialized_schema`: Database schema in text format
+- `structure_tags`: Extracted SQL structural features
+- `parse_error`: SQL parsing error information, if any
+
+Example IDs are consistent with the Spider loader and can be used to match tagged examples with model predictions and evaluation results.
+
 #### Evaluation
 
 Scores a run's `predictions.jsonl` (the shared format: one line per example with
