@@ -404,30 +404,110 @@ def summarize(scores: Iterable[ExampleScore]) -> dict[str, Any]:
 
 
 def _pct(value: float | None) -> str:
-    return "-" if value is None else f"{100 * value:.1f}"
+    return "N/A" if value is None else f"{100 * value:.1f}"
 
 
 def format_metrics_table(metrics: dict[str, Any]) -> str:
-    rows = ["| level | count | EM | EX | VAL |", "|---|---:|---:|---:|---:|"]
-    for level, m in metrics["levels"].items():
-        name = f"**{level}**" if level == "all" else level
-        rows.append(f"| {name} | {m['count']} | {_pct(m['em'])} | {_pct(m['ex'])} | {_pct(m['val'])} |")
-    return "\n".join(rows)
+    lines = [
+        "| Hardness | Count | EM (%) | EX (%) | VAL (%) |",
+        "|----------|------:|-------:|-------:|--------:|",
+    ]
 
+    for level, values in metrics["levels"].items():
 
-def format_comparison_table(results: list[dict[str, Any]]) -> str:
-    """One row per run: overall EM/EX/VAL, then EX by hardness."""
-    header = "| run | n | EM | EX | VAL | " + " | ".join(f"EX {lvl}" for lvl in HARDNESS_LEVELS) + " |"
-    rows = [header, "|---" + "|---:" * (4 + len(HARDNESS_LEVELS)) + "|"]
-    for result in results:
-        levels = result["metrics"]["levels"]
-        overall = levels["all"]
-        by_level = " | ".join(_pct(levels[lvl]["ex"]) for lvl in HARDNESS_LEVELS)
-        rows.append(
-            f"| {result['run_id']} | {overall['count']} | {_pct(overall['em'])} | "
-            f"{_pct(overall['ex'])} | {_pct(overall['val'])} | {by_level} |"
+        name = "Overall" if level == "all" else level.capitalize()
+
+        lines.append(
+            f"| {name:<8} "
+            f"| {values['count']:>5} "
+            f"| {_pct(values['em']):>6} "
+            f"| {_pct(values['ex']):>6} "
+            f"| {_pct(values['val']):>7} |"
         )
-    return "\n".join(rows)
+
+    return "\n".join(lines)
+
+
+
+def format_comparison_table(
+    results: list[dict[str, Any]],
+) -> str:
+    """Compare overall accuracy and execution accuracy by hardness."""
+
+    if not results:
+        return "No evaluation results available."
+
+    # Dynamic column width for different run names.
+    run_width = max(
+        12,
+        max(len(result["run_id"]) for result in results),
+    )
+
+    count_width = max(
+        5,
+        max(
+            len(str(result["metrics"]["levels"]["all"]["count"]))
+            for result in results
+        ),
+    )
+
+    # --------------------------------------------------
+    # Overall performance
+    # --------------------------------------------------
+
+    lines = [
+        "### Overall Performance",
+        "",
+        f"| {'Run':<{run_width}} "
+        f"| {'Count':>{count_width}} "
+        "| EM (%) | EX (%) | VAL (%) |",
+
+        f"|{'-' * (run_width + 2)}"
+        f"|{'-' * (count_width + 1)}:"
+        "|-------:|-------:|--------:|",
+    ]
+
+    for result in results:
+
+        overall = result["metrics"]["levels"]["all"]
+
+        lines.append(
+            f"| {result['run_id']:<{run_width}} "
+            f"| {overall['count']:>{count_width}} "
+            f"| {_pct(overall['em']):>6} "
+            f"| {_pct(overall['ex']):>6} "
+            f"| {_pct(overall['val']):>7} |"
+        )
+
+    # --------------------------------------------------
+    # Execution accuracy by hardness
+    # --------------------------------------------------
+
+    lines.extend([
+        "",
+        "### Execution Accuracy by Hardness",
+        "",
+        f"| {'Run':<{run_width}} "
+        "| Easy (%) | Medium (%) | Hard (%) | Extra (%) |",
+
+        f"|{'-' * (run_width + 2)}"
+        "|---------:|-----------:|---------:|----------:|",
+    ])
+
+    for result in results:
+
+        levels = result["metrics"]["levels"]
+
+        lines.append(
+            f"| {result['run_id']:<{run_width}} "
+            f"| {_pct(levels['easy']['ex']):>8} "
+            f"| {_pct(levels['medium']['ex']):>10} "
+            f"| {_pct(levels['hard']['ex']):>8} "
+            f"| {_pct(levels['extra']['ex']):>9} |"
+        )
+
+    return "\n".join(lines)
+
 
 
 def official_txt_lines(scores: Iterable[ExampleScore]) -> tuple[list[str], list[str]]:

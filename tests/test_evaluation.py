@@ -236,16 +236,53 @@ def test_ex_checks_every_database_in_the_folder(root, scored):
 
 
 def test_summary_and_table(scored):
-    scores = [scored(0, GOLD[0][1]), scored(1, None), scored(2, "SELECT 'x'")]
+    scores = [
+        scored(0, GOLD[0][1]),
+        scored(1, None),
+        scored(2, "SELECT 'x'"),
+    ]
+
     metrics = summarize(scores)
     overall = metrics["levels"]["all"]
+
+    # Verify evaluation metrics.
     assert overall["count"] == 3
     assert overall["em"] == pytest.approx(1 / 3)
     assert overall["val"] == pytest.approx(2 / 3)
-    assert metrics["levels"]["hard"] == {"count": 0, "em": None, "ex": None, "val": None}
-    assert metrics["status_counts"] == {"ok": 2, "no_sql": 1}
+
+    assert metrics["levels"]["hard"] == {
+        "count": 0,
+        "em": None,
+        "ex": None,
+        "val": None,
+    }
+
+    assert metrics["status_counts"] == {
+        "ok": 2,
+        "no_sql": 1,
+    }
+
+    # Verify formatted table content.
     table = format_metrics_table(metrics)
-    assert "| **all** | 3 | 33.3 | 33.3 | 66.7 |" in table
+
+    overall_row = next(
+        line
+        for line in table.splitlines()
+        if line.startswith("| Overall")
+    )
+
+    cells = [
+        cell.strip()
+        for cell in overall_row.strip("|").split("|")
+    ]
+
+    assert cells == [
+        "Overall",
+        "3",
+        "33.3",
+        "33.3",
+        "66.7",
+    ]
 
 
 def test_broken_sql_cases_keep_literals():
