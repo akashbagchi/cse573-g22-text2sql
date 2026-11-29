@@ -300,6 +300,31 @@ Output goes to `reports/rq1/`:
 | `hand_check.md` | the hand-checked verdicts for that sample (`hand_check.jsonl` for code) |
 | `findings.md` | the written RQ1 findings (hand-written, not generated) |
 
+#### RQ3: direct SQL vs TRC
+
+`scripts/rq3_analysis.py` compares a direct-SQL run and a TRC run of the same model on the frozen TRC subset. Score both with `scripts/evaluate_trc.py` first:
+
+```bash
+.venv/bin/python scripts/evaluate_trc.py runs/mistral7b-trc_<date>_full runs/mistral7b-base_<date>_full \
+    --fallback runs/mistral7b-base_<date>_full
+.venv/bin/python scripts/rq3_analysis.py --trc runs/mistral7b-trc_<date>_full --direct runs/mistral7b-base_<date>_full
+```
+
+The first 15 subset ids were used to develop the TRC prompt (`docs/trc_prompt_development.md`), so `reports/rq3/rq3_tables.md` reports three groups:
+- the 244 held-out ids first (the numbers to report);
+- all 259 ids;
+- the 15 development ids, headline and paired rows only.
+
+`--dev-ids` changes how many leading ids count as development ids. For each group the tables contain:
+- EM / EX / VAL / COV, with TRC without repair successes and with fallback as secondary rows;
+- a paired comparison on the same queries with an exact McNemar test, both for all queries in the group and for the ones that passed every gate;
+- results by gold structure;
+- per-gate failures and repair successes;
+- the kind of mistake behind each gate failure (commas for AND, SQL inside TRC, an attribute on the wrong relation, ...);
+- both systems' RQ1 failure categories.
+
+`gate_failures.jsonl` and `disagreements.jsonl` list the individual queries. `hand_check.md` reads the 35 gate-passing queries where only one system is right, and `findings.md` is the written result.
+
 #### Heuristic baseline
 
 A rule-based system (`text2sql/heuristic.py`, CPU only, no training) that gives the lower
