@@ -41,8 +41,9 @@ STRUCTURES = ("simple", "join", "multiple_joins", "nested_query")
 
 GATE_ERROR_TYPES = {
     "comma_for_and": "G1: conjuncts separated by commas instead of AND",
-    "sql_in_trc": "G1: SQL or call syntax inside TRC (a (SELECT ...) subquery, rel(v) as a value, NOT EXISTS after a term)",
-    "unclosed": "G1: query not closed (a missing ')' or '}', or output cut off)",
+    "malformed_binding": "G1: malformed table binding (a column, two arguments or a prefix in rel(v))",
+    "sql_in_trc": "G1: SQL syntax inside TRC (a (SELECT ...) subquery, IN (...), a call as a value, NOT after a term)",
+    "unclosed": "G1: unbalanced parentheses or braces",
     "other_parse": "G1: other syntax error",
     "misattributed_attribute": "G2: attribute exists, but on another relation",
     "hallucinated_attribute": "G2: attribute exists nowhere in the database",
@@ -83,6 +84,15 @@ def paired(a: list[int], b: list[int]) -> dict[str, Any]:
 # --------------------------------------------------------------------------- gate errors
 
 
+# A membership atom given a column, two arguments or a prefix: rel(v.a), rel.attr(...), rel(a, b)
+_MALFORMED_BINDING = re.compile(
+    r"\b[A-Za-z_]\w*\s*\(\s*\w+\.\w+|\b(?!EXISTS\b)\w+\.\w+\s*\(|\b[A-Za-z_]\w*\(\s*\w+\s*,\s*\w+\s*\)")
+
+
+def _outside_quotes(text: str) -> str:
+    return re.sub(r"'(?:[^']|'')*'|\"(?:[^\"]|\"\")*\"", "''", text or "")
+
+
 def _unclosed(trc: str | None) -> bool:
     text = (trc or "").rstrip()
     return bool(text) and (not text.endswith("}") or text.count("(") > text.count(")"))
@@ -100,16 +110,23 @@ def classify_gate_error(gate: str | None, error: str | None, trc: str | None,
         return gate
     first = (error or "").split(";")[0]
     if gate == "parse":
+        # Same order as scripts/analyze_trc_run.py, so both reports count the same: a TRC
+        # with a comma error and a more specific problem gets the specific label.
         if not trc:
             return "no_output"
+        text = _outside_quotes(trc)
+        if re.search(r"\(\s*SELECT\b", text, re.I):
+            return "sql_in_trc"
+        if _MALFORMED_BINDING.search(text):
+            return "malformed_binding"
+        if text.count("(") != text.count(")") or text.count("{") != text.count("}"):
+            return "unclosed"
+        if re.search(r"\bIN\s*[\(\[]", text, re.I):
+            return "sql_in_trc"
         if "found ','" in first:
             return "comma_for_and"
-        if _unclosed(trc) and ("close" in first or "end of input" in first or "found end" in first):
-            return "unclosed"
         if "var.attribute" in first or "found '('" in first or "found 'NOT'" in first:
             return "sql_in_trc"
-        if _unclosed(trc):
-            return "unclosed"
         return "other_parse"
     # schema
     match = re.search(r"has no attribute '([^']+)'", first)
@@ -250,6 +267,61 @@ def compare(
     out["only_trc_right"] = [i for i in ids if trc[i]["ex"] and not d[i]["ex"]]
     out["only_direct_right"] = [i for i in ids if d[i]["ex"] and not trc[i]["ex"]]
     return out
+
+
+def fewshot_control(trc_rows: list[dict[str, Any]], zero_rows: list[dict[str, Any]],
+                    few_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """TRC vs direct SQL zero-shot vs direct SQL with the same few-shot examples as the TRC prompt."""
+    trc = {r["id"]: r for r in trc_rows}
+    zero = {r["id"]: r for r in zero_rows}
+    few = {r["id"]: r for r in few_rows}
+    if not (set(trc) == set(zero) == set(few)):
+        raise ValueError("the three runs do not cover the same ids")
+    ids = [r["id"] for r in trc_rows]
+    n = len(ids)
+    passed = [i for i in ids if trc[i]["passed_gates"]]
+
+    def rates(rows):
+        return {k: _rate(sum(rows[i][k] for i in ids), n) for k in ("em", "ex", "val")}
+
+    return {
+        "n": n,
+        "zero_shot": rates(zero),
+        "few_shot": rates(few),
+        "trc": {**rates(trc), "cov": _rate(len(passed), n)},
+        "paired_ex": {
+            "trc_vs_few_shot": paired([trc[i]["ex"] for i in ids], [few[i]["ex"] for i in ids]),
+            "trc_vs_few_shot_on_passed": paired([trc[i]["ex"] for i in passed], [few[i]["ex"] for i in passed]),
+            "few_shot_vs_zero_shot": paired([few[i]["ex"] for i in ids], [zero[i]["ex"] for i in ids]),
+        },
+    }
+
+
+def format_fewshot_control(groups: list[tuple[str, dict[str, Any]]], few_name: str) -> str:
+    lines = ["## Matched few-shot control", "",
+             f"`{few_name}`: direct SQL from the same model, shown the same 8 examples as each TRC prompt "
+             "(the TRC run's `fewshot_ids`) written as gold SQL, with no repair retry.", "",
+             "| Queries | System | EM (%) | EX (%) | VAL (%) | COV (%) |", "|---|---|--:|--:|--:|--:|"]
+    for label, c in groups:
+        lines += [
+            f"| {label} ({c['n']}) | Direct SQL, zero-shot | {_pct(c['zero_shot']['em'])} | {_pct(c['zero_shot']['ex'])} | "
+            f"{_pct(c['zero_shot']['val'])} | – |",
+            f"| | Direct SQL, 8-shot | {_pct(c['few_shot']['em'])} | {_pct(c['few_shot']['ex'])} | "
+            f"{_pct(c['few_shot']['val'])} | – |",
+            f"| | TRC → SQL, 8-shot | {_pct(c['trc']['em'])} | {_pct(c['trc']['ex'])} | {_pct(c['trc']['val'])} | "
+            f"{_pct(c['trc']['cov'])} |",
+        ]
+    lines += ["", "Paired EX. 'Only A' and 'Only B' follow the order in the comparison's name.", "",
+              "| Queries | Comparison | N | Both right | Only A | Only B | Neither | McNemar p |",
+              "|---|---|--:|--:|--:|--:|--:|--:|"]
+    names = {"trc_vs_few_shot": "TRC vs 8-shot", "trc_vs_few_shot_on_passed": "TRC vs 8-shot, TRC passed every gate",
+             "few_shot_vs_zero_shot": "8-shot vs zero-shot"}
+    for label, c in groups:
+        for key, title in names.items():
+            p = c["paired_ex"][key]
+            lines.append(f"| {label} | {title} | {p['n']} | {p['both']} | {p['only_trc']} | {p['only_direct']} | "
+                         f"{p['neither']} | {_p(p['mcnemar_p'])} |")
+    return "\n".join(lines) + "\n"
 
 
 # --------------------------------------------------------------------------- tables

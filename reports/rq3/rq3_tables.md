@@ -48,15 +48,16 @@ EX on the 17 repaired queries: 35.3%.
 
 | Error | Count | % of failures |
 |---|--:|--:|
-| G1: conjuncts separated by commas instead of AND | 34 | 38.2 |
+| G1: conjuncts separated by commas instead of AND | 30 | 33.7 |
 | G2: attribute exists, but on another relation | 13 | 14.6 |
-| G1: SQL or call syntax inside TRC (a (SELECT ...) subquery, rel(v) as a value, NOT EXISTS after a term) | 12 | 13.5 |
 | G2: tuple variable unbound, bound twice or used out of scope | 11 | 12.4 |
 | G2: relation does not exist | 11 | 12.4 |
+| G1: SQL syntax inside TRC (a (SELECT ...) subquery, IN (...), a call as a value, NOT after a term) | 10 | 11.2 |
+| G1: malformed table binding (a column, two arguments or a prefix in rel(v)) | 6 | 6.7 |
 | G2: relation binding inside OR (usually A AND B OR C without parentheses) | 3 | 3.4 |
-| G1: query not closed (a missing ')' or '}', or output cut off) | 2 | 2.2 |
-| G1: other syntax error | 2 | 2.2 |
+| G1: unbalanced parentheses or braces | 3 | 3.4 |
 | G2: attribute exists nowhere in the database | 1 | 1.1 |
+| G1: other syntax error | 1 | 1.1 |
 
 ### Failure categories (primary, count of queries)
 
@@ -123,15 +124,16 @@ EX on the 17 repaired queries: 35.3%.
 
 | Error | Count | % of failures |
 |---|--:|--:|
-| G1: conjuncts separated by commas instead of AND | 34 | 35.4 |
-| G1: SQL or call syntax inside TRC (a (SELECT ...) subquery, rel(v) as a value, NOT EXISTS after a term) | 16 | 16.7 |
+| G1: conjuncts separated by commas instead of AND | 30 | 31.2 |
+| G1: SQL syntax inside TRC (a (SELECT ...) subquery, IN (...), a call as a value, NOT after a term) | 13 | 13.5 |
 | G2: attribute exists, but on another relation | 13 | 13.5 |
 | G2: tuple variable unbound, bound twice or used out of scope | 12 | 12.5 |
 | G2: relation does not exist | 11 | 11.5 |
-| G1: other syntax error | 3 | 3.1 |
+| G1: malformed table binding (a column, two arguments or a prefix in rel(v)) | 8 | 8.3 |
 | G2: relation binding inside OR (usually A AND B OR C without parentheses) | 3 | 3.1 |
+| G1: unbalanced parentheses or braces | 3 | 3.1 |
 | G2: attribute exists nowhere in the database | 2 | 2.1 |
-| G1: query not closed (a missing ')' or '}', or output cut off) | 2 | 2.1 |
+| G1: other syntax error | 1 | 1.0 |
 
 ### Failure categories (primary, count of queries)
 
@@ -172,3 +174,27 @@ RQ1 categories for wrong answers; TRC's gate failures are their own rows.
 | All, EX | 15 | 3 | 4 | 3 | 5 | 1.000 |
 | All, EM | 15 | 3 | 5 | 2 | 5 | 0.453 |
 | Passed every TRC gate, EX | 8 | 3 | 4 | 1 | 0 | 0.375 |
+
+## Matched few-shot control
+
+`mistral7b-fewshot_2026-11-29_subset259`: direct SQL from the same model, shown the same 8 examples as each TRC prompt (the TRC run's `fewshot_ids`) written as gold SQL, with no repair retry.
+
+| Queries | System | EM (%) | EX (%) | VAL (%) | COV (%) |
+|---|---|--:|--:|--:|--:|
+| Held out (244) | Direct SQL, zero-shot | 51.2 | 65.6 | 93.4 | – |
+| | Direct SQL, 8-shot | 45.1 | 60.7 | 89.3 | – |
+| | TRC → SQL, 8-shot | 46.3 | 48.4 | 63.5 | 63.5 |
+| All (259) | Direct SQL, zero-shot | 50.2 | 64.1 | 91.9 | – |
+| | Direct SQL, 8-shot | 43.6 | 59.1 | 88.0 | – |
+| | TRC → SQL, 8-shot | 46.7 | 48.3 | 62.9 | 62.9 |
+
+Paired EX. 'Only A' and 'Only B' follow the order in the comparison's name.
+
+| Queries | Comparison | N | Both right | Only A | Only B | Neither | McNemar p |
+|---|---|--:|--:|--:|--:|--:|--:|
+| Held out | TRC vs 8-shot | 244 | 89 | 29 | 59 | 67 | 0.002 |
+| Held out | TRC vs 8-shot, TRC passed every gate | 155 | 89 | 29 | 14 | 23 | 0.032 |
+| Held out | 8-shot vs zero-shot | 244 | 130 | 18 | 30 | 66 | 0.111 |
+| All | TRC vs 8-shot | 259 | 92 | 33 | 61 | 73 | 0.005 |
+| All | TRC vs 8-shot, TRC passed every gate | 163 | 92 | 33 | 14 | 24 | 0.008 |
+| All | 8-shot vs zero-shot | 259 | 134 | 19 | 32 | 74 | 0.092 |

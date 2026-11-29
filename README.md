@@ -300,15 +300,33 @@ Output goes to `reports/rq1/`:
 | `hand_check.md` | the hand-checked verdicts for that sample (`hand_check.jsonl` for code) |
 | `findings.md` | the written RQ1 findings (hand-written, not generated) |
 
+#### Running the TRC pipeline
+
+`scripts/run_trc_inference.py` runs Text → TRC → SQL with Mistral-7B through Ollama over the frozen subset. The prompt is `trc_v2` in `text2sql/trc_pipeline.py`. Each question is shown 8 gold TRC examples from other databases, picked by `features`. The TRC goes through gates G1–G3, the translator, and G4 (execution), with one repair retry on a gate failure. The output is in the shared prediction format: the TRC and every try go in `intermediate`, and the try count in `attempts`.
+
+`scripts/run_fewshot_direct.py` is the matched control. It runs direct SQL with the same model, showing each question the same 8 examples as its TRC prompt (the TRC run's `fewshot_ids`), written as gold SQL. Both scripts need Ollama running with `mistral` pulled.
+
+```bash
+.venv/bin/python scripts/run_trc_inference.py --suffix full                     # all 259 subset ids
+.venv/bin/python scripts/run_trc_inference.py --limit 15 --suffix dry           # a quick try
+.venv/bin/python scripts/run_fewshot_direct.py --shots-from runs/mistral7b-trc_<date>_full --suffix subset259
+.venv/bin/python scripts/evaluate.py --partial runs/mistral7b-fewshot_<date>_subset259
+```
+
+`docs/trc_prompt_development.md` explains how the prompt was developed. The first 15 subset ids were used for that, so they are not held out. `scripts/analyze_trc_run.py` and `scripts/compare_fewshot.py` are Darren's read-only cross-checks of the same runs.
+
 #### RQ3: direct SQL vs TRC
 
-`scripts/rq3_analysis.py` compares a direct-SQL run and a TRC run of the same model on the frozen TRC subset. Score both with `scripts/evaluate_trc.py` first:
+`scripts/rq3_analysis.py` compares a direct-SQL run, a TRC run and, optionally, the matched 8-shot control, all from the same model, on the frozen TRC subset. Score them with `scripts/evaluate_trc.py` first:
 
 ```bash
 .venv/bin/python scripts/evaluate_trc.py runs/mistral7b-trc_<date>_full runs/mistral7b-base_<date>_full \
-    --fallback runs/mistral7b-base_<date>_full
-.venv/bin/python scripts/rq3_analysis.py --trc runs/mistral7b-trc_<date>_full --direct runs/mistral7b-base_<date>_full
+    runs/mistral7b-fewshot_<date>_subset259 --fallback runs/mistral7b-base_<date>_full
+.venv/bin/python scripts/rq3_analysis.py --trc runs/mistral7b-trc_<date>_full --direct runs/mistral7b-base_<date>_full \
+    --fewshot runs/mistral7b-fewshot_<date>_subset259
 ```
+
+With `--fewshot`, the tables end with the matched control: zero-shot, 8-shot and TRC side by side, and paired EX tests (TRC vs 8-shot, both overall and on gate-passing queries, and 8-shot vs zero-shot). The script checks that the 8-shot run used the TRC run's examples on every query.
 
 The first 15 subset ids were used to develop the TRC prompt (`docs/trc_prompt_development.md`), so `reports/rq3/rq3_tables.md` reports three groups:
 - the 244 held-out ids first (the numbers to report);
