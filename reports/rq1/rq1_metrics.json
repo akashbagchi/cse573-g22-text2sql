@@ -1,0 +1,1433 @@
+{
+  "runs": {
+    "heuristic": "heuristic_2026-11-29_a",
+    "bilstm": "bilstm_2026-11-29_a",
+    "flant5": "flant5_2026-11-29_full",
+    "mistral7b": "mistral7b-base_2026-11-29_full"
+  },
+  "systems": {
+    "heuristic": {
+      "evaluated": 1034,
+      "failed": 551,
+      "ex": 0.4671179883945841,
+      "ex_by_structure": {
+        "simple": {
+          "count": 157,
+          "ex": 0.5923566878980892
+        },
+        "join": {
+          "count": 408,
+          "ex": 0.3235294117647059
+        },
+        "multiple_joins": {
+          "count": 88,
+          "ex": 0.22727272727272727
+        },
+        "aggregation": {
+          "count": 551,
+          "ex": 0.4809437386569873
+        },
+        "group_by": {
+          "count": 277,
+          "ex": 0.34657039711191334
+        },
+        "having": {
+          "count": 79,
+          "ex": 0.22784810126582278
+        },
+        "nested_query": {
+          "count": 83,
+          "ex": 0.27710843373493976
+        },
+        "deep_nesting": {
+          "count": 0,
+          "ex": null
+        },
+        "set_operation": {
+          "count": 80,
+          "ex": 0.175
+        },
+        "order_by": {
+          "count": 237,
+          "ex": 0.3670886075949367
+        },
+        "limit": {
+          "count": 189,
+          "ex": 0.328042328042328
+        }
+      },
+      "category_any": {
+        "syntax_execution": 0,
+        "schema_hallucination": 0,
+        "schema_linking": 140,
+        "join": 259,
+        "nested_query": 117,
+        "aggregation_grouping": 157,
+        "condition": 71,
+        "other_structure": 108,
+        "unexplained": 0
+      },
+      "category_primary": {
+        "syntax_execution": 0,
+        "schema_hallucination": 0,
+        "schema_linking": 105,
+        "join": 204,
+        "nested_query": 117,
+        "aggregation_grouping": 95,
+        "condition": 25,
+        "other_structure": 5,
+        "unexplained": 0
+      },
+      "by_structure": {
+        "simple": {
+          "failed": 64,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 33,
+            "join": 13,
+            "nested_query": 0,
+            "aggregation_grouping": 3,
+            "condition": 31,
+            "other_structure": 6,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 33,
+            "join": 13,
+            "nested_query": 0,
+            "aggregation_grouping": 3,
+            "condition": 15,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "join": {
+          "failed": 276,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 49,
+            "join": 200,
+            "nested_query": 64,
+            "aggregation_grouping": 68,
+            "condition": 15,
+            "other_structure": 41,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 26,
+            "join": 158,
+            "nested_query": 64,
+            "aggregation_grouping": 27,
+            "condition": 1,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "multiple_joins": {
+          "failed": 68,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 7,
+            "join": 54,
+            "nested_query": 36,
+            "aggregation_grouping": 7,
+            "condition": 1,
+            "other_structure": 10,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 7,
+            "join": 25,
+            "nested_query": 36,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "aggregation": {
+          "failed": 286,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 56,
+            "join": 147,
+            "nested_query": 45,
+            "aggregation_grouping": 130,
+            "condition": 21,
+            "other_structure": 29,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 26,
+            "join": 131,
+            "nested_query": 45,
+            "aggregation_grouping": 75,
+            "condition": 9,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "group_by": {
+          "failed": 181,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 34,
+            "join": 118,
+            "nested_query": 9,
+            "aggregation_grouping": 84,
+            "condition": 1,
+            "other_structure": 16,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 11,
+            "join": 110,
+            "nested_query": 9,
+            "aggregation_grouping": 51,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "having": {
+          "failed": 61,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 14,
+            "join": 33,
+            "nested_query": 7,
+            "aggregation_grouping": 42,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 0,
+            "join": 27,
+            "nested_query": 7,
+            "aggregation_grouping": 27,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "nested_query": {
+          "failed": 60,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 4,
+            "join": 17,
+            "nested_query": 53,
+            "aggregation_grouping": 22,
+            "condition": 0,
+            "other_structure": 12,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 3,
+            "join": 3,
+            "nested_query": 53,
+            "aggregation_grouping": 1,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "deep_nesting": {
+          "failed": 0,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 0,
+            "join": 0,
+            "nested_query": 0,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 0,
+            "join": 0,
+            "nested_query": 0,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "set_operation": {
+          "failed": 66,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 1,
+            "join": 43,
+            "nested_query": 66,
+            "aggregation_grouping": 2,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 0,
+            "join": 0,
+            "nested_query": 66,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "order_by": {
+          "failed": 150,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 42,
+            "join": 80,
+            "nested_query": 6,
+            "aggregation_grouping": 45,
+            "condition": 10,
+            "other_structure": 73,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 37,
+            "join": 77,
+            "nested_query": 6,
+            "aggregation_grouping": 25,
+            "condition": 0,
+            "other_structure": 5,
+            "unexplained": 0
+          }
+        },
+        "limit": {
+          "failed": 127,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 31,
+            "join": 74,
+            "nested_query": 6,
+            "aggregation_grouping": 40,
+            "condition": 7,
+            "other_structure": 57,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 26,
+            "join": 71,
+            "nested_query": 6,
+            "aggregation_grouping": 21,
+            "condition": 0,
+            "other_structure": 3,
+            "unexplained": 0
+          }
+        }
+      },
+      "syntax_execution_kinds": {}
+    },
+    "bilstm": {
+      "evaluated": 1034,
+      "failed": 960,
+      "ex": 0.07156673114119923,
+      "ex_by_structure": {
+        "simple": {
+          "count": 157,
+          "ex": 0.044585987261146494
+        },
+        "join": {
+          "count": 408,
+          "ex": 0.029411764705882353
+        },
+        "multiple_joins": {
+          "count": 88,
+          "ex": 0.022727272727272728
+        },
+        "aggregation": {
+          "count": 551,
+          "ex": 0.0998185117967332
+        },
+        "group_by": {
+          "count": 277,
+          "ex": 0.02888086642599278
+        },
+        "having": {
+          "count": 79,
+          "ex": 0.012658227848101266
+        },
+        "nested_query": {
+          "count": 83,
+          "ex": 0.07228915662650602
+        },
+        "deep_nesting": {
+          "count": 0,
+          "ex": null
+        },
+        "set_operation": {
+          "count": 80,
+          "ex": 0.0
+        },
+        "order_by": {
+          "count": 237,
+          "ex": 0.05063291139240506
+        },
+        "limit": {
+          "count": 189,
+          "ex": 0.037037037037037035
+        }
+      },
+      "category_any": {
+        "syntax_execution": 19,
+        "schema_hallucination": 55,
+        "schema_linking": 790,
+        "join": 383,
+        "nested_query": 123,
+        "aggregation_grouping": 220,
+        "condition": 32,
+        "other_structure": 93,
+        "unexplained": 0
+      },
+      "category_primary": {
+        "syntax_execution": 19,
+        "schema_hallucination": 55,
+        "schema_linking": 365,
+        "join": 298,
+        "nested_query": 119,
+        "aggregation_grouping": 97,
+        "condition": 5,
+        "other_structure": 2,
+        "unexplained": 0
+      },
+      "by_structure": {
+        "simple": {
+          "failed": 150,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 11,
+            "schema_linking": 126,
+            "join": 72,
+            "nested_query": 18,
+            "aggregation_grouping": 7,
+            "condition": 12,
+            "other_structure": 5,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 11,
+            "schema_linking": 55,
+            "join": 62,
+            "nested_query": 17,
+            "aggregation_grouping": 1,
+            "condition": 4,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "join": {
+          "failed": 396,
+          "any": {
+            "syntax_execution": 4,
+            "schema_hallucination": 14,
+            "schema_linking": 321,
+            "join": 197,
+            "nested_query": 66,
+            "aggregation_grouping": 97,
+            "condition": 4,
+            "other_structure": 32,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 4,
+            "schema_hallucination": 14,
+            "schema_linking": 131,
+            "join": 141,
+            "nested_query": 64,
+            "aggregation_grouping": 42,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "multiple_joins": {
+          "failed": 86,
+          "any": {
+            "syntax_execution": 4,
+            "schema_hallucination": 5,
+            "schema_linking": 61,
+            "join": 73,
+            "nested_query": 24,
+            "aggregation_grouping": 15,
+            "condition": 0,
+            "other_structure": 5,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 4,
+            "schema_hallucination": 5,
+            "schema_linking": 8,
+            "join": 46,
+            "nested_query": 23,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "aggregation": {
+          "failed": 496,
+          "any": {
+            "syntax_execution": 15,
+            "schema_hallucination": 20,
+            "schema_linking": 420,
+            "join": 162,
+            "nested_query": 54,
+            "aggregation_grouping": 159,
+            "condition": 13,
+            "other_structure": 31,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 15,
+            "schema_hallucination": 20,
+            "schema_linking": 198,
+            "join": 132,
+            "nested_query": 54,
+            "aggregation_grouping": 76,
+            "condition": 1,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "group_by": {
+          "failed": 269,
+          "any": {
+            "syntax_execution": 10,
+            "schema_hallucination": 13,
+            "schema_linking": 221,
+            "join": 86,
+            "nested_query": 14,
+            "aggregation_grouping": 89,
+            "condition": 0,
+            "other_structure": 19,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 10,
+            "schema_hallucination": 13,
+            "schema_linking": 111,
+            "join": 76,
+            "nested_query": 14,
+            "aggregation_grouping": 45,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "having": {
+          "failed": 78,
+          "any": {
+            "syntax_execution": 8,
+            "schema_hallucination": 3,
+            "schema_linking": 62,
+            "join": 22,
+            "nested_query": 10,
+            "aggregation_grouping": 30,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 8,
+            "schema_hallucination": 3,
+            "schema_linking": 27,
+            "join": 15,
+            "nested_query": 10,
+            "aggregation_grouping": 15,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "nested_query": {
+          "failed": 77,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 69,
+            "join": 29,
+            "nested_query": 31,
+            "aggregation_grouping": 30,
+            "condition": 2,
+            "other_structure": 7,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 22,
+            "join": 13,
+            "nested_query": 31,
+            "aggregation_grouping": 10,
+            "condition": 1,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "deep_nesting": {
+          "failed": 0,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 0,
+            "join": 0,
+            "nested_query": 0,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 0,
+            "join": 0,
+            "nested_query": 0,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "set_operation": {
+          "failed": 80,
+          "any": {
+            "syntax_execution": 5,
+            "schema_hallucination": 5,
+            "schema_linking": 61,
+            "join": 49,
+            "nested_query": 32,
+            "aggregation_grouping": 7,
+            "condition": 0,
+            "other_structure": 1,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 5,
+            "schema_hallucination": 5,
+            "schema_linking": 16,
+            "join": 24,
+            "nested_query": 30,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "order_by": {
+          "failed": 225,
+          "any": {
+            "syntax_execution": 2,
+            "schema_hallucination": 21,
+            "schema_linking": 181,
+            "join": 78,
+            "nested_query": 7,
+            "aggregation_grouping": 56,
+            "condition": 4,
+            "other_structure": 65,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 2,
+            "schema_hallucination": 21,
+            "schema_linking": 103,
+            "join": 71,
+            "nested_query": 6,
+            "aggregation_grouping": 20,
+            "condition": 0,
+            "other_structure": 2,
+            "unexplained": 0
+          }
+        },
+        "limit": {
+          "failed": 182,
+          "any": {
+            "syntax_execution": 2,
+            "schema_hallucination": 15,
+            "schema_linking": 148,
+            "join": 65,
+            "nested_query": 7,
+            "aggregation_grouping": 52,
+            "condition": 4,
+            "other_structure": 52,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 2,
+            "schema_hallucination": 15,
+            "schema_linking": 83,
+            "join": 58,
+            "nested_query": 6,
+            "aggregation_grouping": 18,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        }
+      },
+      "syntax_execution_kinds": {
+        "syntax error": 16,
+        "incomplete input": 3
+      }
+    },
+    "flant5": {
+      "evaluated": 1034,
+      "failed": 513,
+      "ex": 0.5038684719535783,
+      "ex_by_structure": {
+        "simple": {
+          "count": 157,
+          "ex": 0.5923566878980892
+        },
+        "join": {
+          "count": 408,
+          "ex": 0.2647058823529412
+        },
+        "multiple_joins": {
+          "count": 88,
+          "ex": 0.07954545454545454
+        },
+        "aggregation": {
+          "count": 551,
+          "ex": 0.5335753176043557
+        },
+        "group_by": {
+          "count": 277,
+          "ex": 0.5018050541516246
+        },
+        "having": {
+          "count": 79,
+          "ex": 0.4936708860759494
+        },
+        "nested_query": {
+          "count": 83,
+          "ex": 0.3373493975903614
+        },
+        "deep_nesting": {
+          "count": 0,
+          "ex": null
+        },
+        "set_operation": {
+          "count": 80,
+          "ex": 0.3
+        },
+        "order_by": {
+          "count": 237,
+          "ex": 0.4767932489451477
+        },
+        "limit": {
+          "count": 189,
+          "ex": 0.38095238095238093
+        }
+      },
+      "category_any": {
+        "syntax_execution": 12,
+        "schema_hallucination": 93,
+        "schema_linking": 306,
+        "join": 227,
+        "nested_query": 48,
+        "aggregation_grouping": 100,
+        "condition": 15,
+        "other_structure": 42,
+        "unexplained": 0
+      },
+      "category_primary": {
+        "syntax_execution": 12,
+        "schema_hallucination": 93,
+        "schema_linking": 138,
+        "join": 163,
+        "nested_query": 39,
+        "aggregation_grouping": 51,
+        "condition": 14,
+        "other_structure": 3,
+        "unexplained": 0
+      },
+      "by_structure": {
+        "simple": {
+          "failed": 64,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 14,
+            "schema_linking": 33,
+            "join": 39,
+            "nested_query": 6,
+            "aggregation_grouping": 1,
+            "condition": 5,
+            "other_structure": 2,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 14,
+            "schema_linking": 7,
+            "join": 33,
+            "nested_query": 5,
+            "aggregation_grouping": 0,
+            "condition": 5,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "join": {
+          "failed": 300,
+          "any": {
+            "syntax_execution": 9,
+            "schema_hallucination": 43,
+            "schema_linking": 213,
+            "join": 114,
+            "nested_query": 31,
+            "aggregation_grouping": 51,
+            "condition": 3,
+            "other_structure": 14,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 9,
+            "schema_hallucination": 43,
+            "schema_linking": 107,
+            "join": 85,
+            "nested_query": 24,
+            "aggregation_grouping": 29,
+            "condition": 3,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "multiple_joins": {
+          "failed": 81,
+          "any": {
+            "syntax_execution": 4,
+            "schema_hallucination": 15,
+            "schema_linking": 54,
+            "join": 57,
+            "nested_query": 11,
+            "aggregation_grouping": 2,
+            "condition": 1,
+            "other_structure": 0,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 4,
+            "schema_hallucination": 15,
+            "schema_linking": 16,
+            "join": 39,
+            "nested_query": 6,
+            "aggregation_grouping": 0,
+            "condition": 1,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "aggregation": {
+          "failed": 257,
+          "any": {
+            "syntax_execution": 4,
+            "schema_hallucination": 54,
+            "schema_linking": 144,
+            "join": 95,
+            "nested_query": 22,
+            "aggregation_grouping": 72,
+            "condition": 7,
+            "other_structure": 22,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 4,
+            "schema_hallucination": 54,
+            "schema_linking": 77,
+            "join": 61,
+            "nested_query": 20,
+            "aggregation_grouping": 35,
+            "condition": 6,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "group_by": {
+          "failed": 138,
+          "any": {
+            "syntax_execution": 2,
+            "schema_hallucination": 22,
+            "schema_linking": 85,
+            "join": 50,
+            "nested_query": 8,
+            "aggregation_grouping": 41,
+            "condition": 1,
+            "other_structure": 11,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 2,
+            "schema_hallucination": 22,
+            "schema_linking": 47,
+            "join": 34,
+            "nested_query": 8,
+            "aggregation_grouping": 24,
+            "condition": 1,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "having": {
+          "failed": 40,
+          "any": {
+            "syntax_execution": 2,
+            "schema_hallucination": 7,
+            "schema_linking": 23,
+            "join": 18,
+            "nested_query": 6,
+            "aggregation_grouping": 12,
+            "condition": 1,
+            "other_structure": 0,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 2,
+            "schema_hallucination": 7,
+            "schema_linking": 11,
+            "join": 7,
+            "nested_query": 6,
+            "aggregation_grouping": 6,
+            "condition": 1,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "nested_query": {
+          "failed": 55,
+          "any": {
+            "syntax_execution": 4,
+            "schema_hallucination": 10,
+            "schema_linking": 25,
+            "join": 26,
+            "nested_query": 22,
+            "aggregation_grouping": 22,
+            "condition": 0,
+            "other_structure": 10,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 4,
+            "schema_hallucination": 10,
+            "schema_linking": 5,
+            "join": 10,
+            "nested_query": 19,
+            "aggregation_grouping": 7,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "deep_nesting": {
+          "failed": 0,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 0,
+            "join": 0,
+            "nested_query": 0,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 0,
+            "join": 0,
+            "nested_query": 0,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "set_operation": {
+          "failed": 56,
+          "any": {
+            "syntax_execution": 3,
+            "schema_hallucination": 10,
+            "schema_linking": 33,
+            "join": 28,
+            "nested_query": 14,
+            "aggregation_grouping": 3,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 3,
+            "schema_hallucination": 10,
+            "schema_linking": 18,
+            "join": 16,
+            "nested_query": 9,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "order_by": {
+          "failed": 124,
+          "any": {
+            "syntax_execution": 2,
+            "schema_hallucination": 19,
+            "schema_linking": 75,
+            "join": 48,
+            "nested_query": 5,
+            "aggregation_grouping": 44,
+            "condition": 1,
+            "other_structure": 23,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 2,
+            "schema_hallucination": 19,
+            "schema_linking": 30,
+            "join": 37,
+            "nested_query": 4,
+            "aggregation_grouping": 28,
+            "condition": 1,
+            "other_structure": 3,
+            "unexplained": 0
+          }
+        },
+        "limit": {
+          "failed": 117,
+          "any": {
+            "syntax_execution": 2,
+            "schema_hallucination": 18,
+            "schema_linking": 73,
+            "join": 46,
+            "nested_query": 5,
+            "aggregation_grouping": 42,
+            "condition": 0,
+            "other_structure": 20,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 2,
+            "schema_hallucination": 18,
+            "schema_linking": 30,
+            "join": 35,
+            "nested_query": 4,
+            "aggregation_grouping": 26,
+            "condition": 0,
+            "other_structure": 2,
+            "unexplained": 0
+          }
+        }
+      },
+      "syntax_execution_kinds": {
+        "syntax error": 4,
+        "incomplete input": 3,
+        "parser stack overflow": 3,
+        "unrecognized token": 1,
+        "misuse of aggregate": 1
+      }
+    },
+    "mistral7b": {
+      "evaluated": 1034,
+      "failed": 462,
+      "ex": 0.5531914893617021,
+      "ex_by_structure": {
+        "simple": {
+          "count": 157,
+          "ex": 0.643312101910828
+        },
+        "join": {
+          "count": 408,
+          "ex": 0.49264705882352944
+        },
+        "multiple_joins": {
+          "count": 88,
+          "ex": 0.32954545454545453
+        },
+        "aggregation": {
+          "count": 551,
+          "ex": 0.542649727767695
+        },
+        "group_by": {
+          "count": 277,
+          "ex": 0.44765342960288806
+        },
+        "having": {
+          "count": 79,
+          "ex": 0.3924050632911392
+        },
+        "nested_query": {
+          "count": 83,
+          "ex": 0.39759036144578314
+        },
+        "deep_nesting": {
+          "count": 0,
+          "ex": null
+        },
+        "set_operation": {
+          "count": 80,
+          "ex": 0.275
+        },
+        "order_by": {
+          "count": 237,
+          "ex": 0.5274261603375527
+        },
+        "limit": {
+          "count": 189,
+          "ex": 0.49206349206349204
+        }
+      },
+      "category_any": {
+        "syntax_execution": 87,
+        "schema_hallucination": 16,
+        "schema_linking": 137,
+        "join": 249,
+        "nested_query": 169,
+        "aggregation_grouping": 159,
+        "condition": 31,
+        "other_structure": 103,
+        "unexplained": 1
+      },
+      "category_primary": {
+        "syntax_execution": 87,
+        "schema_hallucination": 16,
+        "schema_linking": 45,
+        "join": 121,
+        "nested_query": 126,
+        "aggregation_grouping": 46,
+        "condition": 18,
+        "other_structure": 2,
+        "unexplained": 1
+      },
+      "by_structure": {
+        "simple": {
+          "failed": 56,
+          "any": {
+            "syntax_execution": 3,
+            "schema_hallucination": 1,
+            "schema_linking": 16,
+            "join": 26,
+            "nested_query": 12,
+            "aggregation_grouping": 1,
+            "condition": 10,
+            "other_structure": 3,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 3,
+            "schema_hallucination": 1,
+            "schema_linking": 12,
+            "join": 23,
+            "nested_query": 10,
+            "aggregation_grouping": 0,
+            "condition": 7,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "join": {
+          "failed": 207,
+          "any": {
+            "syntax_execution": 35,
+            "schema_hallucination": 8,
+            "schema_linking": 76,
+            "join": 113,
+            "nested_query": 82,
+            "aggregation_grouping": 74,
+            "condition": 16,
+            "other_structure": 44,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 35,
+            "schema_hallucination": 8,
+            "schema_linking": 16,
+            "join": 54,
+            "nested_query": 64,
+            "aggregation_grouping": 22,
+            "condition": 8,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "multiple_joins": {
+          "failed": 59,
+          "any": {
+            "syntax_execution": 12,
+            "schema_hallucination": 4,
+            "schema_linking": 21,
+            "join": 37,
+            "nested_query": 31,
+            "aggregation_grouping": 16,
+            "condition": 11,
+            "other_structure": 9,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 12,
+            "schema_hallucination": 4,
+            "schema_linking": 2,
+            "join": 10,
+            "nested_query": 23,
+            "aggregation_grouping": 1,
+            "condition": 7,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "aggregation": {
+          "failed": 252,
+          "any": {
+            "syntax_execution": 59,
+            "schema_hallucination": 7,
+            "schema_linking": 72,
+            "join": 128,
+            "nested_query": 74,
+            "aggregation_grouping": 104,
+            "condition": 10,
+            "other_structure": 53,
+            "unexplained": 1
+          },
+          "primary": {
+            "syntax_execution": 59,
+            "schema_hallucination": 7,
+            "schema_linking": 23,
+            "join": 69,
+            "nested_query": 53,
+            "aggregation_grouping": 39,
+            "condition": 1,
+            "other_structure": 0,
+            "unexplained": 1
+          }
+        },
+        "group_by": {
+          "failed": 153,
+          "any": {
+            "syntax_execution": 43,
+            "schema_hallucination": 5,
+            "schema_linking": 42,
+            "join": 77,
+            "nested_query": 55,
+            "aggregation_grouping": 66,
+            "condition": 0,
+            "other_structure": 31,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 43,
+            "schema_hallucination": 5,
+            "schema_linking": 10,
+            "join": 35,
+            "nested_query": 36,
+            "aggregation_grouping": 24,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "having": {
+          "failed": 48,
+          "any": {
+            "syntax_execution": 11,
+            "schema_hallucination": 1,
+            "schema_linking": 13,
+            "join": 22,
+            "nested_query": 24,
+            "aggregation_grouping": 26,
+            "condition": 0,
+            "other_structure": 4,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 11,
+            "schema_hallucination": 1,
+            "schema_linking": 1,
+            "join": 7,
+            "nested_query": 20,
+            "aggregation_grouping": 8,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "nested_query": {
+          "failed": 50,
+          "any": {
+            "syntax_execution": 8,
+            "schema_hallucination": 3,
+            "schema_linking": 15,
+            "join": 32,
+            "nested_query": 23,
+            "aggregation_grouping": 24,
+            "condition": 3,
+            "other_structure": 13,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 8,
+            "schema_hallucination": 3,
+            "schema_linking": 4,
+            "join": 11,
+            "nested_query": 20,
+            "aggregation_grouping": 3,
+            "condition": 1,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "deep_nesting": {
+          "failed": 0,
+          "any": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 0,
+            "join": 0,
+            "nested_query": 0,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 0,
+            "schema_hallucination": 0,
+            "schema_linking": 0,
+            "join": 0,
+            "nested_query": 0,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "set_operation": {
+          "failed": 58,
+          "any": {
+            "syntax_execution": 16,
+            "schema_hallucination": 4,
+            "schema_linking": 16,
+            "join": 34,
+            "nested_query": 50,
+            "aggregation_grouping": 18,
+            "condition": 0,
+            "other_structure": 6,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 16,
+            "schema_hallucination": 4,
+            "schema_linking": 0,
+            "join": 0,
+            "nested_query": 38,
+            "aggregation_grouping": 0,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        },
+        "order_by": {
+          "failed": 112,
+          "any": {
+            "syntax_execution": 26,
+            "schema_hallucination": 3,
+            "schema_linking": 39,
+            "join": 64,
+            "nested_query": 49,
+            "aggregation_grouping": 49,
+            "condition": 1,
+            "other_structure": 53,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 26,
+            "schema_hallucination": 3,
+            "schema_linking": 13,
+            "join": 27,
+            "nested_query": 33,
+            "aggregation_grouping": 7,
+            "condition": 1,
+            "other_structure": 2,
+            "unexplained": 0
+          }
+        },
+        "limit": {
+          "failed": 96,
+          "any": {
+            "syntax_execution": 25,
+            "schema_hallucination": 3,
+            "schema_linking": 31,
+            "join": 59,
+            "nested_query": 49,
+            "aggregation_grouping": 49,
+            "condition": 0,
+            "other_structure": 48,
+            "unexplained": 0
+          },
+          "primary": {
+            "syntax_execution": 25,
+            "schema_hallucination": 3,
+            "schema_linking": 5,
+            "join": 23,
+            "nested_query": 33,
+            "aggregation_grouping": 7,
+            "condition": 0,
+            "other_structure": 0,
+            "unexplained": 0
+          }
+        }
+      },
+      "syntax_execution_kinds": {
+        "ambiguous column name": 48,
+        "syntax error": 14,
+        "incomplete input": 11,
+        "no such function": 7,
+        "unrecognized token": 3,
+        "misuse of aggregate": 1,
+        "wrong number of arguments to function COUNT()": 1,
+        "misuse of aggregate function COUNT()": 1,
+        "misuse of aggregate function SUM()": 1
+      }
+    }
+  }
+}

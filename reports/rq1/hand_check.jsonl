@@ -1,0 +1,89 @@
+{"system": "heuristic", "id": "dev_0901", "auto_primary": "nested_query", "verdict": "agree", "comment": "INTERSECT of two joins reduced to a bare table scan"}
+{"system": "heuristic", "id": "dev_0945", "auto_primary": "nested_query", "verdict": "agree", "comment": "missing the avg() subquery; projection is also nonsense (avg of a name)"}
+{"system": "heuristic", "id": "dev_0379", "auto_primary": "nested_query", "verdict": "agree", "comment": "INTERSECT written as a contradictory AND on one column"}
+{"system": "heuristic", "id": "dev_0036", "auto_primary": "join", "verdict": "agree", "comment": "misses the join to singer_in_concert, counts singers instead"}
+{"system": "heuristic", "id": "dev_0116", "auto_primary": "join", "verdict": "agree", "comment": "no joins to car_makers / countries, so the country filter is lost too"}
+{"system": "heuristic", "id": "dev_0344", "auto_primary": "join", "verdict": "agree", "comment": "misses the join to Documents"}
+{"system": "heuristic", "id": "dev_0554", "auto_primary": "aggregation_grouping", "verdict": "agree", "comment": "count(*) instead of the phone column (gold's lowercase literal would fail anyway)"}
+{"system": "heuristic", "id": "dev_0882", "auto_primary": "aggregation_grouping", "verdict": "agree", "comment": "no count / GROUP BY"}
+{"system": "heuristic", "id": "dev_0117", "auto_primary": "aggregation_grouping", "verdict": "agree", "comment": "spurious GROUP BY MPG"}
+{"system": "heuristic", "id": "dev_0335", "auto_primary": "schema_linking", "verdict": "agree", "comment": "drops the template_type_code column"}
+{"system": "heuristic", "id": "dev_0019", "auto_primary": "schema_linking", "verdict": "agree", "comment": "projects the Highest column instead of sorting by Average"}
+{"system": "heuristic", "id": "dev_0829", "auto_primary": "schema_linking", "verdict": "agree", "comment": "sorts by the wrong column"}
+{"system": "heuristic", "id": "dev_0361", "auto_primary": "condition", "verdict": "agree", "comment": "= plus a LIKE with a trailing space instead of LIKE 'korea'"}
+{"system": "heuristic", "id": "dev_0833", "auto_primary": "condition", "verdict": "agree", "comment": "= instead of !="}
+{"system": "heuristic", "id": "dev_0610", "auto_primary": "condition", "verdict": "agree", "comment": "adds a bogus LIKE on series_name"}
+{"system": "heuristic", "id": "dev_0615", "auto_primary": "other_structure", "verdict": "agree", "comment": "LIMIT 1 instead of 3"}
+{"system": "heuristic", "id": "dev_0800", "auto_primary": "other_structure", "verdict": "agree", "comment": "LIMIT 1 instead of 5"}
+{"system": "heuristic", "id": "dev_0527", "auto_primary": "other_structure", "verdict": "agree", "comment": "missing ORDER BY ... DESC"}
+{"system": "bilstm", "id": "dev_0486", "auto_primary": "syntax_execution", "verdict": "agree", "comment": "degenerate template '(select ...) from ...'; does not parse"}
+{"system": "bilstm", "id": "dev_0333", "auto_primary": "syntax_execution", "verdict": "agree", "comment": "unbalanced parentheses"}
+{"system": "bilstm", "id": "dev_0449", "auto_primary": "syntax_execution", "verdict": "agree", "comment": "same degenerate template as dev_0486"}
+{"system": "bilstm", "id": "dev_0655", "auto_primary": "schema_hallucination", "verdict": "agree", "comment": "`rank` does not exist (Money_Rank)"}
+{"system": "bilstm", "id": "dev_0866", "auto_primary": "schema_hallucination", "verdict": "agree", "comment": "`grades` does not exist"}
+{"system": "bilstm", "id": "dev_0760", "auto_primary": "schema_hallucination", "verdict": "agree", "comment": "`city` is a table, not a column"}
+{"system": "bilstm", "id": "dev_0749", "auto_primary": "nested_query", "verdict": "partial", "comment": "technically nested (subquery vs INTERSECT), but the output is an unrelated query on the wrong table"}
+{"system": "bilstm", "id": "dev_0819", "auto_primary": "nested_query", "verdict": "partial", "comment": "unrelated query on the wrong table; nested is incidental"}
+{"system": "bilstm", "id": "dev_0172", "auto_primary": "nested_query", "verdict": "partial", "comment": "unrelated query (min weight from continents); every category applies"}
+{"system": "bilstm", "id": "dev_0197", "auto_primary": "join", "verdict": "partial", "comment": "spurious self-join, but 'Alton' is also matched against the wrong column"}
+{"system": "bilstm", "id": "dev_0170", "auto_primary": "join", "verdict": "partial", "comment": "unrelated output; join is one of many differences"}
+{"system": "bilstm", "id": "dev_0631", "auto_primary": "join", "verdict": "disagree", "comment": "wrong tables entirely (cartoon / tv_series for a tv_channel question): schema linking is the real cause, the join count is incidental"}
+{"system": "bilstm", "id": "dev_0526", "auto_primary": "aggregation_grouping", "verdict": "partial", "comment": "wrong tables (students) as well as missing GROUP BY / HAVING"}
+{"system": "bilstm", "id": "dev_0939", "auto_primary": "aggregation_grouping", "verdict": "partial", "comment": "wrong tables (owners / sizes); aggregation is incidental"}
+{"system": "bilstm", "id": "dev_0730", "auto_primary": "aggregation_grouping", "verdict": "partial", "comment": "wrong table (city) as well as wrong aggregates"}
+{"system": "bilstm", "id": "dev_0854", "auto_primary": "schema_linking", "verdict": "agree", "comment": "conductor table instead of orchestra"}
+{"system": "bilstm", "id": "dev_0093", "auto_primary": "schema_linking", "verdict": "agree", "comment": "cars_data / continent instead of car_makers"}
+{"system": "bilstm", "id": "dev_0561", "auto_primary": "schema_linking", "verdict": "agree", "comment": "courses instead of addresses"}
+{"system": "bilstm", "id": "dev_0813", "auto_primary": "condition", "verdict": "agree", "comment": "160000 copied as 60"}
+{"system": "bilstm", "id": "dev_0826", "auto_primary": "condition", "verdict": "agree", "comment": "= instead of !="}
+{"system": "bilstm", "id": "dev_0975", "auto_primary": "condition", "verdict": "agree", "comment": "> instead of <"}
+{"system": "bilstm", "id": "dev_0680", "auto_primary": "other_structure", "verdict": "agree", "comment": "sorts by birth_date instead of name"}
+{"system": "bilstm", "id": "dev_0825", "auto_primary": "other_structure", "verdict": "agree", "comment": "DESC instead of ASC"}
+{"system": "flant5", "id": "dev_0111", "auto_primary": "syntax_execution", "verdict": "agree", "comment": "output cut off (incomplete input), after wrong joins"}
+{"system": "flant5", "id": "dev_0576", "auto_primary": "syntax_execution", "verdict": "agree", "comment": "degenerate repetition until the SQLite parser overflows"}
+{"system": "flant5", "id": "dev_0798", "auto_primary": "syntax_execution", "verdict": "agree", "comment": "avg() in WHERE instead of HAVING"}
+{"system": "flant5", "id": "dev_0736", "auto_primary": "schema_hallucination", "verdict": "agree", "comment": "city has no Country column"}
+{"system": "flant5", "id": "dev_0468", "auto_primary": "schema_hallucination", "verdict": "agree", "comment": "table `winners` does not exist"}
+{"system": "flant5", "id": "dev_0996", "auto_primary": "schema_hallucination", "verdict": "agree", "comment": "breed_type / size_type do not exist"}
+{"system": "flant5", "id": "dev_0280", "auto_primary": "nested_query", "verdict": "agree", "comment": "max(year_awarded) subquery instead of ORDER BY bonus"}
+{"system": "flant5", "id": "dev_0507", "auto_primary": "nested_query", "verdict": "partial", "comment": "misreads the question as a filter; nested is one symptom"}
+{"system": "flant5", "id": "dev_0172", "auto_primary": "nested_query", "verdict": "agree", "comment": "EXCEPT instead of != on the maker, plus misattributed columns"}
+{"system": "flant5", "id": "dev_0710", "auto_primary": "join", "verdict": "agree", "comment": "no join to country; Region asked of city"}
+{"system": "flant5", "id": "dev_0103", "auto_primary": "join", "verdict": "agree", "comment": "skips cars_data; year asked of car_names"}
+{"system": "flant5", "id": "dev_0764", "auto_primary": "join", "verdict": "partial", "comment": "columns are nonsense (English = \"IsOfficial\"); join is incidental"}
+{"system": "flant5", "id": "dev_0131", "auto_primary": "aggregation_grouping", "verdict": "agree", "comment": "max() instead of ORDER BY ... LIMIT 1, plus misattributed columns"}
+{"system": "flant5", "id": "dev_0820", "auto_primary": "aggregation_grouping", "verdict": "agree", "comment": "ORDER BY count(*) instead of max(Percentage)"}
+{"system": "flant5", "id": "dev_0423", "auto_primary": "aggregation_grouping", "verdict": "agree", "comment": "GROUP BY / sum(total_spent) instead of ORDER BY num_of_ticket"}
+{"system": "flant5", "id": "dev_0237", "auto_primary": "schema_linking", "verdict": "agree", "comment": "joins airports instead of flights"}
+{"system": "flant5", "id": "dev_0769", "auto_primary": "schema_linking", "verdict": "agree", "comment": "country.CountryCode instead of country.Code"}
+{"system": "flant5", "id": "dev_0583", "auto_primary": "schema_linking", "verdict": "agree", "comment": "students.address_id instead of permanent_address_id"}
+{"system": "flant5", "id": "dev_0603", "auto_primary": "condition", "verdict": "agree", "comment": "'english' instead of 'English'"}
+{"system": "flant5", "id": "dev_0458", "auto_primary": "condition", "verdict": "agree", "comment": "'left' instead of 'L'"}
+{"system": "flant5", "id": "dev_0526", "auto_primary": "condition", "verdict": "agree", "comment": "< 2 instead of <= 2 (the question says 'less than 2'; gold's <= is arguable)"}
+{"system": "flant5", "id": "dev_0453", "auto_primary": "other_structure", "verdict": "agree", "comment": "DESC: youngest instead of oldest"}
+{"system": "flant5", "id": "dev_0412", "auto_primary": "other_structure", "verdict": "agree", "comment": "missing DESC"}
+{"system": "flant5", "id": "dev_0454", "auto_primary": "other_structure", "verdict": "agree", "comment": "DESC: youngest instead of oldest"}
+{"system": "mistral7b", "id": "dev_0007", "auto_primary": "syntax_execution", "verdict": "agree", "comment": "ambiguous Singer_ID inside its own derived table"}
+{"system": "mistral7b", "id": "dev_0897", "auto_primary": "syntax_execution", "verdict": "agree", "comment": "`ID NOT EXISTS (...)` is not SQL"}
+{"system": "mistral7b", "id": "dev_0022", "auto_primary": "syntax_execution", "verdict": "agree", "comment": "ambiguous concert_ID after an unneeded third join"}
+{"system": "mistral7b", "id": "dev_0731", "auto_primary": "schema_hallucination", "verdict": "agree", "comment": "column `type` does not exist"}
+{"system": "mistral7b", "id": "dev_0542", "auto_primary": "schema_hallucination", "verdict": "partial", "comment": "the missing column is from its own CTE: a self-inflicted execution error rather than a schema hallucination"}
+{"system": "mistral7b", "id": "dev_0504", "auto_primary": "schema_hallucination", "verdict": "agree", "comment": "battle_id does not exist"}
+{"system": "mistral7b", "id": "dev_0769", "auto_primary": "nested_query", "verdict": "agree", "comment": "subquery instead of join; also drops IsOfficial = 'T'"}
+{"system": "mistral7b", "id": "dev_0062", "auto_primary": "nested_query", "verdict": "agree", "comment": "LEFT JOIN ... IS NULL instead of NOT IN"}
+{"system": "mistral7b", "id": "dev_0708", "auto_primary": "nested_query", "verdict": "agree", "comment": "looks Anguilla up as a city through a subquery"}
+{"system": "mistral7b", "id": "dev_0149", "auto_primary": "join", "verdict": "agree", "comment": "extra join through car_names counts the wrong thing"}
+{"system": "mistral7b", "id": "dev_0945", "auto_primary": "join", "verdict": "partial", "comment": "gold itself cross-joins Treatments with no ON; Mistral's proper join is arguably the better query"}
+{"system": "mistral7b", "id": "dev_0309", "auto_primary": "join", "verdict": "agree", "comment": "LEFT JOIN Templates adds templates with zero documents"}
+{"system": "mistral7b", "id": "dev_0960", "auto_primary": "aggregation_grouping", "verdict": "gold_error", "comment": "'youngest dog' is MIN(age), as Mistral wrote; gold uses max(age)"}
+{"system": "mistral7b", "id": "dev_0888", "auto_primary": "aggregation_grouping", "verdict": "agree", "comment": "groups by name and counts distinct friends"}
+{"system": "mistral7b", "id": "dev_0541", "auto_primary": "aggregation_grouping", "verdict": "agree", "comment": "different count expression and GROUP BY keys"}
+{"system": "mistral7b", "id": "dev_0168", "auto_primary": "schema_linking", "verdict": "agree", "comment": "Model instead of Make, and < instead of > on horsepower"}
+{"system": "mistral7b", "id": "dev_0837", "auto_primary": "schema_linking", "verdict": "agree", "comment": "projects an extra column"}
+{"system": "mistral7b", "id": "dev_0311", "auto_primary": "schema_linking", "verdict": "agree", "comment": "Ref_Template_Types used without joining it"}
+{"system": "mistral7b", "id": "dev_0083", "auto_primary": "condition", "verdict": "agree", "comment": "'Cat' instead of 'cat'"}
+{"system": "mistral7b", "id": "dev_0787", "auto_primary": "condition", "verdict": "agree", "comment": "IsOfficial = 'Yes' instead of 'T'"}
+{"system": "mistral7b", "id": "dev_0554", "auto_primary": "condition", "verdict": "gold_error", "comment": "Mistral's 'Timmothy' / 'Ward' matches the data; gold's lowercase literals return no rows"}
+{"system": "mistral7b", "id": "dev_0414", "auto_primary": "other_structure", "verdict": "agree", "comment": "ASC instead of DESC"}
+{"system": "mistral7b", "id": "dev_0613", "auto_primary": "other_structure", "verdict": "agree", "comment": "DESC where gold sorts ascending ('sorted by rating' is ambiguous)"}
+{"system": "mistral7b", "id": "dev_0597", "auto_primary": "unexplained", "verdict": "agree", "comment": "adds the two counts into one column; correctly left unexplained"}

@@ -19,3 +19,6 @@ __pycache__/
 
 # miscellaneous
 misc/
+
+# Run folders shared outside git (Drive), unpacked at the repo root
+/*_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*/

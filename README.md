@@ -266,6 +266,65 @@ All 138 lines pass G1–G3, and their translations match gold on EX and EM for a
 - **Few-shot pool:** use `fewshot_pool(load_gold_trc(), exclude_db=db_id)` from `text2sql/trc_gold.py`. It skips the 8 lines marked `fewshot_ok: false`, where gold disagrees with its question (for example a lowercase literal that matches no rows, or a column the question asks for that gold leaves out; `note` says which). It also skips the question's own database. The dev subset is the evaluation set, so examples from the same database would leak its schema, and the ids used should be reported.
 - Each line's `features` gives its relation count, `EXISTS` depth (91 lines at depth 0, 45 at 1, 2 at 2), and whether it uses DISTINCT, OR, LIKE, BETWEEN or `!=`, for picking varied examples.
 
+#### RQ1 failure analysis
+
+`scripts/rq1_analysis.py` compares how the systems fail. It reads each scored run's `eval/per_example.jsonl` (score the run with `scripts/evaluate.py` first) and assigns every failed query (EX = 0) the proposal's failure categories. It then crosses those categories with the gold query's SQL structure.
+
+```bash
+.venv/bin/python scripts/rq1_analysis.py heuristic=runs/heuristic_<date>_a bilstm=runs/bilstm_<date>_a \
+    flant5=runs/flant5_<date>_full mistral7b=runs/mistral7b-base_<date>_full
+```
+
+| Category | Assigned when |
+| --- | --- |
+| Syntax / execution | no SQL, syntax error, execution error or timeout (for example `ambiguous column name`) |
+| Schema hallucination | a table, or a column that exists nowhere in the database |
+| Schema linking | real tables or columns, but the wrong ones: a wrong table, a wrong or missing selected column, or a real column on a table that lacks it |
+| Join | a different number of JOINs, or joins on other key columns |
+| Nested / set op | a different nesting depth or set operation |
+| Aggregation / grouping | different aggregates, GROUP BY or HAVING, or grouping by other columns |
+| Condition | same tables and columns, but different WHERE / HAVING values, operators or AND/OR |
+| ORDER BY / LIMIT / DISTINCT | sort key or direction, LIMIT presence or value, or DISTINCT differs |
+| Unexplained | none of the above; the query has to be read |
+
+The structural labels come from the shared failure labeler; the rest are detected in `text2sql/rq1_analysis.py`. A failure can fall in several categories. The **primary** category picks one per failure, so a table can add up to 100%. Errors come first, then structural causes, then content: a missing JOIN also changes the tables used, so it counts as a join failure, not schema linking.
+
+Output goes to `reports/rq1/`:
+
+| File | Contents |
+| --- | --- |
+| `rq1_tables.md` | EX by structure, category shares per system, why queries did not run, and category × structure per system |
+| `rq1_metrics.json` | the same numbers |
+| `failures.jsonl` | every failure with its labels and categories |
+| `review_sample.jsonl` | three random failures per system and primary category |
+| `hand_check.md` | the hand-checked verdicts for that sample (`hand_check.jsonl` for code) |
+| `findings.md` | the written RQ1 findings (hand-written, not generated) |
+
+#### RQ3: direct SQL vs TRC
+
+`scripts/rq3_analysis.py` compares a direct-SQL run and a TRC run of the same model on the frozen TRC subset. Score both with `scripts/evaluate_trc.py` first:
+
+```bash
+.venv/bin/python scripts/evaluate_trc.py runs/mistral7b-trc_<date>_full runs/mistral7b-base_<date>_full \
+    --fallback runs/mistral7b-base_<date>_full
+.venv/bin/python scripts/rq3_analysis.py --trc runs/mistral7b-trc_<date>_full --direct runs/mistral7b-base_<date>_full
+```
+
+The first 15 subset ids were used to develop the TRC prompt (`docs/trc_prompt_development.md`), so `reports/rq3/rq3_tables.md` reports three groups:
+- the 244 held-out ids first (the numbers to report);
+- all 259 ids;
+- the 15 development ids, headline and paired rows only.
+
+`--dev-ids` changes how many leading ids count as development ids. For each group the tables contain:
+- EM / EX / VAL / COV, with TRC without repair successes and with fallback as secondary rows;
+- a paired comparison on the same queries with an exact McNemar test, both for all queries in the group and for the ones that passed every gate;
+- results by gold structure;
+- per-gate failures and repair successes;
+- the kind of mistake behind each gate failure (commas for AND, SQL inside TRC, an attribute on the wrong relation, ...);
+- both systems' RQ1 failure categories.
+
+`gate_failures.jsonl` and `disagreements.jsonl` list the individual queries. `hand_check.md` reads the 35 gate-passing queries where only one system is right, and `findings.md` is the written result.
+
 #### Heuristic baseline
 
 A rule-based system (`text2sql/heuristic.py`, CPU only, no training) that gives the lower

@@ -1,0 +1,35 @@
+{"id": "dev_0008", "right": "trc", "cause": "extra join", "note": "joins singer_in_concert, so only singers with a concert remain"}
+{"id": "dev_0037", "right": "trc", "cause": "non-SQLite function", "note": "YEAR(concert.Year) does not exist in SQLite"}
+{"id": "dev_0058", "right": "trc", "cause": "value case", "note": "'Cat' / 'Dog' where the data says 'cat' / 'dog'"}
+{"id": "dev_0076", "right": "trc", "cause": "extra join", "note": "joins Pets and adds GROUP BY / HAVING"}
+{"id": "dev_0179", "right": "trc", "cause": "needless subquery", "note": "compares Airline with a uid from a subquery"}
+{"id": "dev_0183", "right": "trc", "cause": "extra join", "note": "joins airports on a made-up link"}
+{"id": "dev_0246", "right": "trc", "cause": "needless subquery", "note": "subquery plus an invented Abbreviation = 'UA' filter"}
+{"id": "dev_0300", "right": "trc", "cause": "extra join", "note": "joins two tables to return a type description instead of the document description"}
+{"id": "dev_0328", "right": "trc", "cause": "extra column", "note": "adds Template_ID"}
+{"id": "dev_0386", "right": "trc", "cause": "extra column", "note": "adds Name"}
+{"id": "dev_0496", "right": "trc", "cause": "extra column", "note": "adds id, name and tonnage"}
+{"id": "dev_0523", "right": "trc", "cause": "extra join", "note": "joins Courses and adds course_name"}
+{"id": "dev_0553", "right": "trc", "cause": "extra join", "note": "joins a Phone_Numbers table and returns the id"}
+{"id": "dev_0600", "right": "trc", "cause": "needless subquery", "note": "looks the series name up in TV_series"}
+{"id": "dev_0651", "right": "trc", "cause": "extra column", "note": "adds Poker_Player_ID"}
+{"id": "dev_0652", "right": "trc", "cause": "extra column", "note": "adds Poker_Player_ID"}
+{"id": "dev_0699", "right": "trc", "cause": "extra join", "note": "takes state from a joined AREA_CODE_STATE table"}
+{"id": "dev_0708", "right": "trc", "cause": "needless subquery", "note": "looks Anguilla up as a city"}
+{"id": "dev_0780", "right": "trc", "cause": "other reading", "note": "NOT IN (countries with no English at all); gold and TRC read 'any non-English language'"}
+{"id": "dev_0781", "right": "trc", "cause": "other reading", "note": "same as dev_0780"}
+{"id": "dev_0868", "right": "trc", "cause": "needless subquery", "note": "a nest of Friend / Likes subqueries for a one-table lookup"}
+{"id": "dev_0964", "right": "trc", "cause": "extra column", "note": "adds dog_id"}
+{"id": "dev_0038", "right": "direct", "cause": "unlinked variable", "note": "singer is never linked to singer_in_concert: a cross product"}
+{"id": "dev_0320", "right": "direct", "cause": "wrong relation", "note": "Ref_Template_Types instead of Templates"}
+{"id": "dev_0353", "right": "direct", "cause": "unlinked variable", "note": "Ref_Template_Types never linked to Templates: a cross product"}
+{"id": "dev_0355", "right": "direct", "cause": "wrong projection", "note": "returns the type code, not the template ids (Templates never bound)"}
+{"id": "dev_0531", "right": "direct", "cause": "wrong relation", "note": "matches 'computer' against degree programs, not department names"}
+{"id": "dev_0623", "right": "direct", "cause": "wrong projection", "note": "adds Country"}
+{"id": "dev_0661", "right": "direct", "cause": "wrong projection", "note": "returns Poker_Player_ID instead of joining people for the name"}
+{"id": "dev_0963", "right": "direct", "cause": "wrong relation", "note": "Owners instead of Professionals"}
+{"id": "dev_0971", "right": "direct", "cause": "wrong projection", "note": "first_name instead of role_code"}
+{"id": "dev_0972", "right": "direct", "cause": "unrelated query", "note": "dogs / breeds / sizes for a question about owners"}
+{"id": "dev_1009", "right": "direct", "cause": "wrong projection", "note": "Singer_ID instead of Name"}
+{"id": "dev_1019", "right": "direct", "cause": "unlinked variable", "note": "song and singer never linked, plus an extra Singer_ID"}
+{"id": "dev_1031", "right": "direct", "cause": "wrong relation", "note": "compares feature_type_code with 'AirCon' instead of joining the features table"}
