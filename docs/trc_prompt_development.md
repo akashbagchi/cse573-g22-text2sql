@@ -92,3 +92,76 @@ Reason: the placeholder was copied literally, 10 of 11 retries still failed, and
 added an explanation after the query.
 
 The model, decoding settings, gates and single repair retry are unchanged.
+
+## trc_v2 results
+
+### Development ids (15)
+
+Run `mistral7b-trc_2026-11-29_dry2`, commit `eb55eae`.
+
+| Measure | Value |
+|---|---|
+| Status | 8 ok, 7 gate_failed |
+| Repair retry | 7 retried, 0 repaired |
+| EM / EX (n = 15) | 53.3 / 46.7 |
+| VAL / COV (n = 15) | 53.3 / 53.3 |
+
+### Full run
+
+Run `mistral7b-trc_2026-11-29_full`, commit `eb55eae`: all 259 subset ids, model and
+decoding settings as in the `trc_v1` run, 8 few-shot examples, one repair retry. Status:
+163 ok, 96 gate_failed, no errors or timeouts.
+
+Direct SQL is run `mistral7b-base_2026-11-29_full` (commit `6a8e21d`, prompt
+`mistral_sql_v1`: no few-shot examples, no retry), scored on the same ids.
+
+**The first 15 ids are development ids. The held-out 244 are the numbers to report.**
+
+| Ids | System | EM | EX | VAL | COV |
+|---|---|---:|---:|---:|---:|
+| held-out 244 | TRC | 46.3 | 48.4 | 63.5 | 63.5 |
+| held-out 244 | direct SQL | 51.2 | 65.6 | 93.4 | - |
+| all 259 | TRC | 46.7 | 48.3 | 62.9 | 62.9 |
+| all 259 | direct SQL | 50.2 | 64.1 | 91.9 | - |
+
+| Repair retry (TRC) | held-out 244 | all 259 |
+|---|---:|---:|
+| Passed all gates on the first try | 138 (56.6%) | 146 (56.4%) |
+| Retried | 106 | 113 |
+| Repaired | 17 | 17 |
+| EX on repaired (%) | 35.3 | 35.3 |
+
+| Failing gate, final try | held-out 244 | all 259 |
+|---|---:|---:|
+| parse | 50 | 55 |
+| schema | 39 | 41 |
+| scope, nesting, execute | 0 | 0 |
+| total | 89 | 96 |
+
+Failure types of the final try. The labels are assigned by rules from the error message
+and the TRC text. A query that fails the schema gate can have several labels.
+
+| Failure type | held-out 244 | all 259 |
+|---|---:|---:|
+| parse: commas between conditions | 30 | 30 |
+| parse: other syntax | 10 | 10 |
+| parse: malformed table binding (column, two arguments or prefix) | 6 | 8 |
+| parse: SQL subquery `(SELECT ...)` inside TRC | 1 | 4 |
+| parse: unbalanced parentheses or braces | 3 | 3 |
+| schema: column not in that table | 18 | 19 |
+| schema: variable never bound | 19 | 19 |
+| schema: unknown table | 11 | 11 |
+| schema: `EXISTS` variable given no table | 5 | 5 |
+| schema: variable used outside its `EXISTS` | 4 | 5 |
+| schema: table binding inside `OR` / `NOT` | 4 | 4 |
+| schema: variable bound twice | 4 | 4 |
+| schema: returns a variable from inside `EXISTS` | 3 | 3 |
+
+To reproduce these tables from the two run folders (`runs/` is not in the repository),
+after scoring the TRC run with `scripts/evaluate_trc.py --fallback <direct run>` and the
+direct run with `scripts/evaluate.py`:
+
+```bash
+python scripts/analyze_trc_run.py runs/mistral7b-trc_2026-11-29_full runs/mistral7b-base_2026-11-29_full
+python scripts/trc_extra_checks.py runs/mistral7b-trc_2026-11-29_full runs/mistral7b-base_2026-11-29_full
+```
