@@ -1,0 +1,22 @@
+[
+  {"id": "dev_0008", "note": "selection + DISTINCT",
+   "trc": "{ DISTINCT s.country | singer(s) AND s.age > 20 }"},
+  {"id": "dev_0014", "note": "BETWEEN",
+   "trc": "{ s.location, s.name | stadium(s) AND s.capacity BETWEEN 5000 AND 10000 }"},
+  {"id": "dev_0039", "note": "LIKE",
+   "trc": "{ s.name, s.country | singer(s) AND s.song_name LIKE '%Hey%' }"},
+  {"id": "dev_0069", "note": "projection of two attributes",
+   "trc": "{ p.petid, p.weight | pets(p) AND p.pet_age > 1 }"},
+  {"id": "dev_0037", "note": "three-way join through tuple-variable links",
+   "trc": "{ s.name | singer_in_concert(sc) AND singer(s) AND concert(c) AND sc.singer_id = s.singer_id AND sc.concert_id = c.concert_id AND c.year = 2014 }"},
+  {"id": "dev_0057", "note": "join + OR",
+   "trc": "{ DISTINCT st.fname | student(st) AND has_pet(hp) AND pets(p) AND st.stuid = hp.stuid AND p.petid = hp.petid AND (p.pettype = 'cat' OR p.pettype = 'dog') }"},
+  {"id": "dev_0075", "note": "EXISTS (one level), becomes IN (SELECT ...)",
+   "trc": "{ DISTINCT st.fname, st.age | student(st) AND EXISTS hp (has_pet(hp) AND hp.stuid = st.stuid) }"},
+  {"id": "dev_0099", "note": "four-way join",
+   "trc": "{ DISTINCT m.maker | car_makers(m) AND model_list(ml) AND car_names(cn) AND cars_data(cd) AND m.id = ml.maker AND ml.model = cn.model AND cn.makeid = cd.id AND cd.year = 1970 }"},
+  {"id": "dev_0151", "note": "OR across joined relations",
+   "trc": "{ DISTINCT ml.model | car_names(cn) AND model_list(ml) AND car_makers(mk) AND cars_data(cd) AND cn.model = ml.model AND ml.maker = mk.id AND cn.makeid = cd.id AND (mk.fullname = 'General Motors' OR cd.weight > 3500) }"},
+  {"id": "dev_0084", "note": "two nested EXISTS levels (the v1 maximum), Unicode syntax",
+   "trc": "{ st.lname | student(st) ∧ ∃ hp (has_pet(hp) ∧ hp.stuid = st.stuid ∧ ∃ p (pets(p) ∧ p.petid = hp.petid ∧ p.pet_age = 3 ∧ p.pettype = 'cat')) }"}
+]
