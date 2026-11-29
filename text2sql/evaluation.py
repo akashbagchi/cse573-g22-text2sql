@@ -46,7 +46,7 @@ from text2sql.vendor.test_suite_sql_eval.process_sql import get_schema, get_sql
 
 HARDNESS_LEVELS = ("easy", "medium", "hard", "extra")
 STATUSES = ("ok", "no_sql", "gate_failed", "error", "timeout")
-SYSTEMS = ("heuristic", "bilstm", "flant5", "mistral7b-base", "mistral7b-qlora", "mistral7b-trc")
+SYSTEMS = ("heuristic", "bilstm", "flant5", "mistral7b-base", "mistral7b-fewshot", "mistral7b-qlora", "mistral7b-trc")
 # Written by scripts/make_sanity_runs.py to check the evaluator itself.
 SANITY_SYSTEMS = ("sanity-gold", "sanity-broken")
 

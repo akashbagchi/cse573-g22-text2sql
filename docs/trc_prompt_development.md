@@ -165,3 +165,7 @@ direct run with `scripts/evaluate.py`:
 python scripts/analyze_trc_run.py runs/mistral7b-trc_2026-11-29_full runs/mistral7b-base_2026-11-29_full
 python scripts/trc_extra_checks.py runs/mistral7b-trc_2026-11-29_full runs/mistral7b-base_2026-11-29_full
 ```
+
+## Matched few-shot direct control
+
+EM / EX / VAL (predictions that fail to run). Held-out 244: TRC `trc_v2` 46.3 / 48.4 / 63.5 (89), direct zero-shot `mistral7b-base` 51.2 / 65.6 / 93.4 (16), direct 8-shot `mistral7b-fewshot` 45.1 / 60.7 / 89.3 (26). All 259: TRC 46.7 / 48.3 / 62.9 (96), direct zero-shot 50.2 / 64.1 / 91.9 (21), direct 8-shot 43.6 / 59.1 / 88.0 (31).
