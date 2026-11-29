@@ -43,22 +43,21 @@ result.rows, result.error           # the rows, or why it failed
 ```
 #### Schema Serialization
 
-Converts Spider database schemas into a consistent text format, including tables, columns, data types, primary keys, and foreign keys.
+Converts Spider database schemas into a consistent text format for model input, including tables, columns, data types, primary keys, and foreign keys.
 
 ```python
-import json
+from text2sql.spider import load_schemas
 from text2sql.schema_serializer import serialize_schema
 
-with open("data/spider/tables.json") as f:
-    schemas = json.load(f)
+schemas = load_schemas()
+schema_text = serialize_schema(schemas["concert_singer"])
 
-schema_text = serialize_schema(schemas[0])
 print(schema_text)
 ```
 
 #### SQL Structure Tagging
 
-Uses SQLGlot to extract structural features from SQL queries, including JOINs, aggregations, GROUP BY, HAVING, nested queries, set operations, ORDER BY, and LIMIT.
+Uses SQLGlot to extract structural features from SQL queries, including JOIN counts, aggregation, GROUP BY, HAVING, nesting depth, set operations, ORDER BY, and LIMIT.
 
 ```python
 from text2sql.sql_tagger import tag_sql
@@ -73,64 +72,154 @@ Example output:
 
 ```python
 {
-    'join_count': 0,
-    'has_aggregation': True,
-    'has_group_by': True,
-    'has_having': False,
-    'nesting_depth': 0,
-    'has_set_operation': False,
-    'has_order_by': False,
-    'has_limit': False
+    "join_count": 0,
+    "has_aggregation": True,
+    "has_group_by": True,
+    "has_having": False,
+    "nesting_depth": 0,
+    "has_set_operation": False,
+    "has_order_by": False,
+    "has_limit": False
 }
 ```
 
-#### Generate Tagged Dataset
+#### Generate Tagged Datasets
 
-Generate serialized schemas and SQL structure tags for all Spider development examples:
+Generate serialized schemas and SQL structure tags for both Spider development and training splits.
 
 ```bash
-.venv/bin/python scripts/prepare_data_B.py
+# Generate both splits
+.venv/bin/python -m scripts.prepare_data --split all
+
+# Generate development split only
+.venv/bin/python -m scripts.prepare_data --split dev
+
+# Generate training split only
+.venv/bin/python -m scripts.prepare_data --split train
 ```
 
-Output: `data/processed/dev_tagged.jsonl`
+Output files:
 
-Each record includes the question, gold SQL, serialized schema, structure tags, and parsing error information.
+| Split | Examples | Output |
+| --- | ---: | --- |
+| Dev | 1,034 | `data/processed/dev_tagged.jsonl` |
+| Train | 8,659 | `data/processed/train_tagged.jsonl` |
+
+Each record contains:
+
+- `id`: Shared example ID (e.g., `dev_0000`, `train_0000`)
+- `db_id`: Database identifier
+- `question`: Natural language question
+- `gold_sql`: Reference SQL query
+- `serialized_schema`: Database schema in text format
+- `structure_tags`: Extracted SQL structural features
+- `parse_error`: SQL parsing error information, if any
+
+Example IDs are consistent with the Spider loader and can be used to match tagged examples with model predictions and evaluation results.
+
 #### Evaluation
 
-Scores a run's `predictions.jsonl` (the shared format: one line per example with
-`id, db_id, question, system, run_id, status, pred_sql, raw_output, intermediate,
-attempts, latency_ms`) and prints EM, EX and VAL overall and by Spider hardness.
+Scores a run's `predictions.jsonl` in the shared prediction format and reports EM, EX, and VAL overall, by Spider hardness, and by SQL structure.
 
-- **EM**: official exact set match from
-  [test-suite-sql-eval](https://github.com/taoyds/test-suite-sql-eval), values ignored.
-- **EX**: official execution match. The queries run through our read-only `sql_runner`,
-  because the official executor would let a predicted `DROP TABLE` change Spider.
+- **EM**: official exact set match from [test-suite-sql-eval](https://github.com/taoyds/test-suite-sql-eval), values ignored.
+- **EX**: official execution match using the read-only `sql_runner`.
 - **VAL**: the prediction runs without error.
 
-The official code is vendored in `text2sql/vendor/test_suite_sql_eval/`, pinned to one
-commit (see its README).
+The official evaluation code is vendored in `text2sql/vendor/test_suite_sql_eval/`.
 
 ```bash
+# Evaluate a single run
 .venv/bin/python scripts/evaluate.py runs/<run_id>
-.venv/bin/python scripts/evaluate.py runs/<run_a> runs/<run_b>   # adds a comparison table
+
+# Compare multiple runs
+.venv/bin/python scripts/evaluate.py runs/<run_a> runs/<run_b>
 ```
 
-Results go to `runs/<run_id>/eval/`: `metrics.json`, `metrics.md`, `per_example.jsonl`
-(with gold SQL, for failure labeling), and `pred.txt`/`gold.txt` in the official
-script's format for cross-checking.
+##### Accuracy by SQL Structure
 
-A file with a missing, duplicate or unknown `id`, a bad field, `pred_sql: ""`, or a
-`db_id` that doesn't match Spider is rejected with every problem listed. Pass
-`--partial` for smoke tests that cover only some examples. Pass `--db-dir` to point at
-the test-suite databases and get test-suite accuracy.
+Reports EM, EX, and VAL across 11 SQL structure categories using `text2sql/structure_metrics.py`.
 
-Evaluator sanity check (gold should score 100%, and each broken case scores what it
-should):
+| Category       | Description                          |
+| -------------- | ------------------------------------ |
+| Simple         | No tracked structural features       |
+| JOIN           | At least one JOIN                    |
+| Multiple JOINs | Two or more JOINs                    |
+| Aggregation    | Contains aggregate functions         |
+| GROUP BY       | Contains GROUP BY                    |
+| HAVING         | Contains HAVING                      |
+| Nested Query   | Nesting depth >= 1                   |
+| Deep Nesting   | Nesting depth >= 2                   |
+| Set Operations | UNION, INTERSECT, or EXCEPT          |
+| ORDER BY       | Contains ORDER BY                    |
+| LIMIT          | Contains LIMIT                       |
+
+Generate the tagged datasets before evaluation:
 
 ```bash
-.venv/bin/python scripts/make_sanity_runs.py
-.venv/bin/python scripts/evaluate.py runs/sanity-gold_<date>_a runs/sanity-broken_<date>_a
+.venv/bin/python -m scripts.prepare_data --split all
 ```
+
+The evaluator automatically loads tags from `data/processed/` and matches records by example ID, database ID, and gold SQL.
+
+Categories may overlap, and empty categories display `N/A`. Structure coverage tracks matched, unmatched, and untagged examples. If the tagged dataset is missing, evaluation continues with a warning.
+
+##### Automatic Failure Labeling
+
+The failure labeler (`text2sql/failure_labeler.py`) analyzes predictions with `EX = 0` using execution results and SQLGlot-based structural comparisons.
+
+| Failure Label            | Description                        |
+| ------------------------ | ---------------------------------- |
+| `no_sql`                 | Missing or empty SQL               |
+| `syntax_error`           | SQL syntax or parsing error        |
+| `execution_error`        | SQL execution failed               |
+| `execution_timeout`      | Execution timed out                |
+| `hallucinated_table`     | Nonexistent table                  |
+| `hallucinated_column`    | Nonexistent column                 |
+| `join_mismatch`          | Different JOIN counts              |
+| `aggregation_mismatch`   | Different aggregation usage        |
+| `group_by_mismatch`      | Different GROUP BY usage           |
+| `having_mismatch`        | Different HAVING usage             |
+| `nesting_mismatch`       | Different nesting depths           |
+| `set_operation_mismatch` | Different set operation presence   |
+| `order_by_mismatch`      | Different ORDER BY usage           |
+| `limit_mismatch`         | Different LIMIT usage              |
+| `manual_review`          | Unable to reliably classify        |
+
+Failed predictions may receive multiple labels. Correct predictions (`EX = 1`) are excluded.
+
+The report includes failure rates, labeling coverage, label distributions, and manual review cases. Structural labels describe observed differences rather than definitive root causes.
+
+##### Evaluation Outputs
+
+Results are saved to `runs/<run_id>/eval/`:
+
+| File                  | Description                                |
+| --------------------- | ------------------------------------------ |
+| `metrics.json`        | Evaluation metrics and failure summary     |
+| `metrics.md`          | Human-readable evaluation report           |
+| `per_example.jsonl`   | Per-example scores and SQL execution data  |
+| `failure_report.json` | Detailed failure labels and statistics     |
+| `manual_review.jsonl` | Predictions requiring manual review       |
+| `pred.txt`            | Predictions in official evaluator format   |
+| `gold.txt`            | Gold SQL in official evaluator format      |
+
+Multiple runs produce overall performance and execution accuracy comparisons by hardness.
+
+Invalid prediction records are rejected. Use `--partial` for incomplete runs or `--db-dir` to specify test-suite databases.
+
+##### Evaluator Sanity Checks
+
+Generate and evaluate gold and deliberately broken predictions:
+
+```bash
+.venv/bin/python scripts/make_sanity_runs.py --split dev
+
+.venv/bin/python scripts/evaluate.py \
+    runs/sanity-gold_<date>_a \
+    runs/sanity-broken_<date>_a
+```
+
+Replace `<date>` with the generated run date. Gold predictions should achieve 100% accuracy, while broken predictions should receive appropriate failure labels or be sent to manual review.
 
 #### Heuristic baseline
 
