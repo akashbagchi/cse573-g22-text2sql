@@ -221,6 +221,37 @@ Generate and evaluate gold and deliberately broken predictions:
 
 Replace `<date>` with the generated run date. Gold predictions should achieve 100% accuracy, while broken predictions should receive appropriate failure labels or be sent to manual review.
 
+#### TRC subset
+
+`scripts/select_trc_subset.py` picks the dev queries the TRC pipeline is meant to handle (slide 7), using only the gold SQL, and freezes their ids in `reports/trc_subset/dev_trc_subset.json` (tracked in git). A query is in scope when its structure tags show no aggregation, GROUP BY, HAVING, ORDER BY, LIMIT or set operation, nesting depth is at most 1, every subquery is a positive `IN (SELECT ...)` or `EXISTS`, joins are inner joins, the SELECT list holds only columns, and conditions use no arithmetic, functions or `IS NULL`. The rule is in `text2sql/trc_subset.py`.
+
+```bash
+.venv/bin/python scripts/select_trc_subset.py           # write it (once, before any TRC inference)
+.venv/bin/python scripts/select_trc_subset.py --check   # confirm it still matches
+```
+
+The file holds the ids, each query's question, gold SQL, hardness and structure, the reasons every other query was left out, and a sha256 of the ids. Running the script again does not rewrite the file. If the ids would change, it stops with exit code 1 unless you pass `--force`.
+
+The current dev subset has 259 of 1,034 queries (73 easy, 160 medium, 18 hard, 8 extra; 102 with JOINs). None are nested: every nested dev query uses either NOT IN (¬∃, out of scope) or aggregation.
+
+#### TRC evaluation
+
+`scripts/evaluate_trc.py` scores TRC runs and direct-SQL runs on that subset only, using the same denominator for both:
+
+```bash
+.venv/bin/python scripts/evaluate_trc.py runs/mistral7b-trc_<date>_a runs/mistral7b-base_<date>_a \
+    --fallback runs/mistral7b-base_<date>_a
+```
+
+- The denominator is the whole subset. A query that fails any gate scores 0 on EM and EX and counts as invalid (VAL 0).
+- **COV** is the share of the subset that passed every gate.
+- Failures are reported per gate (G1 parse, G2 schema, G3 scope / nesting, G4 execute), both for the final try and for the first try. Model errors, timeouts and empty replies get their own rows.
+- Repair successes (the first try failed and the retry passed) are counted separately. EM, EX and VAL are also reported without them.
+- `--fallback` adds a secondary number where gate failures use the direct-SQL run's predictions. The headline numbers never include it.
+- A full-dev direct run is cut down to the subset. A run that is missing subset ids is rejected unless you pass `--partial`.
+
+Results go to `<run>/eval_trc/` (`metrics.json`, `metrics.md`, `per_example.jsonl`). In a TRC prediction line, `status` is `"gate_failed"` when a gate stopped the final try. `intermediate` is `{"trc": ..., "gate_failed": null | "parse" | "schema" | "scope" | "nesting" | "execute", "tries": [{"trc", "gate_failed", "error"}, ...]}`, and `attempts` is 1 or 2. The module docstring of `text2sql/trc_evaluation.py` has the full contract.
+
 #### Heuristic baseline
 
 A rule-based system (`text2sql/heuristic.py`, CPU only, no training) that gives the lower

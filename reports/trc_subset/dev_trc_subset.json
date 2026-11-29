@@ -1,0 +1,7126 @@
+{
+  "version": 1,
+  "split": "dev",
+  "created": "2026-11-28",
+  "git_commit": "55ee8d082b0f1846b45ffe353f16b20a5e89297d",
+  "rule": [
+    "gold SQL parses with sqlglot (sqlite dialect)",
+    "structure tags: no aggregation, GROUP BY, HAVING, ORDER BY, LIMIT or set operation; nesting_depth <= 1",
+    "subqueries only as positive IN (SELECT ...) or EXISTS (SELECT ...)",
+    "inner joins only",
+    "SELECT list: columns or * only",
+    "conditions: comparisons, LIKE, BETWEEN, IN (list), AND / OR / NOT; no arithmetic, functions or IS NULL"
+  ],
+  "ids_sha256": "b9f1de680f4a5caf1976baf262742f12fdcad65431acd2847b40fd415d8cd943",
+  "counts": {
+    "split_examples": 1034,
+    "in_scope": 259,
+    "excluded": 775,
+    "exclusion_reasons": {
+      "aggregation": 551,
+      "group_by": 277,
+      "having": 79,
+      "order_by": 237,
+      "limit": 189,
+      "set_operation": 80,
+      "negated_subquery": 46,
+      "unsupported_subquery": 31,
+      "computed_projection": 383
+    },
+    "by_hardness": {
+      "easy": 73,
+      "extra": 8,
+      "hard": 18,
+      "medium": 160
+    },
+    "by_structure": {
+      "simple": 157,
+      "join": 102,
+      "multiple_joins": 28
+    },
+    "with_distinct": 40
+  },
+  "ids": [
+    "dev_0008",
+    "dev_0009",
+    "dev_0014",
+    "dev_0015",
+    "dev_0037",
+    "dev_0038",
+    "dev_0039",
+    "dev_0040",
+    "dev_0057",
+    "dev_0058",
+    "dev_0069",
+    "dev_0070",
+    "dev_0075",
+    "dev_0076",
+    "dev_0077",
+    "dev_0078",
+    "dev_0083",
+    "dev_0084",
+    "dev_0099",
+    "dev_0100",
+    "dev_0103",
+    "dev_0104",
+    "dev_0111",
+    "dev_0112",
+    "dev_0121",
+    "dev_0122",
+    "dev_0151",
+    "dev_0152",
+    "dev_0153",
+    "dev_0154",
+    "dev_0171",
+    "dev_0172",
+    "dev_0179",
+    "dev_0180",
+    "dev_0181",
+    "dev_0182",
+    "dev_0183",
+    "dev_0184",
+    "dev_0185",
+    "dev_0186",
+    "dev_0193",
+    "dev_0194",
+    "dev_0197",
+    "dev_0198",
+    "dev_0199",
+    "dev_0200",
+    "dev_0201",
+    "dev_0202",
+    "dev_0233",
+    "dev_0234",
+    "dev_0235",
+    "dev_0236",
+    "dev_0245",
+    "dev_0246",
+    "dev_0247",
+    "dev_0248",
+    "dev_0249",
+    "dev_0250",
+    "dev_0251",
+    "dev_0252",
+    "dev_0253",
+    "dev_0254",
+    "dev_0291",
+    "dev_0292",
+    "dev_0299",
+    "dev_0300",
+    "dev_0301",
+    "dev_0302",
+    "dev_0303",
+    "dev_0304",
+    "dev_0319",
+    "dev_0320",
+    "dev_0321",
+    "dev_0322",
+    "dev_0323",
+    "dev_0324",
+    "dev_0327",
+    "dev_0328",
+    "dev_0337",
+    "dev_0338",
+    "dev_0339",
+    "dev_0340",
+    "dev_0347",
+    "dev_0348",
+    "dev_0349",
+    "dev_0350",
+    "dev_0351",
+    "dev_0352",
+    "dev_0353",
+    "dev_0354",
+    "dev_0355",
+    "dev_0356",
+    "dev_0361",
+    "dev_0362",
+    "dev_0363",
+    "dev_0364",
+    "dev_0365",
+    "dev_0366",
+    "dev_0385",
+    "dev_0386",
+    "dev_0387",
+    "dev_0388",
+    "dev_0389",
+    "dev_0390",
+    "dev_0399",
+    "dev_0400",
+    "dev_0403",
+    "dev_0404",
+    "dev_0417",
+    "dev_0433",
+    "dev_0434",
+    "dev_0493",
+    "dev_0496",
+    "dev_0497",
+    "dev_0498",
+    "dev_0501",
+    "dev_0506",
+    "dev_0507",
+    "dev_0508",
+    "dev_0511",
+    "dev_0512",
+    "dev_0513",
+    "dev_0514",
+    "dev_0523",
+    "dev_0524",
+    "dev_0531",
+    "dev_0532",
+    "dev_0535",
+    "dev_0536",
+    "dev_0545",
+    "dev_0546",
+    "dev_0553",
+    "dev_0554",
+    "dev_0559",
+    "dev_0560",
+    "dev_0581",
+    "dev_0582",
+    "dev_0583",
+    "dev_0584",
+    "dev_0587",
+    "dev_0588",
+    "dev_0593",
+    "dev_0594",
+    "dev_0599",
+    "dev_0600",
+    "dev_0601",
+    "dev_0602",
+    "dev_0609",
+    "dev_0610",
+    "dev_0611",
+    "dev_0612",
+    "dev_0619",
+    "dev_0620",
+    "dev_0621",
+    "dev_0622",
+    "dev_0623",
+    "dev_0624",
+    "dev_0625",
+    "dev_0626",
+    "dev_0631",
+    "dev_0632",
+    "dev_0633",
+    "dev_0634",
+    "dev_0639",
+    "dev_0640",
+    "dev_0651",
+    "dev_0652",
+    "dev_0659",
+    "dev_0660",
+    "dev_0661",
+    "dev_0662",
+    "dev_0681",
+    "dev_0682",
+    "dev_0689",
+    "dev_0692",
+    "dev_0693",
+    "dev_0699",
+    "dev_0701",
+    "dev_0702",
+    "dev_0703",
+    "dev_0708",
+    "dev_0709",
+    "dev_0710",
+    "dev_0711",
+    "dev_0714",
+    "dev_0715",
+    "dev_0716",
+    "dev_0717",
+    "dev_0752",
+    "dev_0753",
+    "dev_0768",
+    "dev_0769",
+    "dev_0780",
+    "dev_0781",
+    "dev_0786",
+    "dev_0787",
+    "dev_0808",
+    "dev_0809",
+    "dev_0812",
+    "dev_0813",
+    "dev_0826",
+    "dev_0827",
+    "dev_0840",
+    "dev_0841",
+    "dev_0846",
+    "dev_0847",
+    "dev_0864",
+    "dev_0865",
+    "dev_0866",
+    "dev_0867",
+    "dev_0868",
+    "dev_0869",
+    "dev_0870",
+    "dev_0871",
+    "dev_0872",
+    "dev_0873",
+    "dev_0890",
+    "dev_0891",
+    "dev_0946",
+    "dev_0947",
+    "dev_0948",
+    "dev_0949",
+    "dev_0950",
+    "dev_0951",
+    "dev_0952",
+    "dev_0953",
+    "dev_0956",
+    "dev_0957",
+    "dev_0958",
+    "dev_0959",
+    "dev_0962",
+    "dev_0963",
+    "dev_0964",
+    "dev_0965",
+    "dev_0970",
+    "dev_0971",
+    "dev_0972",
+    "dev_0973",
+    "dev_0984",
+    "dev_0985",
+    "dev_0990",
+    "dev_0991",
+    "dev_0994",
+    "dev_0995",
+    "dev_0996",
+    "dev_0997",
+    "dev_0998",
+    "dev_0999",
+    "dev_1004",
+    "dev_1005",
+    "dev_1006",
+    "dev_1007",
+    "dev_1008",
+    "dev_1009",
+    "dev_1018",
+    "dev_1019",
+    "dev_1020",
+    "dev_1021",
+    "dev_1031"
+  ],
+  "examples": [
+    {
+      "id": "dev_0008",
+      "db_id": "concert_singer",
+      "question": "What are all distinct countries where singers above age 20 are from?",
+      "gold_sql": "SELECT DISTINCT country FROM singer WHERE age  >  20",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0009",
+      "db_id": "concert_singer",
+      "question": "What are  the different countries with singers above age 20?",
+      "gold_sql": "SELECT DISTINCT country FROM singer WHERE age  >  20",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0014",
+      "db_id": "concert_singer",
+      "question": "Show location and name for all stadiums with a capacity between 5000 and 10000.",
+      "gold_sql": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0015",
+      "db_id": "concert_singer",
+      "question": "What are the locations and names of all stations with capacity between 5000 and 10000?",
+      "gold_sql": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0037",
+      "db_id": "concert_singer",
+      "question": "List all singer names in concerts in year 2014.",
+      "gold_sql": "SELECT T2.name FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id JOIN concert AS T3 ON T1.concert_id  =  T3.concert_id WHERE T3.year  =  2014",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0038",
+      "db_id": "concert_singer",
+      "question": "What are the names of the singers who performed in a concert in 2014?",
+      "gold_sql": "SELECT T2.name FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id JOIN concert AS T3 ON T1.concert_id  =  T3.concert_id WHERE T3.year  =  2014",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0039",
+      "db_id": "concert_singer",
+      "question": "what is the name and nation of the singer who have a song having 'Hey' in its name?",
+      "gold_sql": "SELECT name ,  country FROM singer WHERE song_name LIKE '%Hey%'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0040",
+      "db_id": "concert_singer",
+      "question": "What is the name and country of origin of every singer who has a song with the word 'Hey' in its title?",
+      "gold_sql": "SELECT name ,  country FROM singer WHERE song_name LIKE '%Hey%'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0057",
+      "db_id": "pets_1",
+      "question": "Find the first name of students who have cat or dog pet.",
+      "gold_sql": "SELECT DISTINCT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' OR T3.pettype  =  'dog'",
+      "hardness": "extra",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0058",
+      "db_id": "pets_1",
+      "question": "What are the first names of every student who has a cat or dog as a pet?",
+      "gold_sql": "SELECT DISTINCT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' OR T3.pettype  =  'dog'",
+      "hardness": "extra",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0069",
+      "db_id": "pets_1",
+      "question": "Find the id and weight of all pets whose age is older than 1.",
+      "gold_sql": "SELECT petid ,  weight FROM pets WHERE pet_age  >  1",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0070",
+      "db_id": "pets_1",
+      "question": "What is the id and weight of every pet who is older than 1?",
+      "gold_sql": "SELECT petid ,  weight FROM pets WHERE pet_age  >  1",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0075",
+      "db_id": "pets_1",
+      "question": "Find the first name and age of students who have a pet.",
+      "gold_sql": "SELECT DISTINCT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0076",
+      "db_id": "pets_1",
+      "question": "What are the different first names and ages of the students who do have pets?",
+      "gold_sql": "SELECT DISTINCT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0077",
+      "db_id": "pets_1",
+      "question": "Find the id of the pet owned by student whose last name is ‘Smith’.",
+      "gold_sql": "SELECT T2.petid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.Lname  =  'Smith'",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0078",
+      "db_id": "pets_1",
+      "question": "What is the id of the pet owned by the student whose last name is 'Smith'?",
+      "gold_sql": "SELECT T2.petid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.Lname  =  'Smith'",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0083",
+      "db_id": "pets_1",
+      "question": "Find the last name of the student who has a cat that is age 3.",
+      "gold_sql": "SELECT T1.lname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pet_age  =  3 AND T3.pettype  =  'cat'",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0084",
+      "db_id": "pets_1",
+      "question": "What is the last name of the student who has a cat that is 3 years old?",
+      "gold_sql": "SELECT T1.lname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pet_age  =  3 AND T3.pettype  =  'cat'",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0099",
+      "db_id": "car_1",
+      "question": "Find the name of the makers that produced some cars in the year of 1970?",
+      "gold_sql": "SELECT DISTINCT T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker JOIN CAR_NAMES AS T3 ON T2.model  =  T3.model JOIN CARS_DATA AS T4 ON T3.MakeId  =  T4.id WHERE T4.year  =  '1970';",
+      "hardness": "extra",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 3,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0100",
+      "db_id": "car_1",
+      "question": "What is the name of the different car makers who produced a car in 1970?",
+      "gold_sql": "SELECT DISTINCT T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker JOIN CAR_NAMES AS T3 ON T2.model  =  T3.model JOIN CARS_DATA AS T4 ON T3.MakeId  =  T4.id WHERE T4.year  =  '1970';",
+      "hardness": "extra",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 3,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0103",
+      "db_id": "car_1",
+      "question": "Which distinct car models are the produced after 1980?",
+      "gold_sql": "SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.model  =  T2.model JOIN CARS_DATA AS T3 ON T2.MakeId  =  T3.id WHERE T3.year  >  1980;",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0104",
+      "db_id": "car_1",
+      "question": "What are the different models for the cards produced after 1980?",
+      "gold_sql": "SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.model  =  T2.model JOIN CARS_DATA AS T3 ON T2.MakeId  =  T3.id WHERE T3.year  >  1980;",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0111",
+      "db_id": "car_1",
+      "question": "What is the accelerate of the car make amc hornet sportabout (sw)?",
+      "gold_sql": "SELECT T1.Accelerate FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T2.Make  =  'amc hornet sportabout (sw)';",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0112",
+      "db_id": "car_1",
+      "question": "How much does the car accelerate that makes amc hornet sportabout (sw)?",
+      "gold_sql": "SELECT T1.Accelerate FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T2.Make  =  'amc hornet sportabout (sw)';",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0121",
+      "db_id": "car_1",
+      "question": "What are all the makers and models?",
+      "gold_sql": "SELECT Maker ,  Model FROM MODEL_LIST;",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0122",
+      "db_id": "car_1",
+      "question": "What are the makers and models?",
+      "gold_sql": "SELECT Maker ,  Model FROM MODEL_LIST;",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0151",
+      "db_id": "car_1",
+      "question": "Which distinctive models are produced by maker with the full name General Motors or weighing more than 3500?",
+      "gold_sql": "SELECT DISTINCT T2.Model FROM CAR_NAMES AS T1 JOIN MODEL_LIST AS T2 ON T1.Model  =  T2.Model JOIN CAR_MAKERS AS T3 ON T2.Maker  =  T3.Id JOIN CARS_DATA AS T4 ON T1.MakeId  =  T4.Id WHERE T3.FullName  =  'General Motors' OR T4.weight  >  3500;",
+      "hardness": "extra",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 3,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0152",
+      "db_id": "car_1",
+      "question": "What are the different models created by either the car maker General Motors or weighed more than 3500?",
+      "gold_sql": "SELECT DISTINCT T2.Model FROM CAR_NAMES AS T1 JOIN MODEL_LIST AS T2 ON T1.Model  =  T2.Model JOIN CAR_MAKERS AS T3 ON T2.Maker  =  T3.Id JOIN CARS_DATA AS T4 ON T1.MakeId  =  T4.Id WHERE T3.FullName  =  'General Motors' OR T4.weight  >  3500;",
+      "hardness": "extra",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 3,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0153",
+      "db_id": "car_1",
+      "question": "In which years cars were produced weighing no less than 3000 and no more than 4000 ?",
+      "gold_sql": "select distinct year from cars_data where weight between 3000 and 4000;",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0154",
+      "db_id": "car_1",
+      "question": "What are the different years in which there were cars produced that weighed less than 4000 and also cars that weighted more than 3000 ?",
+      "gold_sql": "select distinct year from cars_data where weight between 3000 and 4000;",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0171",
+      "db_id": "car_1",
+      "question": "Which models are lighter than 3500 but not built by the 'Ford Motor Company'?",
+      "gold_sql": "SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.Model  =  T2.Model JOIN CARS_DATA AS T3 ON T2.MakeId  =  T3.Id JOIN CAR_MAKERS AS T4 ON T1.Maker  =  T4.Id WHERE T3.weight  <  3500 AND T4.FullName != 'Ford Motor Company';",
+      "hardness": "extra",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 3,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0172",
+      "db_id": "car_1",
+      "question": "What are the different models wthat are lighter than 3500 but were not built by the Ford Motor Company?",
+      "gold_sql": "SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.Model  =  T2.Model JOIN CARS_DATA AS T3 ON T2.MakeId  =  T3.Id JOIN CAR_MAKERS AS T4 ON T1.Maker  =  T4.Id WHERE T3.weight  <  3500 AND T4.FullName != 'Ford Motor Company';",
+      "hardness": "extra",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 3,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0179",
+      "db_id": "flight_2",
+      "question": "Which country does Airline \"JetBlue Airways\" belong to?",
+      "gold_sql": "SELECT Country FROM AIRLINES WHERE Airline  =  \"JetBlue Airways\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0180",
+      "db_id": "flight_2",
+      "question": "What country is Jetblue Airways affiliated with?",
+      "gold_sql": "SELECT Country FROM AIRLINES WHERE Airline  =  \"JetBlue Airways\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0181",
+      "db_id": "flight_2",
+      "question": "What is the abbreviation of Airline \"JetBlue Airways\"?",
+      "gold_sql": "SELECT Abbreviation FROM AIRLINES WHERE Airline  =  \"JetBlue Airways\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0182",
+      "db_id": "flight_2",
+      "question": "Which abbreviation corresponds to Jetblue Airways?",
+      "gold_sql": "SELECT Abbreviation FROM AIRLINES WHERE Airline  =  \"JetBlue Airways\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0183",
+      "db_id": "flight_2",
+      "question": "List all airline names and their abbreviations in \"USA\".",
+      "gold_sql": "SELECT Airline ,  Abbreviation FROM AIRLINES WHERE Country  =  \"USA\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0184",
+      "db_id": "flight_2",
+      "question": "What are the airline names and abbreviations for airlines in the USA?",
+      "gold_sql": "SELECT Airline ,  Abbreviation FROM AIRLINES WHERE Country  =  \"USA\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0185",
+      "db_id": "flight_2",
+      "question": "List the airport code and name in the city of Anthony.",
+      "gold_sql": "SELECT AirportCode ,  AirportName FROM AIRPORTS WHERE city  =  \"Anthony\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0186",
+      "db_id": "flight_2",
+      "question": "Give the airport code and airport name corresonding to the city Anthony.",
+      "gold_sql": "SELECT AirportCode ,  AirportName FROM AIRPORTS WHERE city  =  \"Anthony\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0193",
+      "db_id": "flight_2",
+      "question": "Which airline has abbreviation 'UAL'?",
+      "gold_sql": "SELECT Airline FROM AIRLINES WHERE Abbreviation  =  \"UAL\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0194",
+      "db_id": "flight_2",
+      "question": "Give the airline with abbreviation 'UAL'.",
+      "gold_sql": "SELECT Airline FROM AIRLINES WHERE Abbreviation  =  \"UAL\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0197",
+      "db_id": "flight_2",
+      "question": "Which city and country is the Alton airport at?",
+      "gold_sql": "SELECT City ,  Country FROM AIRPORTS WHERE AirportName  =  \"Alton\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0198",
+      "db_id": "flight_2",
+      "question": "Give the city and country for the Alton airport.",
+      "gold_sql": "SELECT City ,  Country FROM AIRPORTS WHERE AirportName  =  \"Alton\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0199",
+      "db_id": "flight_2",
+      "question": "What is the airport name for airport 'AKO'?",
+      "gold_sql": "SELECT AirportName FROM AIRPORTS WHERE AirportCode  =  \"AKO\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0200",
+      "db_id": "flight_2",
+      "question": "Return the name of the airport with code 'AKO'.",
+      "gold_sql": "SELECT AirportName FROM AIRPORTS WHERE AirportCode  =  \"AKO\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0201",
+      "db_id": "flight_2",
+      "question": "What are airport names at City 'Aberdeen'?",
+      "gold_sql": "SELECT AirportName FROM AIRPORTS WHERE City = \"Aberdeen\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0202",
+      "db_id": "flight_2",
+      "question": "What are the names of airports in Aberdeen?",
+      "gold_sql": "SELECT AirportName FROM AIRPORTS WHERE City = \"Aberdeen\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0233",
+      "db_id": "flight_2",
+      "question": "What are airlines that have some flight departing from airport 'AHD'?",
+      "gold_sql": "SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  \"AHD\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0234",
+      "db_id": "flight_2",
+      "question": "Which airlines have a flight with source airport AHD?",
+      "gold_sql": "SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  \"AHD\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0235",
+      "db_id": "flight_2",
+      "question": "What are airlines that have flights arriving at airport 'AHD'?",
+      "gold_sql": "SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.DestAirport  =  \"AHD\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0236",
+      "db_id": "flight_2",
+      "question": "Which airlines have a flight with destination airport AHD?",
+      "gold_sql": "SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.DestAirport  =  \"AHD\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0245",
+      "db_id": "flight_2",
+      "question": "What are flight numbers of Airline \"United Airlines\"?",
+      "gold_sql": "SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRLINES AS T2 ON T2.uid  =  T1.Airline WHERE T2.Airline  =  \"United Airlines\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0246",
+      "db_id": "flight_2",
+      "question": "Which flight numbers correspond to United Airlines flights?",
+      "gold_sql": "SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRLINES AS T2 ON T2.uid  =  T1.Airline WHERE T2.Airline  =  \"United Airlines\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0247",
+      "db_id": "flight_2",
+      "question": "What are flight numbers of flights departing from Airport \"APG\"?",
+      "gold_sql": "SELECT FlightNo FROM FLIGHTS WHERE SourceAirport  =  \"APG\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0248",
+      "db_id": "flight_2",
+      "question": "Give the flight numbers of flights leaving from APG.",
+      "gold_sql": "SELECT FlightNo FROM FLIGHTS WHERE SourceAirport  =  \"APG\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0249",
+      "db_id": "flight_2",
+      "question": "What are flight numbers of flights arriving at Airport \"APG\"?",
+      "gold_sql": "SELECT FlightNo FROM FLIGHTS WHERE DestAirport  =  \"APG\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0250",
+      "db_id": "flight_2",
+      "question": "Give the flight numbers of flights landing at APG.",
+      "gold_sql": "SELECT FlightNo FROM FLIGHTS WHERE DestAirport  =  \"APG\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0251",
+      "db_id": "flight_2",
+      "question": "What are flight numbers of flights departing from City \"Aberdeen \"?",
+      "gold_sql": "SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.SourceAirport   =  T2.AirportCode WHERE T2.City  =  \"Aberdeen\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0252",
+      "db_id": "flight_2",
+      "question": "Give the flight numbers of flights leaving from Aberdeen.",
+      "gold_sql": "SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.SourceAirport   =  T2.AirportCode WHERE T2.City  =  \"Aberdeen\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0253",
+      "db_id": "flight_2",
+      "question": "What are flight numbers of flights arriving at City \"Aberdeen\"?",
+      "gold_sql": "SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport   =  T2.AirportCode WHERE T2.City  =  \"Aberdeen\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0254",
+      "db_id": "flight_2",
+      "question": "Give the flight numbers of flights arriving in Aberdeen.",
+      "gold_sql": "SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport   =  T2.AirportCode WHERE T2.City  =  \"Aberdeen\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0291",
+      "db_id": "employee_hire_evaluation",
+      "question": "Give me all the information about hiring.",
+      "gold_sql": "SELECT * FROM hiring",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0292",
+      "db_id": "employee_hire_evaluation",
+      "question": "What is all the information about hiring?",
+      "gold_sql": "SELECT * FROM hiring",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0299",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "List document IDs, document names, and document descriptions for all documents.",
+      "gold_sql": "SELECT document_id ,  document_name ,  document_description FROM Documents",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0300",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What are the ids, names, and descriptions for all documents?",
+      "gold_sql": "SELECT document_id ,  document_name ,  document_description FROM Documents",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0301",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What is the document name and template id for document with description with the letter 'w' in it?",
+      "gold_sql": "SELECT document_name ,  template_id FROM Documents WHERE Document_Description LIKE \"%w%\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0302",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Return the names and template ids for documents that contain the letter w in their description.",
+      "gold_sql": "SELECT document_name ,  template_id FROM Documents WHERE Document_Description LIKE \"%w%\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0303",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What is the document id, template id and description for document named \"Robbin CV\"?",
+      "gold_sql": "SELECT document_id ,  template_id ,  Document_Description FROM Documents WHERE document_name  =  \"Robbin CV\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0304",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Return the document id, template id, and description for the document with the name Robbin CV.",
+      "gold_sql": "SELECT document_id ,  template_id ,  Document_Description FROM Documents WHERE document_name  =  \"Robbin CV\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0319",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Show template ids, version numbers, and template type codes for all templates.",
+      "gold_sql": "SELECT template_id ,  version_number ,  template_type_code FROM Templates",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0320",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What are the ids, version numbers, and type codes for each template?",
+      "gold_sql": "SELECT template_id ,  version_number ,  template_type_code FROM Templates",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0321",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Show all distinct template type codes for all templates.",
+      "gold_sql": "SELECT DISTINCT template_type_code FROM Templates",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0322",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What are the different template type codes?",
+      "gold_sql": "SELECT DISTINCT template_type_code FROM Templates",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0323",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What are the ids of templates with template type code PP or PPT?",
+      "gold_sql": "SELECT template_id FROM Templates WHERE template_type_code  =  \"PP\" OR template_type_code  =  \"PPT\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0324",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Return the ids of templates that have the code PP or PPT.",
+      "gold_sql": "SELECT template_id FROM Templates WHERE template_type_code  =  \"PP\" OR template_type_code  =  \"PPT\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0327",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What is the version number and template type code for the template with version number later than 5?",
+      "gold_sql": "SELECT version_number ,  template_type_code FROM Templates WHERE version_number  >  5",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0328",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Return the version numbers and template type codes of templates with a version number greater than 5.",
+      "gold_sql": "SELECT version_number ,  template_type_code FROM Templates WHERE version_number  >  5",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0337",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What is the template type code of the template used by document with the name \"Data base\"?",
+      "gold_sql": "SELECT T1.template_type_code FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id WHERE T2.document_name  =  \"Data base\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0338",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Return the template type code of the template that is used by a document named Data base.",
+      "gold_sql": "SELECT T1.template_type_code FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id WHERE T2.document_name  =  \"Data base\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0339",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Show all document names using templates with template type code BK.",
+      "gold_sql": "SELECT T2.document_name FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id WHERE T1.template_type_code  =  \"BK\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0340",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What are the names of documents that use templates with the code BK?",
+      "gold_sql": "SELECT T2.document_name FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id WHERE T1.template_type_code  =  \"BK\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0347",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Show all template type codes and descriptions.",
+      "gold_sql": "SELECT template_type_code ,  template_type_description FROM Ref_template_types",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0348",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What are the type codes and descriptions for all template types?",
+      "gold_sql": "SELECT template_type_code ,  template_type_description FROM Ref_template_types",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0349",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What is the template type descriptions for template type code \"AD\".",
+      "gold_sql": "SELECT template_type_description FROM Ref_template_types WHERE template_type_code  =  \"AD\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0350",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Return the template type description of the template type with the code AD.",
+      "gold_sql": "SELECT template_type_description FROM Ref_template_types WHERE template_type_code  =  \"AD\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0351",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What is the template type code for template type description \"Book\".",
+      "gold_sql": "SELECT template_type_code FROM Ref_template_types WHERE template_type_description  =  \"Book\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0352",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Return the type code of the template type with the description \"Book\".",
+      "gold_sql": "SELECT template_type_code FROM Ref_template_types WHERE template_type_description  =  \"Book\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0353",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What are the distinct template type descriptions for the templates ever used by any document?",
+      "gold_sql": "SELECT DISTINCT T1.template_type_description FROM Ref_template_types AS T1 JOIN Templates AS T2 ON T1.template_type_code  = T2.template_type_code JOIN Documents AS T3 ON T2.Template_ID  =  T3.template_ID",
+      "hardness": "medium",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0354",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Return the different descriptions for templates that have been used in a document.",
+      "gold_sql": "SELECT DISTINCT T1.template_type_description FROM Ref_template_types AS T1 JOIN Templates AS T2 ON T1.template_type_code  = T2.template_type_code JOIN Documents AS T3 ON T2.Template_ID  =  T3.template_ID",
+      "hardness": "medium",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0355",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What are the template ids with template type description \"Presentation\".",
+      "gold_sql": "SELECT T2.template_id FROM Ref_template_types AS T1 JOIN Templates AS T2 ON T1.template_type_code  = T2.template_type_code WHERE T1.template_type_description  =  \"Presentation\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0356",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Return the ids corresponding to templates with the description 'Presentation'.",
+      "gold_sql": "SELECT T2.template_id FROM Ref_template_types AS T1 JOIN Templates AS T2 ON T1.template_type_code  = T2.template_type_code WHERE T1.template_type_description  =  \"Presentation\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0361",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Show paragraph details for paragraph with text 'Korea ' .",
+      "gold_sql": "select other_details from paragraphs where paragraph_text like 'korea'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0362",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What are the details for the paragraph that includes the text 'Korea ' ?",
+      "gold_sql": "select other_details from paragraphs where paragraph_text like 'korea'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0363",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Show all paragraph ids and texts for the document with name 'Welcome to NY'.",
+      "gold_sql": "SELECT T1.paragraph_id ,   T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id  =  T2.document_id WHERE T2.Document_Name  =  'Welcome to NY'",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0364",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What are the ids and texts of paragraphs in the document titled 'Welcome to NY'?",
+      "gold_sql": "SELECT T1.paragraph_id ,   T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id  =  T2.document_id WHERE T2.Document_Name  =  'Welcome to NY'",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0365",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Show all paragraph texts for the document \"Customer reviews\".",
+      "gold_sql": "SELECT T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id  =  T2.document_id WHERE T2.document_name  =  \"Customer reviews\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0366",
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What are the paragraph texts for the document with the name 'Customer reviews'?",
+      "gold_sql": "SELECT T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id  =  T2.document_id WHERE T2.document_name  =  \"Customer reviews\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0385",
+      "db_id": "course_teach",
+      "question": "What are the age and hometown of teachers?",
+      "gold_sql": "SELECT Age ,  Hometown FROM teacher",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0386",
+      "db_id": "course_teach",
+      "question": "What is the age and hometown of every teacher?",
+      "gold_sql": "SELECT Age ,  Hometown FROM teacher",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0387",
+      "db_id": "course_teach",
+      "question": "List the name of teachers whose hometown is not `` Little Lever Urban District '' .",
+      "gold_sql": "select name from teacher where hometown != \"little lever urban district\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0388",
+      "db_id": "course_teach",
+      "question": "What are the names of the teachers whose hometown is not `` Little Lever Urban District '' ?",
+      "gold_sql": "select name from teacher where hometown != \"little lever urban district\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0389",
+      "db_id": "course_teach",
+      "question": "Show the name of teachers aged either 32 or 33?",
+      "gold_sql": "SELECT Name FROM teacher WHERE Age  =  32 OR Age  =  33",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0390",
+      "db_id": "course_teach",
+      "question": "What are the names of the teachers who are aged either 32 or 33?",
+      "gold_sql": "SELECT Name FROM teacher WHERE Age  =  32 OR Age  =  33",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0399",
+      "db_id": "course_teach",
+      "question": "Show names of teachers and the courses they are arranged to teach.",
+      "gold_sql": "SELECT T3.Name ,  T2.Course FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID  =  T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID  =  T3.Teacher_ID",
+      "hardness": "medium",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0400",
+      "db_id": "course_teach",
+      "question": "What is the name of each teacher and what course they teach?",
+      "gold_sql": "SELECT T3.Name ,  T2.Course FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID  =  T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID  =  T3.Teacher_ID",
+      "hardness": "medium",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0403",
+      "db_id": "course_teach",
+      "question": "Show the name of the teacher for the math course.",
+      "gold_sql": "SELECT T3.Name FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID  =  T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID  =  T3.Teacher_ID WHERE T2.Course  =  \"Math\"",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0404",
+      "db_id": "course_teach",
+      "question": "What are the names of the people who teach math courses?",
+      "gold_sql": "SELECT T3.Name FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID  =  T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID  =  T3.Teacher_ID WHERE T2.Course  =  \"Math\"",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0417",
+      "db_id": "museum_visit",
+      "question": "What are the opening year and staff number of the museum named Plaza Museum?",
+      "gold_sql": "SELECT Num_of_Staff ,  Open_Year FROM museum WHERE name  =  'Plaza Museum'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0433",
+      "db_id": "wta_1",
+      "question": "List the first name and birth date of all players from the country with code USA.",
+      "gold_sql": "SELECT first_name ,  birth_date FROM players WHERE country_code  =  'USA'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0434",
+      "db_id": "wta_1",
+      "question": "What are the first names and birth dates of players from the USA?",
+      "gold_sql": "SELECT first_name ,  birth_date FROM players WHERE country_code  =  'USA'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0493",
+      "db_id": "battle_death",
+      "question": "List the name, date and result of each battle.",
+      "gold_sql": "SELECT name ,  date FROM battle",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0496",
+      "db_id": "battle_death",
+      "question": "What are the death and injury situations caused by the ship with tonnage 't'?",
+      "gold_sql": "SELECT T1.killed ,  T1.injured FROM death AS T1 JOIN ship AS t2 ON T1.caused_by_ship_id  =  T2.id WHERE T2.tonnage  =  't'",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0497",
+      "db_id": "battle_death",
+      "question": "What are the name and results of the battles when the bulgarian commander is not 'Boril'",
+      "gold_sql": "SELECT name ,  RESULT FROM battle WHERE bulgarian_commander != 'Boril'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0498",
+      "db_id": "battle_death",
+      "question": "What are the different ids and names of the battles that lost any 'Brig' type shipes?",
+      "gold_sql": "SELECT DISTINCT T1.id ,  T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id  =  T2.lost_in_battle WHERE T2.ship_type  =  'Brig'",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0501",
+      "db_id": "battle_death",
+      "question": "What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?",
+      "gold_sql": "SELECT name FROM battle WHERE bulgarian_commander  =  'Kaloyan' AND latin_commander  =  'Baldwin I'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0506",
+      "db_id": "battle_death",
+      "question": "What are the notes of the death events which has substring 'East'?",
+      "gold_sql": "SELECT note FROM death WHERE note LIKE '%East%'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0507",
+      "db_id": "student_transcripts_tracking",
+      "question": "what are all the addresses including line 1 and line 2?",
+      "gold_sql": "SELECT line_1 ,  line_2 FROM addresses",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0508",
+      "db_id": "student_transcripts_tracking",
+      "question": "What is the first and second line for all addresses?",
+      "gold_sql": "SELECT line_1 ,  line_2 FROM addresses",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0511",
+      "db_id": "student_transcripts_tracking",
+      "question": "How is the math course described?",
+      "gold_sql": "SELECT course_description FROM Courses WHERE course_name  =  'math'",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0512",
+      "db_id": "student_transcripts_tracking",
+      "question": "What are the descriptions for all the math courses?",
+      "gold_sql": "SELECT course_description FROM Courses WHERE course_name  =  'math'",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0513",
+      "db_id": "student_transcripts_tracking",
+      "question": "What is the zip code of the address in the city Port Chelsea?",
+      "gold_sql": "SELECT zip_postcode FROM Addresses WHERE city  =  'Port Chelsea'",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0514",
+      "db_id": "student_transcripts_tracking",
+      "question": "What is the zip code for Port Chelsea?",
+      "gold_sql": "SELECT zip_postcode FROM Addresses WHERE city  =  'Port Chelsea'",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0523",
+      "db_id": "student_transcripts_tracking",
+      "question": "What are the names and descriptions of all the sections?",
+      "gold_sql": "SELECT section_name ,  section_description FROM Sections",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0524",
+      "db_id": "student_transcripts_tracking",
+      "question": "What are the names and descriptions for all the sections?",
+      "gold_sql": "SELECT section_name ,  section_description FROM Sections",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0531",
+      "db_id": "student_transcripts_tracking",
+      "question": "What is the description of the department whose name has the substring the computer?",
+      "gold_sql": "SELECT department_description FROM Departments WHERE department_name LIKE '%computer%'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0532",
+      "db_id": "student_transcripts_tracking",
+      "question": "What is the department description for the one whose name has the word computer?",
+      "gold_sql": "SELECT department_description FROM Departments WHERE department_name LIKE '%computer%'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0535",
+      "db_id": "student_transcripts_tracking",
+      "question": "Who is enrolled in a Bachelor degree program? List the first name, middle name, last name.",
+      "gold_sql": "SELECT DISTINCT T1.first_name ,  T1.middle_name ,  T1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id  =  T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id  =  T3.degree_program_id WHERE T3.degree_summary_name  =  'Bachelor'",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0536",
+      "db_id": "student_transcripts_tracking",
+      "question": "What are the first, middle, and last names for everybody enrolled in a Bachelors program?",
+      "gold_sql": "SELECT DISTINCT T1.first_name ,  T1.middle_name ,  T1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id  =  T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id  =  T3.degree_program_id WHERE T3.degree_summary_name  =  'Bachelor'",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0545",
+      "db_id": "student_transcripts_tracking",
+      "question": "What are all the course names of the courses which ever have students enrolled in?",
+      "gold_sql": "SELECT DISTINCT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id  =  T2.course_id",
+      "hardness": "easy",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0546",
+      "db_id": "student_transcripts_tracking",
+      "question": "What are the names of all courses that have some students enrolled?",
+      "gold_sql": "SELECT DISTINCT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id  =  T2.course_id",
+      "hardness": "easy",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0553",
+      "db_id": "student_transcripts_tracking",
+      "question": "What is the phone number of the man with the first name Timmothy and the last name Ward?",
+      "gold_sql": "SELECT cell_mobile_number FROM Students WHERE first_name  =  'Timmothy' AND last_name  =  'Ward'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0554",
+      "db_id": "student_transcripts_tracking",
+      "question": "What is the mobile phone number of the student named Timmothy Ward ?",
+      "gold_sql": "select cell_mobile_number from students where first_name  =  'timmothy' and last_name  =  'ward'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0559",
+      "db_id": "student_transcripts_tracking",
+      "question": "Whose permanent address is different from his or her current address? List his or her first name.",
+      "gold_sql": "SELECT first_name FROM Students WHERE current_address_id != permanent_address_id",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0560",
+      "db_id": "student_transcripts_tracking",
+      "question": "What is the first name of the student whose permanent address is different from his or her current one?",
+      "gold_sql": "SELECT first_name FROM Students WHERE current_address_id != permanent_address_id",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0581",
+      "db_id": "student_transcripts_tracking",
+      "question": "Describe the section h.",
+      "gold_sql": "SELECT section_description FROM Sections WHERE section_name  =  'h'",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0582",
+      "db_id": "student_transcripts_tracking",
+      "question": "What is the description for the section named h?",
+      "gold_sql": "SELECT section_description FROM Sections WHERE section_name  =  'h'",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0583",
+      "db_id": "student_transcripts_tracking",
+      "question": "Find the first name of the students who permanently live in the country Haiti or have the cell phone number 09700166582 .",
+      "gold_sql": "select t1.first_name from students as t1 join addresses as t2 on t1.permanent_address_id  =  t2.address_id where t2.country  =  'haiti' or t1.cell_mobile_number  =  '09700166582'",
+      "hardness": "hard",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0584",
+      "db_id": "student_transcripts_tracking",
+      "question": "What are the first names of the students who live in Haiti permanently or have the cell phone number 09700166582 ?",
+      "gold_sql": "select t1.first_name from students as t1 join addresses as t2 on t1.permanent_address_id  =  t2.address_id where t2.country  =  'haiti' or t1.cell_mobile_number  =  '09700166582'",
+      "hardness": "hard",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0587",
+      "db_id": "tvshow",
+      "question": "List all cartoon directed by \"Ben Jones\".",
+      "gold_sql": "SELECT Title FROM Cartoon WHERE Directed_by = \"Ben Jones\";",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0588",
+      "db_id": "tvshow",
+      "question": "What are the names of all cartoons directed by Ben Jones?",
+      "gold_sql": "SELECT Title FROM Cartoon WHERE Directed_by = \"Ben Jones\";",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0593",
+      "db_id": "tvshow",
+      "question": "List the title of all cartoon directed by \"Ben Jones\" or \"Brandon Vietti\".",
+      "gold_sql": "SELECT Title FROM Cartoon WHERE Directed_by = \"Ben Jones\" OR Directed_by = \"Brandon Vietti\";",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0594",
+      "db_id": "tvshow",
+      "question": "What are the titles of all cartoons directed by Ben Jones or Brandon Vietti?",
+      "gold_sql": "SELECT Title FROM Cartoon WHERE Directed_by = \"Ben Jones\" OR Directed_by = \"Brandon Vietti\";",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0599",
+      "db_id": "tvshow",
+      "question": "What is the content of TV Channel with serial name \"Sky Radio\"?",
+      "gold_sql": "SELECT Content FROM TV_Channel WHERE series_name = \"Sky Radio\";",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0600",
+      "db_id": "tvshow",
+      "question": "What is the content of the series Sky Radio?",
+      "gold_sql": "SELECT Content FROM TV_Channel WHERE series_name = \"Sky Radio\";",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0601",
+      "db_id": "tvshow",
+      "question": "What is the Package Option of TV Channel with serial name \"Sky Radio\"?",
+      "gold_sql": "SELECT Package_Option FROM TV_Channel WHERE series_name = \"Sky Radio\";",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0602",
+      "db_id": "tvshow",
+      "question": "What are the Package Options of the TV Channels whose series names are Sky Radio?",
+      "gold_sql": "SELECT Package_Option FROM TV_Channel WHERE series_name = \"Sky Radio\";",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0609",
+      "db_id": "tvshow",
+      "question": "What is the TV Channel that shows the cartoon \"The Rise of the Blue Beetle!\"? List the TV Channel's series name.",
+      "gold_sql": "SELECT T1.series_name FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T2.Title = \"The Rise of the Blue Beetle!\";",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0610",
+      "db_id": "tvshow",
+      "question": "What is the series name of the TV Channel that shows the cartoon \"The Rise of the Blue Beetle\"?",
+      "gold_sql": "SELECT T1.series_name FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T2.Title = \"The Rise of the Blue Beetle!\";",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0611",
+      "db_id": "tvshow",
+      "question": "List the title of all  Cartoons showed on TV Channel with series name \"Sky Radio\".",
+      "gold_sql": "SELECT T2.Title FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T1.series_name = \"Sky Radio\";",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0612",
+      "db_id": "tvshow",
+      "question": "What is the title of all the cartools that are on the TV Channel with the series name \"Sky Radio\"?",
+      "gold_sql": "SELECT T2.Title FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T1.series_name = \"Sky Radio\";",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0619",
+      "db_id": "tvshow",
+      "question": "What is the air date of TV series with Episode \"A Love of a Lifetime\"?",
+      "gold_sql": "SELECT Air_Date FROM TV_series WHERE Episode = \"A Love of a Lifetime\";",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0620",
+      "db_id": "tvshow",
+      "question": "When did the episode \"A Love of a Lifetime\" air?",
+      "gold_sql": "SELECT Air_Date FROM TV_series WHERE Episode = \"A Love of a Lifetime\";",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0621",
+      "db_id": "tvshow",
+      "question": "What is Weekly Rank of TV series with Episode \"A Love of a Lifetime\"?",
+      "gold_sql": "SELECT Weekly_Rank FROM TV_series WHERE Episode = \"A Love of a Lifetime\";",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0622",
+      "db_id": "tvshow",
+      "question": "What is the weekly rank for the episode \"A Love of a Lifetime\"?",
+      "gold_sql": "SELECT Weekly_Rank FROM TV_series WHERE Episode = \"A Love of a Lifetime\";",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0623",
+      "db_id": "tvshow",
+      "question": "What is the TV Channel of TV series with Episode \"A Love of a Lifetime\"? List the TV Channel's series name.",
+      "gold_sql": "SELECT T1.series_name FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T2.Episode = \"A Love of a Lifetime\";",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0624",
+      "db_id": "tvshow",
+      "question": "What is the name of the series that has the episode \"A Love of a Lifetime\"?",
+      "gold_sql": "SELECT T1.series_name FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T2.Episode = \"A Love of a Lifetime\";",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0625",
+      "db_id": "tvshow",
+      "question": "List the Episode of all  TV series showed on TV Channel with series name \"Sky Radio\".",
+      "gold_sql": "SELECT T2.Episode FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T1.series_name = \"Sky Radio\";",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0626",
+      "db_id": "tvshow",
+      "question": "What is the episode for the TV series named \"Sky Radio\"?",
+      "gold_sql": "SELECT T2.Episode FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T1.series_name = \"Sky Radio\";",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0631",
+      "db_id": "tvshow",
+      "question": "Find the package choice and series name of the TV channel that has high definition TV.",
+      "gold_sql": "SELECT package_option ,  series_name FROM TV_Channel WHERE hight_definition_TV  =  \"yes\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0632",
+      "db_id": "tvshow",
+      "question": "What are the package options and the name of the series for the TV Channel that supports high definition TV?",
+      "gold_sql": "SELECT package_option ,  series_name FROM TV_Channel WHERE hight_definition_TV  =  \"yes\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0633",
+      "db_id": "tvshow",
+      "question": "which countries' tv channels are playing some cartoon written by Todd Casey?",
+      "gold_sql": "SELECT T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.written_by  =  'Todd Casey'",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0634",
+      "db_id": "tvshow",
+      "question": "What are the countries that have cartoons on TV that were written by Todd Casey?",
+      "gold_sql": "SELECT T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.written_by  =  'Todd Casey'",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0639",
+      "db_id": "tvshow",
+      "question": "find the pixel aspect ratio and nation of the tv channels that do not use English.",
+      "gold_sql": "SELECT Pixel_aspect_ratio_PAR ,  country FROM tv_channel WHERE LANGUAGE != 'English'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0640",
+      "db_id": "tvshow",
+      "question": "What is the pixel aspect ratio and country of origin for all TV channels that do not use English?",
+      "gold_sql": "SELECT Pixel_aspect_ratio_PAR ,  country FROM tv_channel WHERE LANGUAGE != 'English'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0651",
+      "db_id": "poker_player",
+      "question": "List the final tables made and the best finishes of poker players.",
+      "gold_sql": "SELECT Final_Table_Made ,  Best_Finish FROM poker_player",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0652",
+      "db_id": "poker_player",
+      "question": "What are the final tables made and best finishes for all poker players?",
+      "gold_sql": "SELECT Final_Table_Made ,  Best_Finish FROM poker_player",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0659",
+      "db_id": "poker_player",
+      "question": "What are the names of poker players?",
+      "gold_sql": "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID",
+      "hardness": "easy",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0660",
+      "db_id": "poker_player",
+      "question": "Return the names of all the poker players.",
+      "gold_sql": "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID",
+      "hardness": "easy",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0661",
+      "db_id": "poker_player",
+      "question": "What are the names of poker players whose earnings is higher than 300000?",
+      "gold_sql": "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID WHERE T2.Earnings  >  300000",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0662",
+      "db_id": "poker_player",
+      "question": "Give the names of poker players who have earnings above 300000.",
+      "gold_sql": "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID WHERE T2.Earnings  >  300000",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0681",
+      "db_id": "poker_player",
+      "question": "Show names of people whose nationality is not \"Russia\".",
+      "gold_sql": "SELECT Name FROM people WHERE Nationality != \"Russia\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0682",
+      "db_id": "poker_player",
+      "question": "What are the names of people who are not from Russia?",
+      "gold_sql": "SELECT Name FROM people WHERE Nationality != \"Russia\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0689",
+      "db_id": "voter_1",
+      "question": "List the vote ids, phone numbers and states of all votes.",
+      "gold_sql": "SELECT vote_id ,  phone_number ,  state FROM votes",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0692",
+      "db_id": "voter_1",
+      "question": "What are the names of the contestants whose names are not 'Jessie Alloway'",
+      "gold_sql": "SELECT contestant_name FROM contestants WHERE contestant_name != 'Jessie Alloway'",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0693",
+      "db_id": "voter_1",
+      "question": "What are the distinct states and create time of all votes?",
+      "gold_sql": "SELECT DISTINCT state ,  created FROM votes",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0699",
+      "db_id": "voter_1",
+      "question": "What are the create dates, states, and phone numbers of the votes that were for the contestant named 'Tabatha Gehling'?",
+      "gold_sql": "SELECT T2.created ,  T2.state ,  T2.phone_number FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number WHERE T1.contestant_name  =  'Tabatha Gehling'",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0701",
+      "db_id": "voter_1",
+      "question": "Return the names of the contestants whose names contain the substring 'Al' .",
+      "gold_sql": "select contestant_name from contestants where contestant_name like \"%al%\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0702",
+      "db_id": "world_1",
+      "question": "What are the names of all the countries that became independent after 1950?",
+      "gold_sql": "SELECT Name FROM country WHERE IndepYear  >  1950",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0703",
+      "db_id": "world_1",
+      "question": "Give the names of the nations that were founded after 1950.",
+      "gold_sql": "SELECT Name FROM country WHERE IndepYear  >  1950",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0708",
+      "db_id": "world_1",
+      "question": "Which continent is Anguilla in?",
+      "gold_sql": "SELECT Continent FROM country WHERE Name  =  \"Anguilla\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0709",
+      "db_id": "world_1",
+      "question": "What is the continent name which Anguilla belongs to?",
+      "gold_sql": "SELECT Continent FROM country WHERE Name  =  \"Anguilla\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0710",
+      "db_id": "world_1",
+      "question": "Which region is the city Kabul located in?",
+      "gold_sql": "SELECT Region FROM country AS T1 JOIN city AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Name  =  \"Kabul\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0711",
+      "db_id": "world_1",
+      "question": "What region is Kabul in?",
+      "gold_sql": "SELECT Region FROM country AS T1 JOIN city AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Name  =  \"Kabul\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0714",
+      "db_id": "world_1",
+      "question": "What are the population and life expectancies in Brazil?",
+      "gold_sql": "SELECT Population ,  LifeExpectancy FROM country WHERE Name  =  \"Brazil\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0715",
+      "db_id": "world_1",
+      "question": "Give me Brazil’s population and life expectancies.",
+      "gold_sql": "SELECT Population ,  LifeExpectancy FROM country WHERE Name  =  \"Brazil\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0716",
+      "db_id": "world_1",
+      "question": "What are the region and population of Angola?",
+      "gold_sql": "SELECT Population ,  Region FROM country WHERE Name  =  \"Angola\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0717",
+      "db_id": "world_1",
+      "question": "What region does Angola belong to and what is its population?",
+      "gold_sql": "SELECT Population ,  Region FROM country WHERE Name  =  \"Angola\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0752",
+      "db_id": "world_1",
+      "question": "What are the regions that use English or Dutch?",
+      "gold_sql": "SELECT DISTINCT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  \"English\" OR T2.Language  =  \"Dutch\"",
+      "hardness": "hard",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0753",
+      "db_id": "world_1",
+      "question": "Which regions speak Dutch or English?",
+      "gold_sql": "SELECT DISTINCT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  \"English\" OR T2.Language  =  \"Dutch\"",
+      "hardness": "hard",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0768",
+      "db_id": "world_1",
+      "question": "What is the official language spoken in the country whose head of state is Beatrix?",
+      "gold_sql": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.HeadOfState  =  \"Beatrix\" AND T2.IsOfficial  =  \"T\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0769",
+      "db_id": "world_1",
+      "question": "What is the official language used in the country the name of whose head of state is Beatrix.",
+      "gold_sql": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.HeadOfState  =  \"Beatrix\" AND T2.IsOfficial  =  \"T\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0780",
+      "db_id": "world_1",
+      "question": "What are the country codes of countries where people use languages other than English?",
+      "gold_sql": "SELECT DISTINCT CountryCode FROM countrylanguage WHERE LANGUAGE != \"English\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0781",
+      "db_id": "world_1",
+      "question": "Give the country codes for countries in which people speak langauges that are not English.",
+      "gold_sql": "SELECT DISTINCT CountryCode FROM countrylanguage WHERE LANGUAGE != \"English\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0786",
+      "db_id": "world_1",
+      "question": "Which unique cities are in Asian countries where Chinese is the official language ?",
+      "gold_sql": "select distinct t3.name from country as t1 join countrylanguage as t2 on t1.code  =  t2.countrycode join city as t3 on t1.code  =  t3.countrycode where t2.isofficial  =  't' and t2.language  =  'chinese' and t1.continent  =  \"asia\"",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0787",
+      "db_id": "world_1",
+      "question": "Return the different names of cities that are in Asia and for which Chinese is the official language.",
+      "gold_sql": "SELECT DISTINCT T3.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode JOIN city AS T3 ON T1.Code  =  T3.CountryCode WHERE T2.IsOfficial  =  'T' AND T2.Language  =  'Chinese' AND T1.Continent  =  \"Asia\"",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0808",
+      "db_id": "world_1",
+      "question": "What are the names of the countries that are in the continent of Europe and have a population of 80000?",
+      "gold_sql": "SELECT Name FROM country WHERE continent  =  \"Europe\" AND Population  =  \"80000\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0809",
+      "db_id": "world_1",
+      "question": "Give the names of countries that are in Europe and have a population equal to 80000.",
+      "gold_sql": "SELECT Name FROM country WHERE continent  =  \"Europe\" AND Population  =  \"80000\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0812",
+      "db_id": "world_1",
+      "question": "What are the cities whose population is between 160000 and 900000?",
+      "gold_sql": "SELECT name FROM city WHERE Population BETWEEN 160000 AND 900000",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0813",
+      "db_id": "world_1",
+      "question": "Return the names of cities that have a population between 160000 and 900000 .",
+      "gold_sql": "select name from city where population between 160000 and 900000",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0826",
+      "db_id": "orchestra",
+      "question": "What are the names of conductors whose nationalities are not \"USA\"?",
+      "gold_sql": "SELECT Name FROM conductor WHERE Nationality != 'USA'",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0827",
+      "db_id": "orchestra",
+      "question": "Return the names of conductors that do not have the nationality \"USA\".",
+      "gold_sql": "SELECT Name FROM conductor WHERE Nationality != 'USA'",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0840",
+      "db_id": "orchestra",
+      "question": "Show the names of conductors and the orchestras they have conducted.",
+      "gold_sql": "SELECT T1.Name ,  T2.Orchestra FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0841",
+      "db_id": "orchestra",
+      "question": "What are the names of conductors as well as the corresonding orchestras that they have conducted?",
+      "gold_sql": "SELECT T1.Name ,  T2.Orchestra FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0846",
+      "db_id": "orchestra",
+      "question": "Please show the name of the conductor that has conducted orchestras founded after 2008.",
+      "gold_sql": "SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID WHERE Year_of_Founded  >  2008",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0847",
+      "db_id": "orchestra",
+      "question": "What are the names of conductors who have conducted orchestras founded after the year 2008?",
+      "gold_sql": "SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID WHERE Year_of_Founded  >  2008",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0864",
+      "db_id": "network_1",
+      "question": "Show the names and grades of each high schooler.",
+      "gold_sql": "SELECT name ,  grade FROM Highschooler",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0865",
+      "db_id": "network_1",
+      "question": "What are the names and grades for each high schooler?",
+      "gold_sql": "SELECT name ,  grade FROM Highschooler",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0866",
+      "db_id": "network_1",
+      "question": "Show all the grades of the high schoolers.",
+      "gold_sql": "SELECT grade FROM Highschooler",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0867",
+      "db_id": "network_1",
+      "question": "What is the grade of each high schooler?",
+      "gold_sql": "SELECT grade FROM Highschooler",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0868",
+      "db_id": "network_1",
+      "question": "What grade is Kyle in?",
+      "gold_sql": "SELECT grade FROM Highschooler WHERE name  =  \"Kyle\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0869",
+      "db_id": "network_1",
+      "question": "Return the grade for the high schooler named Kyle.",
+      "gold_sql": "SELECT grade FROM Highschooler WHERE name  =  \"Kyle\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0870",
+      "db_id": "network_1",
+      "question": "Show the names of all high schoolers in grade 10.",
+      "gold_sql": "SELECT name FROM Highschooler WHERE grade  =  10",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0871",
+      "db_id": "network_1",
+      "question": "What are the names of all high schoolers in grade 10?",
+      "gold_sql": "SELECT name FROM Highschooler WHERE grade  =  10",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0872",
+      "db_id": "network_1",
+      "question": "Show the ID of the high schooler named Kyle.",
+      "gold_sql": "SELECT ID FROM Highschooler WHERE name  =  \"Kyle\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0873",
+      "db_id": "network_1",
+      "question": "What is Kyle's id?",
+      "gold_sql": "SELECT ID FROM Highschooler WHERE name  =  \"Kyle\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0890",
+      "db_id": "network_1",
+      "question": "Show the names of all of the high schooler Kyle's friends.",
+      "gold_sql": "SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  \"Kyle\"",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0891",
+      "db_id": "network_1",
+      "question": "Return the names of friends of the high school student Kyle.",
+      "gold_sql": "SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  \"Kyle\"",
+      "hardness": "hard",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0946",
+      "db_id": "dog_kennels",
+      "question": "List the date of each treatment, together with the first name of the professional who operated it.",
+      "gold_sql": "SELECT T1.date_of_treatment ,  T2.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id  =  T2.professional_id",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0947",
+      "db_id": "dog_kennels",
+      "question": "What are the date and the operating professional's first name of each treatment?",
+      "gold_sql": "SELECT T1.date_of_treatment ,  T2.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id  =  T2.professional_id",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0948",
+      "db_id": "dog_kennels",
+      "question": "List the cost of each treatment and the corresponding treatment type description.",
+      "gold_sql": "SELECT T1.cost_of_treatment ,  T2.treatment_type_description FROM Treatments AS T1 JOIN treatment_types AS T2 ON T1.treatment_type_code  =  T2.treatment_type_code",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0949",
+      "db_id": "dog_kennels",
+      "question": "What are the cost and treatment type description of each treatment?",
+      "gold_sql": "SELECT T1.cost_of_treatment ,  T2.treatment_type_description FROM Treatments AS T1 JOIN treatment_types AS T2 ON T1.treatment_type_code  =  T2.treatment_type_code",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0950",
+      "db_id": "dog_kennels",
+      "question": "List each owner's first name, last name, and the size of his for her dog.",
+      "gold_sql": "SELECT T1.first_name ,  T1.last_name ,  T2.size_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0951",
+      "db_id": "dog_kennels",
+      "question": "What are each owner's first name, last name, and the size of their dog?",
+      "gold_sql": "SELECT T1.first_name ,  T1.last_name ,  T2.size_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0952",
+      "db_id": "dog_kennels",
+      "question": "List pairs of the owner's first name and the dogs's name.",
+      "gold_sql": "SELECT T1.first_name ,  T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0953",
+      "db_id": "dog_kennels",
+      "question": "What are each owner's first name and their dogs's name?",
+      "gold_sql": "SELECT T1.first_name ,  T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0956",
+      "db_id": "dog_kennels",
+      "question": "Which dogs are owned by someone who lives in Virginia? List the owner's first name and the dog's name.",
+      "gold_sql": "SELECT T1.first_name ,  T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id WHERE T1.state  =  'Virginia'",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0957",
+      "db_id": "dog_kennels",
+      "question": "Find the first names of owners living in Virginia and the names of dogs they own.",
+      "gold_sql": "SELECT T1.first_name ,  T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id WHERE T1.state  =  'Virginia'",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0958",
+      "db_id": "dog_kennels",
+      "question": "What are the arriving date and the departing date of the dogs who have gone through a treatment?",
+      "gold_sql": "SELECT DISTINCT T1.date_arrived ,  T1.date_departed FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id  =  T2.dog_id",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0959",
+      "db_id": "dog_kennels",
+      "question": "Find the arriving date and the departing date of the dogs that received a treatment.",
+      "gold_sql": "SELECT DISTINCT T1.date_arrived ,  T1.date_departed FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id  =  T2.dog_id",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0962",
+      "db_id": "dog_kennels",
+      "question": "List the emails of the professionals who live in the state of Hawaii or the state of Wisconsin.",
+      "gold_sql": "SELECT email_address FROM Professionals WHERE state  =  'Hawaii' OR state  =  'Wisconsin'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0963",
+      "db_id": "dog_kennels",
+      "question": "What are the emails of the professionals living in either the state of Hawaii or the state of Wisconsin?",
+      "gold_sql": "SELECT email_address FROM Professionals WHERE state  =  'Hawaii' OR state  =  'Wisconsin'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0964",
+      "db_id": "dog_kennels",
+      "question": "What are the arriving date and the departing date of all the dogs?",
+      "gold_sql": "SELECT date_arrived ,  date_departed FROM Dogs",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0965",
+      "db_id": "dog_kennels",
+      "question": "List the arrival date and the departure date for all the dogs.",
+      "gold_sql": "SELECT date_arrived ,  date_departed FROM Dogs",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0970",
+      "db_id": "dog_kennels",
+      "question": "Which professionals live in a city containing the substring 'West'? List his or her role, street, city and state.",
+      "gold_sql": "SELECT role_code ,  street ,  city ,  state FROM professionals WHERE city LIKE '%West%'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0971",
+      "db_id": "dog_kennels",
+      "question": "Find the role, street, city and state of the professionals living in a city that contains the substring 'West'.",
+      "gold_sql": "SELECT role_code ,  street ,  city ,  state FROM professionals WHERE city LIKE '%West%'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0972",
+      "db_id": "dog_kennels",
+      "question": "Which owners live in the state whose name contains the substring 'North'? List his first name, last name and email.",
+      "gold_sql": "SELECT first_name ,  last_name ,  email_address FROM Owners WHERE state LIKE '%North%'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0973",
+      "db_id": "dog_kennels",
+      "question": "Return the first name, last name and email of the owners living in a state whose name contains the substring 'North'.",
+      "gold_sql": "SELECT first_name ,  last_name ,  email_address FROM Owners WHERE state LIKE '%North%'",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0984",
+      "db_id": "dog_kennels",
+      "question": "List the dog name, age and weight of the dogs who have been abandoned? 1 stands for yes, and 0 stands for no.",
+      "gold_sql": "SELECT name ,  age ,  weight FROM Dogs WHERE abandoned_yn  =  1",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0985",
+      "db_id": "dog_kennels",
+      "question": "What are the dog name, age and weight of the dogs that were abandoned? Note that 1 stands for yes, and 0 stands for no in the tables.",
+      "gold_sql": "SELECT name ,  age ,  weight FROM Dogs WHERE abandoned_yn  =  1",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0990",
+      "db_id": "dog_kennels",
+      "question": "How much does each charge type costs? List both charge type and amount.",
+      "gold_sql": "SELECT charge_type ,  charge_amount FROM Charges",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0991",
+      "db_id": "dog_kennels",
+      "question": "List each charge type and its amount.",
+      "gold_sql": "SELECT charge_type ,  charge_amount FROM Charges",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0994",
+      "db_id": "dog_kennels",
+      "question": "List the email, cell phone and home phone of all the professionals.",
+      "gold_sql": "SELECT email_address ,  cell_number ,  home_phone FROM professionals",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0995",
+      "db_id": "dog_kennels",
+      "question": "What are the email, cell phone and home phone of each professional?",
+      "gold_sql": "SELECT email_address ,  cell_number ,  home_phone FROM professionals",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_0996",
+      "db_id": "dog_kennels",
+      "question": "What are all the possible breed type and size type combinations?",
+      "gold_sql": "SELECT DISTINCT breed_code ,  size_code FROM dogs",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0997",
+      "db_id": "dog_kennels",
+      "question": "Find the distinct breed type and size type combinations for dogs.",
+      "gold_sql": "SELECT DISTINCT breed_code ,  size_code FROM dogs",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0998",
+      "db_id": "dog_kennels",
+      "question": "List the first name of all the professionals along with the description of the treatment they have done.",
+      "gold_sql": "SELECT DISTINCT T1.first_name ,  T3.treatment_type_description FROM professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id JOIN Treatment_types AS T3 ON T2.treatment_type_code  =  T3.treatment_type_code",
+      "hardness": "medium",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_0999",
+      "db_id": "dog_kennels",
+      "question": "What are each professional's first name and description of the treatment they have performed?",
+      "gold_sql": "SELECT DISTINCT T1.first_name ,  T3.treatment_type_description FROM professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id JOIN Treatment_types AS T3 ON T2.treatment_type_code  =  T3.treatment_type_code",
+      "hardness": "medium",
+      "structure_categories": [
+        "join",
+        "multiple_joins"
+      ],
+      "join_count": 2,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_1004",
+      "db_id": "singer",
+      "question": "What are the birth year and citizenship of singers?",
+      "gold_sql": "SELECT Birth_Year ,  Citizenship FROM singer",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_1005",
+      "db_id": "singer",
+      "question": "What are the birth years and citizenships of the singers?",
+      "gold_sql": "SELECT Birth_Year ,  Citizenship FROM singer",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_1006",
+      "db_id": "singer",
+      "question": "List the name of singers whose citizenship is not \"France\".",
+      "gold_sql": "SELECT Name FROM singer WHERE Citizenship != \"France\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_1007",
+      "db_id": "singer",
+      "question": "What are the names of the singers who are not French citizens?",
+      "gold_sql": "SELECT Name FROM singer WHERE Citizenship != \"France\"",
+      "hardness": "easy",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_1008",
+      "db_id": "singer",
+      "question": "Show the name of singers whose birth year is either 1948 or 1949?",
+      "gold_sql": "SELECT Name FROM singer WHERE Birth_Year  =  1948 OR Birth_Year  =  1949",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_1009",
+      "db_id": "singer",
+      "question": "What are the names of the singers whose birth years are either 1948 or 1949?",
+      "gold_sql": "SELECT Name FROM singer WHERE Birth_Year  =  1948 OR Birth_Year  =  1949",
+      "hardness": "medium",
+      "structure_categories": [
+        "simple"
+      ],
+      "join_count": 0,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_1018",
+      "db_id": "singer",
+      "question": "Show titles of songs and names of singers.",
+      "gold_sql": "SELECT T2.Title ,  T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID  =  T2.Singer_ID",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_1019",
+      "db_id": "singer",
+      "question": "What are the song titles and singer names?",
+      "gold_sql": "SELECT T2.Title ,  T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID  =  T2.Singer_ID",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    },
+    {
+      "id": "dev_1020",
+      "db_id": "singer",
+      "question": "Show distinct names of singers that have songs with sales more than 300000.",
+      "gold_sql": "SELECT DISTINCT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID  =  T2.Singer_ID WHERE T2.Sales  >  300000",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_1021",
+      "db_id": "singer",
+      "question": "what are the different names of the singers that have sales more than 300000?",
+      "gold_sql": "SELECT DISTINCT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID  =  T2.Singer_ID WHERE T2.Sales  >  300000",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": true
+    },
+    {
+      "id": "dev_1031",
+      "db_id": "real_estate_properties",
+      "question": "What is the feature type name of feature AirCon?",
+      "gold_sql": "SELECT T2.feature_type_name FROM Other_Available_Features AS T1 JOIN Ref_Feature_Types AS T2 ON T1.feature_type_code  =  T2.feature_type_code WHERE T1.feature_name  =  \"AirCon\"",
+      "hardness": "medium",
+      "structure_categories": [
+        "join"
+      ],
+      "join_count": 1,
+      "nesting_depth": 0,
+      "has_distinct": false
+    }
+  ],
+  "excluded": {
+    "dev_0000": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0001": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0002": [
+      "order_by"
+    ],
+    "dev_0003": [
+      "order_by"
+    ],
+    "dev_0004": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0005": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0006": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0007": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0010": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0011": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0012": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0013": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0016": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0017": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0018": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0019": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0020": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0021": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0022": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0023": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0024": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0025": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0026": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0027": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0028": [
+      "negated_subquery"
+    ],
+    "dev_0029": [
+      "negated_subquery"
+    ],
+    "dev_0030": [
+      "set_operation"
+    ],
+    "dev_0031": [
+      "set_operation"
+    ],
+    "dev_0032": [
+      "set_operation"
+    ],
+    "dev_0033": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0034": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0035": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0036": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0041": [
+      "set_operation"
+    ],
+    "dev_0042": [
+      "set_operation"
+    ],
+    "dev_0043": [
+      "aggregation",
+      "order_by",
+      "limit",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0044": [
+      "aggregation",
+      "order_by",
+      "limit",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0045": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0046": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0047": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0048": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0049": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0050": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0051": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0052": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0053": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0054": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0055": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0056": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0059": [
+      "set_operation"
+    ],
+    "dev_0060": [
+      "set_operation"
+    ],
+    "dev_0061": [
+      "negated_subquery"
+    ],
+    "dev_0062": [
+      "negated_subquery"
+    ],
+    "dev_0063": [
+      "set_operation"
+    ],
+    "dev_0064": [
+      "set_operation"
+    ],
+    "dev_0065": [
+      "negated_subquery"
+    ],
+    "dev_0066": [
+      "negated_subquery"
+    ],
+    "dev_0067": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0068": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0071": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0072": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0073": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0074": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0079": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0080": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0081": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0082": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0085": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0086": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0087": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0088": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0089": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0090": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0091": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0092": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0093": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0094": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0095": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0096": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0097": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0098": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0101": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0102": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0105": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0106": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0107": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0108": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0109": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0110": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0113": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0114": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0115": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0116": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0117": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0118": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0119": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0120": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0123": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0124": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0125": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0126": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0127": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0128": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0129": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0130": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0131": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0132": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0133": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0134": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0135": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0136": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0137": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0138": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0139": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0140": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0141": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0142": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0143": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0144": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0145": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0146": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0147": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0148": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0149": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0150": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0155": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0156": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0157": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0158": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0159": [
+      "aggregation",
+      "order_by",
+      "limit",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0160": [
+      "aggregation",
+      "order_by",
+      "limit",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0161": [
+      "aggregation",
+      "group_by",
+      "having",
+      "computed_projection"
+    ],
+    "dev_0162": [
+      "aggregation",
+      "group_by",
+      "having",
+      "computed_projection"
+    ],
+    "dev_0163": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0164": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0165": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0166": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0167": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0168": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0169": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0170": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0173": [
+      "set_operation"
+    ],
+    "dev_0174": [
+      "set_operation"
+    ],
+    "dev_0175": [
+      "aggregation",
+      "group_by",
+      "having",
+      "set_operation"
+    ],
+    "dev_0176": [
+      "aggregation",
+      "group_by",
+      "having",
+      "set_operation"
+    ],
+    "dev_0177": [
+      "aggregation",
+      "group_by",
+      "having",
+      "set_operation"
+    ],
+    "dev_0178": [
+      "aggregation",
+      "group_by",
+      "having",
+      "set_operation"
+    ],
+    "dev_0187": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0188": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0189": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0190": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0191": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0192": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0195": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0196": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0203": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0204": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0205": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0206": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0207": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0208": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0209": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0210": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0211": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0212": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0213": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0214": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0215": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0216": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0217": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0218": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0219": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0220": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0221": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0222": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0223": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0224": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0225": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0226": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0227": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0228": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0229": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0230": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0231": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0232": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0237": [
+      "set_operation"
+    ],
+    "dev_0238": [
+      "set_operation"
+    ],
+    "dev_0239": [
+      "set_operation"
+    ],
+    "dev_0240": [
+      "set_operation"
+    ],
+    "dev_0241": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0242": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0243": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0244": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0255": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0256": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0257": [
+      "set_operation",
+      "negated_subquery"
+    ],
+    "dev_0258": [
+      "set_operation",
+      "negated_subquery"
+    ],
+    "dev_0259": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0260": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0261": [
+      "order_by"
+    ],
+    "dev_0262": [
+      "order_by"
+    ],
+    "dev_0263": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0264": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0265": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0266": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0267": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0268": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0269": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0270": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0271": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0272": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0273": [
+      "order_by"
+    ],
+    "dev_0274": [
+      "order_by"
+    ],
+    "dev_0275": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0276": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0277": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0278": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0279": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0280": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0281": [
+      "negated_subquery"
+    ],
+    "dev_0282": [
+      "negated_subquery"
+    ],
+    "dev_0283": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0284": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0285": [
+      "negated_subquery"
+    ],
+    "dev_0286": [
+      "negated_subquery"
+    ],
+    "dev_0287": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0288": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0289": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0290": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0293": [
+      "set_operation"
+    ],
+    "dev_0294": [
+      "set_operation"
+    ],
+    "dev_0295": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0296": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0297": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0298": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0305": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0306": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0307": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0308": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0309": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0310": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0311": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0312": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0313": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0314": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0315": [
+      "set_operation"
+    ],
+    "dev_0316": [
+      "set_operation"
+    ],
+    "dev_0317": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0318": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0325": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0326": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0329": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0330": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0331": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0332": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0333": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0334": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0335": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0336": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0341": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0342": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0343": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0344": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0345": [
+      "set_operation"
+    ],
+    "dev_0346": [
+      "set_operation"
+    ],
+    "dev_0357": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0358": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0359": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0360": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0367": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "computed_projection"
+    ],
+    "dev_0368": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "computed_projection"
+    ],
+    "dev_0369": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0370": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0371": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0372": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0373": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0374": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0375": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0376": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0377": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0378": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0379": [
+      "set_operation"
+    ],
+    "dev_0380": [
+      "set_operation"
+    ],
+    "dev_0381": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0382": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0383": [
+      "order_by"
+    ],
+    "dev_0384": [
+      "order_by"
+    ],
+    "dev_0391": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0392": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0393": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0394": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0395": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0396": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0397": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0398": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0401": [
+      "order_by"
+    ],
+    "dev_0402": [
+      "order_by"
+    ],
+    "dev_0405": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0406": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0407": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0408": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0409": [
+      "negated_subquery"
+    ],
+    "dev_0410": [
+      "negated_subquery"
+    ],
+    "dev_0411": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0412": [
+      "order_by"
+    ],
+    "dev_0413": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0414": [
+      "order_by"
+    ],
+    "dev_0415": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0416": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0418": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0419": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0420": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0421": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0422": [
+      "negated_subquery"
+    ],
+    "dev_0423": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0424": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0425": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0426": [
+      "set_operation"
+    ],
+    "dev_0427": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0428": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0429": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0430": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0431": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0432": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0435": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0436": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0437": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0438": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0439": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0440": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0441": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0442": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0443": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0444": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0445": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0446": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0447": [
+      "set_operation"
+    ],
+    "dev_0448": [
+      "set_operation"
+    ],
+    "dev_0449": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0450": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0451": [
+      "set_operation"
+    ],
+    "dev_0452": [
+      "set_operation"
+    ],
+    "dev_0453": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0454": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0455": [
+      "order_by"
+    ],
+    "dev_0456": [
+      "order_by"
+    ],
+    "dev_0457": [
+      "order_by"
+    ],
+    "dev_0458": [
+      "order_by"
+    ],
+    "dev_0459": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0460": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0461": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0462": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0463": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0464": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0465": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0466": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0467": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0468": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0469": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0470": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0471": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0472": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0473": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0474": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0475": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0476": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0477": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0478": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0479": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0480": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0481": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0482": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0483": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0484": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0485": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0486": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0487": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0488": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0489": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0490": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0491": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0492": [
+      "order_by"
+    ],
+    "dev_0494": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0495": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0499": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0500": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0502": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0503": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0504": [
+      "set_operation"
+    ],
+    "dev_0505": [
+      "set_operation"
+    ],
+    "dev_0509": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0510": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0515": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0516": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0517": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0518": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0519": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0520": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0521": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0522": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0525": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0526": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0527": [
+      "order_by"
+    ],
+    "dev_0528": [
+      "order_by"
+    ],
+    "dev_0529": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0530": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0533": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0534": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0537": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0538": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0539": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0540": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0541": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit",
+      "computed_projection"
+    ],
+    "dev_0542": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit",
+      "computed_projection"
+    ],
+    "dev_0543": [
+      "negated_subquery"
+    ],
+    "dev_0544": [
+      "negated_subquery"
+    ],
+    "dev_0547": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0548": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0549": [
+      "set_operation"
+    ],
+    "dev_0550": [
+      "set_operation"
+    ],
+    "dev_0551": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0552": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0555": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0556": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0557": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0558": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0561": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0562": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0563": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0564": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0565": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0566": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0567": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0568": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0569": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0570": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0571": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit",
+      "computed_projection"
+    ],
+    "dev_0572": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit",
+      "computed_projection"
+    ],
+    "dev_0573": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0574": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0575": [
+      "set_operation"
+    ],
+    "dev_0576": [
+      "set_operation"
+    ],
+    "dev_0577": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0578": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0579": [
+      "order_by"
+    ],
+    "dev_0580": [
+      "order_by"
+    ],
+    "dev_0585": [
+      "order_by"
+    ],
+    "dev_0586": [
+      "order_by"
+    ],
+    "dev_0589": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0590": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0591": [
+      "order_by"
+    ],
+    "dev_0592": [
+      "order_by"
+    ],
+    "dev_0595": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit",
+      "computed_projection"
+    ],
+    "dev_0596": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit",
+      "computed_projection"
+    ],
+    "dev_0597": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0598": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0603": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0604": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0605": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit",
+      "computed_projection"
+    ],
+    "dev_0606": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit",
+      "computed_projection"
+    ],
+    "dev_0607": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0608": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0613": [
+      "order_by"
+    ],
+    "dev_0614": [
+      "order_by"
+    ],
+    "dev_0615": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0616": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0617": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0618": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0627": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0628": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0629": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0630": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0635": [
+      "set_operation"
+    ],
+    "dev_0636": [
+      "set_operation"
+    ],
+    "dev_0637": [
+      "set_operation"
+    ],
+    "dev_0638": [
+      "set_operation"
+    ],
+    "dev_0641": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0642": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0643": [
+      "set_operation"
+    ],
+    "dev_0644": [
+      "set_operation"
+    ],
+    "dev_0645": [
+      "negated_subquery"
+    ],
+    "dev_0646": [
+      "negated_subquery"
+    ],
+    "dev_0647": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0648": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0649": [
+      "order_by"
+    ],
+    "dev_0650": [
+      "order_by"
+    ],
+    "dev_0653": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0654": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0655": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0656": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0657": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0658": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0663": [
+      "order_by"
+    ],
+    "dev_0664": [
+      "order_by"
+    ],
+    "dev_0665": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0666": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0667": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0668": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0669": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0670": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0671": [
+      "order_by"
+    ],
+    "dev_0672": [
+      "order_by"
+    ],
+    "dev_0673": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0674": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0675": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0676": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0677": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0678": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0679": [
+      "order_by"
+    ],
+    "dev_0680": [
+      "order_by"
+    ],
+    "dev_0683": [
+      "negated_subquery"
+    ],
+    "dev_0684": [
+      "negated_subquery"
+    ],
+    "dev_0685": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0686": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0687": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0688": [
+      "order_by"
+    ],
+    "dev_0690": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0691": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0694": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0695": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0696": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0697": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0698": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0700": [
+      "set_operation"
+    ],
+    "dev_0704": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0705": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0706": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0707": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0712": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0713": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0718": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0719": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0720": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0721": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0722": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0723": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0724": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0725": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0726": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0727": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0728": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0729": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0730": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0731": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0732": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0733": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0734": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0735": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0736": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0737": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0738": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0739": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0740": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0741": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0742": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0743": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0744": [
+      "aggregation",
+      "set_operation",
+      "computed_projection"
+    ],
+    "dev_0745": [
+      "aggregation",
+      "set_operation",
+      "computed_projection"
+    ],
+    "dev_0746": [
+      "set_operation"
+    ],
+    "dev_0747": [
+      "set_operation"
+    ],
+    "dev_0748": [
+      "set_operation"
+    ],
+    "dev_0749": [
+      "set_operation"
+    ],
+    "dev_0750": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0751": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0754": [
+      "set_operation"
+    ],
+    "dev_0755": [
+      "set_operation"
+    ],
+    "dev_0756": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0757": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0758": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0759": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0760": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0761": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0762": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0763": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0764": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0765": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0766": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0767": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0770": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0771": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0772": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0773": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0774": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0775": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0776": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0777": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0778": [
+      "set_operation"
+    ],
+    "dev_0779": [
+      "set_operation"
+    ],
+    "dev_0782": [
+      "set_operation"
+    ],
+    "dev_0783": [
+      "set_operation"
+    ],
+    "dev_0784": [
+      "negated_subquery"
+    ],
+    "dev_0785": [
+      "negated_subquery"
+    ],
+    "dev_0788": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0789": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0790": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0791": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0792": [
+      "aggregation",
+      "group_by",
+      "having",
+      "computed_projection"
+    ],
+    "dev_0793": [
+      "aggregation",
+      "group_by",
+      "having",
+      "computed_projection"
+    ],
+    "dev_0794": [
+      "aggregation",
+      "group_by",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0795": [
+      "aggregation",
+      "group_by",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0796": [
+      "aggregation",
+      "group_by",
+      "having",
+      "computed_projection"
+    ],
+    "dev_0797": [
+      "aggregation",
+      "group_by",
+      "having",
+      "computed_projection"
+    ],
+    "dev_0798": [
+      "aggregation",
+      "group_by",
+      "having",
+      "computed_projection"
+    ],
+    "dev_0799": [
+      "aggregation",
+      "group_by",
+      "having",
+      "computed_projection"
+    ],
+    "dev_0800": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0801": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0802": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0803": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0804": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0805": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0806": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0807": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0810": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0811": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0814": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0815": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0816": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0817": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0818": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0819": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0820": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0821": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0822": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0823": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0824": [
+      "order_by"
+    ],
+    "dev_0825": [
+      "order_by"
+    ],
+    "dev_0828": [
+      "order_by"
+    ],
+    "dev_0829": [
+      "order_by"
+    ],
+    "dev_0830": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0831": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0832": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0833": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0834": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0835": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0836": [
+      "order_by"
+    ],
+    "dev_0837": [
+      "order_by"
+    ],
+    "dev_0838": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0839": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0842": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0843": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0844": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0845": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0848": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0849": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0850": [
+      "aggregation",
+      "group_by",
+      "order_by"
+    ],
+    "dev_0851": [
+      "aggregation",
+      "group_by",
+      "order_by"
+    ],
+    "dev_0852": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0853": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0854": [
+      "negated_subquery"
+    ],
+    "dev_0855": [
+      "negated_subquery"
+    ],
+    "dev_0856": [
+      "set_operation"
+    ],
+    "dev_0857": [
+      "set_operation"
+    ],
+    "dev_0858": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0859": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0860": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0861": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0862": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0863": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0874": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0875": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0876": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0877": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0878": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0879": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0880": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0881": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0882": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0883": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0884": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0885": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0886": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0887": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0888": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0889": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0892": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0893": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0894": [
+      "set_operation"
+    ],
+    "dev_0895": [
+      "set_operation"
+    ],
+    "dev_0896": [
+      "set_operation"
+    ],
+    "dev_0897": [
+      "set_operation"
+    ],
+    "dev_0898": [
+      "set_operation"
+    ],
+    "dev_0899": [
+      "set_operation"
+    ],
+    "dev_0900": [
+      "set_operation"
+    ],
+    "dev_0901": [
+      "set_operation"
+    ],
+    "dev_0902": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0903": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0904": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0905": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_0906": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0907": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0908": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0909": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0910": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0911": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0912": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0913": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0914": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0915": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0916": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0917": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0918": [
+      "set_operation"
+    ],
+    "dev_0919": [
+      "set_operation"
+    ],
+    "dev_0920": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0921": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0922": [
+      "aggregation",
+      "group_by",
+      "having",
+      "set_operation"
+    ],
+    "dev_0923": [
+      "aggregation",
+      "group_by",
+      "having",
+      "set_operation"
+    ],
+    "dev_0924": [
+      "aggregation",
+      "group_by",
+      "having",
+      "negated_subquery"
+    ],
+    "dev_0925": [
+      "aggregation",
+      "group_by",
+      "having",
+      "negated_subquery"
+    ],
+    "dev_0926": [
+      "set_operation"
+    ],
+    "dev_0927": [
+      "set_operation"
+    ],
+    "dev_0928": [
+      "set_operation"
+    ],
+    "dev_0929": [
+      "set_operation"
+    ],
+    "dev_0930": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0931": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0932": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0933": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0934": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0935": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0936": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0937": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0938": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0939": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0940": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0941": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_0942": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0943": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_0944": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0945": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0954": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit",
+      "unsupported_subquery"
+    ],
+    "dev_0955": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit",
+      "unsupported_subquery"
+    ],
+    "dev_0960": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0961": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0966": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0967": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0968": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0969": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0974": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0975": [
+      "aggregation",
+      "unsupported_subquery",
+      "computed_projection"
+    ],
+    "dev_0976": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0977": [
+      "order_by",
+      "limit"
+    ],
+    "dev_0978": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0979": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0980": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0981": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0982": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0983": [
+      "aggregation",
+      "negated_subquery",
+      "computed_projection"
+    ],
+    "dev_0986": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0987": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0988": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0989": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0992": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_0993": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_1000": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_1001": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_1002": [
+      "order_by"
+    ],
+    "dev_1003": [
+      "order_by"
+    ],
+    "dev_1010": [
+      "order_by",
+      "limit"
+    ],
+    "dev_1011": [
+      "order_by",
+      "limit"
+    ],
+    "dev_1012": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_1013": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_1014": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_1015": [
+      "aggregation",
+      "group_by",
+      "order_by",
+      "limit"
+    ],
+    "dev_1016": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_1017": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_1022": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_1023": [
+      "aggregation",
+      "group_by",
+      "having"
+    ],
+    "dev_1024": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_1025": [
+      "aggregation",
+      "group_by",
+      "computed_projection"
+    ],
+    "dev_1026": [
+      "negated_subquery"
+    ],
+    "dev_1027": [
+      "negated_subquery"
+    ],
+    "dev_1028": [
+      "set_operation"
+    ],
+    "dev_1029": [
+      "set_operation"
+    ],
+    "dev_1030": [
+      "aggregation",
+      "computed_projection"
+    ],
+    "dev_1032": [
+      "group_by"
+    ],
+    "dev_1033": [
+      "set_operation"
+    ]
+  }
+}
