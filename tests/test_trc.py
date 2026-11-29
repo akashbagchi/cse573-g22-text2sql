@@ -230,7 +230,7 @@ def test_spec_examples_match_gold():
     dev = {e.id: e for e in load_examples("dev")}
     schemas = load_schemas()
     evaluator = SpiderEvaluator()
-    for item in json.loads(SPEC.read_text()):
+    for item in json.loads(SPEC.read_text(encoding="utf-8")):
         example = dev[item["id"]]
         result = compile_trc(item["trc"], schemas[example.db_id])
         assert result.ok, (item["id"], result.error_message())
