@@ -1,0 +1,2089 @@
+{
+  "subset_ids_sha256": "b9f1de680f4a5caf1976baf262742f12fdcad65431acd2847b40fd415d8cd943",
+  "ok": true,
+  "problems": [],
+  "counts": {
+    "gold_lines": 138,
+    "subset_ids": 259,
+    "covered_ids": 259,
+    "compiled": 138,
+    "ex": 259,
+    "em": 259,
+    "fewshot_ok": 130,
+    "databases": 20
+  },
+  "per_id": [
+    {
+      "id": "dev_0008",
+      "gold_id": "dev_0008",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Country FROM singer AS T1 WHERE T1.Age > 20"
+    },
+    {
+      "id": "dev_0009",
+      "gold_id": "dev_0008",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Country FROM singer AS T1 WHERE T1.Age > 20"
+    },
+    {
+      "id": "dev_0014",
+      "gold_id": "dev_0014",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Location, T1.Name FROM stadium AS T1 WHERE T1.Capacity BETWEEN 5000 AND 10000"
+    },
+    {
+      "id": "dev_0015",
+      "gold_id": "dev_0014",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Location, T1.Name FROM stadium AS T1 WHERE T1.Capacity BETWEEN 5000 AND 10000"
+    },
+    {
+      "id": "dev_0037",
+      "gold_id": "dev_0037",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T2.Singer_ID = T1.Singer_ID JOIN concert AS T3 ON T2.concert_ID = T3.concert_ID WHERE T3.Year = 2014"
+    },
+    {
+      "id": "dev_0038",
+      "gold_id": "dev_0037",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T2.Singer_ID = T1.Singer_ID JOIN concert AS T3 ON T2.concert_ID = T3.concert_ID WHERE T3.Year = 2014"
+    },
+    {
+      "id": "dev_0039",
+      "gold_id": "dev_0039",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name, T1.Country FROM singer AS T1 WHERE T1.Song_Name LIKE '%Hey%'"
+    },
+    {
+      "id": "dev_0040",
+      "gold_id": "dev_0039",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name, T1.Country FROM singer AS T1 WHERE T1.Song_Name LIKE '%Hey%'"
+    },
+    {
+      "id": "dev_0057",
+      "gold_id": "dev_0057",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T2.StuID = T1.StuID JOIN Pets AS T3 ON T3.PetID = T2.PetID WHERE T3.PetType = 'cat' OR T3.PetType = 'dog'"
+    },
+    {
+      "id": "dev_0058",
+      "gold_id": "dev_0057",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T2.StuID = T1.StuID JOIN Pets AS T3 ON T3.PetID = T2.PetID WHERE T3.PetType = 'cat' OR T3.PetType = 'dog'"
+    },
+    {
+      "id": "dev_0069",
+      "gold_id": "dev_0069",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.PetID, T1.weight FROM Pets AS T1 WHERE T1.pet_age > 1"
+    },
+    {
+      "id": "dev_0070",
+      "gold_id": "dev_0069",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.PetID, T1.weight FROM Pets AS T1 WHERE T1.pet_age > 1"
+    },
+    {
+      "id": "dev_0075",
+      "gold_id": "dev_0075",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Fname, T1.Age FROM Student AS T1 JOIN Has_Pet AS T2 ON T2.StuID = T1.StuID"
+    },
+    {
+      "id": "dev_0076",
+      "gold_id": "dev_0075",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Fname, T1.Age FROM Student AS T1 JOIN Has_Pet AS T2 ON T2.StuID = T1.StuID"
+    },
+    {
+      "id": "dev_0077",
+      "gold_id": "dev_0077",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.PetID FROM Has_Pet AS T1 JOIN Student AS T2 ON T2.StuID = T1.StuID WHERE T2.LName = 'Smith'"
+    },
+    {
+      "id": "dev_0078",
+      "gold_id": "dev_0077",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.PetID FROM Has_Pet AS T1 JOIN Student AS T2 ON T2.StuID = T1.StuID WHERE T2.LName = 'Smith'"
+    },
+    {
+      "id": "dev_0083",
+      "gold_id": "dev_0083",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.LName FROM Student AS T1 JOIN Has_Pet AS T2 ON T2.StuID = T1.StuID JOIN Pets AS T3 ON T3.PetID = T2.PetID WHERE T3.pet_age = 3 AND T3.PetType = 'cat'"
+    },
+    {
+      "id": "dev_0084",
+      "gold_id": "dev_0083",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.LName FROM Student AS T1 JOIN Has_Pet AS T2 ON T2.StuID = T1.StuID JOIN Pets AS T3 ON T3.PetID = T2.PetID WHERE T3.pet_age = 3 AND T3.PetType = 'cat'"
+    },
+    {
+      "id": "dev_0099",
+      "gold_id": "dev_0099",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Maker FROM car_makers AS T1 JOIN model_list AS T2 ON T2.Maker = T1.Id JOIN car_names AS T3 ON T3.Model = T2.Model JOIN cars_data AS T4 ON T4.Id = T3.MakeId WHERE T4.Year = 1970"
+    },
+    {
+      "id": "dev_0100",
+      "gold_id": "dev_0099",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Maker FROM car_makers AS T1 JOIN model_list AS T2 ON T2.Maker = T1.Id JOIN car_names AS T3 ON T3.Model = T2.Model JOIN cars_data AS T4 ON T4.Id = T3.MakeId WHERE T4.Year = 1970"
+    },
+    {
+      "id": "dev_0103",
+      "gold_id": "dev_0103",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Model FROM model_list AS T1 JOIN car_names AS T2 ON T2.Model = T1.Model JOIN cars_data AS T3 ON T3.Id = T2.MakeId WHERE T3.Year > 1980"
+    },
+    {
+      "id": "dev_0104",
+      "gold_id": "dev_0103",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Model FROM model_list AS T1 JOIN car_names AS T2 ON T2.Model = T1.Model JOIN cars_data AS T3 ON T3.Id = T2.MakeId WHERE T3.Year > 1980"
+    },
+    {
+      "id": "dev_0111",
+      "gold_id": "dev_0111",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Accelerate FROM cars_data AS T1 JOIN car_names AS T2 ON T2.MakeId = T1.Id WHERE T2.Make = 'amc hornet sportabout (sw)'"
+    },
+    {
+      "id": "dev_0112",
+      "gold_id": "dev_0111",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Accelerate FROM cars_data AS T1 JOIN car_names AS T2 ON T2.MakeId = T1.Id WHERE T2.Make = 'amc hornet sportabout (sw)'"
+    },
+    {
+      "id": "dev_0121",
+      "gold_id": "dev_0121",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Maker, T1.Model FROM model_list AS T1"
+    },
+    {
+      "id": "dev_0122",
+      "gold_id": "dev_0121",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Maker, T1.Model FROM model_list AS T1"
+    },
+    {
+      "id": "dev_0151",
+      "gold_id": "dev_0151",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Model FROM model_list AS T1 JOIN car_names AS T2 ON T2.Model = T1.Model JOIN car_makers AS T3 ON T1.Maker = T3.Id JOIN cars_data AS T4 ON T2.MakeId = T4.Id WHERE T3.FullName = 'General Motors' OR T4.Weight > 3500"
+    },
+    {
+      "id": "dev_0152",
+      "gold_id": "dev_0151",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Model FROM model_list AS T1 JOIN car_names AS T2 ON T2.Model = T1.Model JOIN car_makers AS T3 ON T1.Maker = T3.Id JOIN cars_data AS T4 ON T2.MakeId = T4.Id WHERE T3.FullName = 'General Motors' OR T4.Weight > 3500"
+    },
+    {
+      "id": "dev_0153",
+      "gold_id": "dev_0153",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Year FROM cars_data AS T1 WHERE T1.Weight BETWEEN 3000 AND 4000"
+    },
+    {
+      "id": "dev_0154",
+      "gold_id": "dev_0153",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Year FROM cars_data AS T1 WHERE T1.Weight BETWEEN 3000 AND 4000"
+    },
+    {
+      "id": "dev_0171",
+      "gold_id": "dev_0171",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Model FROM model_list AS T1 JOIN car_names AS T2 ON T2.Model = T1.Model JOIN cars_data AS T3 ON T3.Id = T2.MakeId JOIN car_makers AS T4 ON T1.Maker = T4.Id WHERE T3.Weight < 3500 AND T4.FullName != 'Ford Motor Company'"
+    },
+    {
+      "id": "dev_0172",
+      "gold_id": "dev_0171",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Model FROM model_list AS T1 JOIN car_names AS T2 ON T2.Model = T1.Model JOIN cars_data AS T3 ON T3.Id = T2.MakeId JOIN car_makers AS T4 ON T1.Maker = T4.Id WHERE T3.Weight < 3500 AND T4.FullName != 'Ford Motor Company'"
+    },
+    {
+      "id": "dev_0179",
+      "gold_id": "dev_0179",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Country FROM airlines AS T1 WHERE T1.Airline = 'JetBlue Airways'"
+    },
+    {
+      "id": "dev_0180",
+      "gold_id": "dev_0179",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Country FROM airlines AS T1 WHERE T1.Airline = 'JetBlue Airways'"
+    },
+    {
+      "id": "dev_0181",
+      "gold_id": "dev_0181",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Abbreviation FROM airlines AS T1 WHERE T1.Airline = 'JetBlue Airways'"
+    },
+    {
+      "id": "dev_0182",
+      "gold_id": "dev_0181",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Abbreviation FROM airlines AS T1 WHERE T1.Airline = 'JetBlue Airways'"
+    },
+    {
+      "id": "dev_0183",
+      "gold_id": "dev_0183",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Airline, T1.Abbreviation FROM airlines AS T1 WHERE T1.Country = 'USA'"
+    },
+    {
+      "id": "dev_0184",
+      "gold_id": "dev_0183",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Airline, T1.Abbreviation FROM airlines AS T1 WHERE T1.Country = 'USA'"
+    },
+    {
+      "id": "dev_0185",
+      "gold_id": "dev_0185",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.AirportCode, T1.AirportName FROM airports AS T1 WHERE T1.City = 'Anthony'"
+    },
+    {
+      "id": "dev_0186",
+      "gold_id": "dev_0185",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.AirportCode, T1.AirportName FROM airports AS T1 WHERE T1.City = 'Anthony'"
+    },
+    {
+      "id": "dev_0193",
+      "gold_id": "dev_0193",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Airline FROM airlines AS T1 WHERE T1.Abbreviation = 'UAL'"
+    },
+    {
+      "id": "dev_0194",
+      "gold_id": "dev_0193",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Airline FROM airlines AS T1 WHERE T1.Abbreviation = 'UAL'"
+    },
+    {
+      "id": "dev_0197",
+      "gold_id": "dev_0197",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.City, T1.Country FROM airports AS T1 WHERE T1.AirportName = 'Alton'"
+    },
+    {
+      "id": "dev_0198",
+      "gold_id": "dev_0197",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.City, T1.Country FROM airports AS T1 WHERE T1.AirportName = 'Alton'"
+    },
+    {
+      "id": "dev_0199",
+      "gold_id": "dev_0199",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.AirportName FROM airports AS T1 WHERE T1.AirportCode = 'AKO'"
+    },
+    {
+      "id": "dev_0200",
+      "gold_id": "dev_0199",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.AirportName FROM airports AS T1 WHERE T1.AirportCode = 'AKO'"
+    },
+    {
+      "id": "dev_0201",
+      "gold_id": "dev_0201",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.AirportName FROM airports AS T1 WHERE T1.City = 'Aberdeen'"
+    },
+    {
+      "id": "dev_0202",
+      "gold_id": "dev_0201",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.AirportName FROM airports AS T1 WHERE T1.City = 'Aberdeen'"
+    },
+    {
+      "id": "dev_0233",
+      "gold_id": "dev_0233",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T2.Airline = T1.uid WHERE T2.SourceAirport = 'AHD'"
+    },
+    {
+      "id": "dev_0234",
+      "gold_id": "dev_0233",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T2.Airline = T1.uid WHERE T2.SourceAirport = 'AHD'"
+    },
+    {
+      "id": "dev_0235",
+      "gold_id": "dev_0235",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T2.Airline = T1.uid WHERE T2.DestAirport = 'AHD'"
+    },
+    {
+      "id": "dev_0236",
+      "gold_id": "dev_0235",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T2.Airline = T1.uid WHERE T2.DestAirport = 'AHD'"
+    },
+    {
+      "id": "dev_0245",
+      "gold_id": "dev_0245",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.FlightNo FROM flights AS T1 JOIN airlines AS T2 ON T2.uid = T1.Airline WHERE T2.Airline = 'United Airlines'"
+    },
+    {
+      "id": "dev_0246",
+      "gold_id": "dev_0245",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.FlightNo FROM flights AS T1 JOIN airlines AS T2 ON T2.uid = T1.Airline WHERE T2.Airline = 'United Airlines'"
+    },
+    {
+      "id": "dev_0247",
+      "gold_id": "dev_0247",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.FlightNo FROM flights AS T1 WHERE T1.SourceAirport = 'APG'"
+    },
+    {
+      "id": "dev_0248",
+      "gold_id": "dev_0247",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.FlightNo FROM flights AS T1 WHERE T1.SourceAirport = 'APG'"
+    },
+    {
+      "id": "dev_0249",
+      "gold_id": "dev_0249",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.FlightNo FROM flights AS T1 WHERE T1.DestAirport = 'APG'"
+    },
+    {
+      "id": "dev_0250",
+      "gold_id": "dev_0249",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.FlightNo FROM flights AS T1 WHERE T1.DestAirport = 'APG'"
+    },
+    {
+      "id": "dev_0251",
+      "gold_id": "dev_0251",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.FlightNo FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.City = 'Aberdeen'"
+    },
+    {
+      "id": "dev_0252",
+      "gold_id": "dev_0251",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.FlightNo FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.City = 'Aberdeen'"
+    },
+    {
+      "id": "dev_0253",
+      "gold_id": "dev_0253",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.FlightNo FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.City = 'Aberdeen'"
+    },
+    {
+      "id": "dev_0254",
+      "gold_id": "dev_0253",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.FlightNo FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.City = 'Aberdeen'"
+    },
+    {
+      "id": "dev_0291",
+      "gold_id": "dev_0291",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT * FROM hiring AS T1"
+    },
+    {
+      "id": "dev_0292",
+      "gold_id": "dev_0291",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT * FROM hiring AS T1"
+    },
+    {
+      "id": "dev_0299",
+      "gold_id": "dev_0299",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Document_ID, T1.Document_Name, T1.Document_Description FROM Documents AS T1"
+    },
+    {
+      "id": "dev_0300",
+      "gold_id": "dev_0299",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Document_ID, T1.Document_Name, T1.Document_Description FROM Documents AS T1"
+    },
+    {
+      "id": "dev_0301",
+      "gold_id": "dev_0301",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Document_Name, T1.Template_ID FROM Documents AS T1 WHERE T1.Document_Description LIKE '%w%'"
+    },
+    {
+      "id": "dev_0302",
+      "gold_id": "dev_0301",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Document_Name, T1.Template_ID FROM Documents AS T1 WHERE T1.Document_Description LIKE '%w%'"
+    },
+    {
+      "id": "dev_0303",
+      "gold_id": "dev_0303",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Document_ID, T1.Template_ID, T1.Document_Description FROM Documents AS T1 WHERE T1.Document_Name = 'Robbin CV'"
+    },
+    {
+      "id": "dev_0304",
+      "gold_id": "dev_0303",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Document_ID, T1.Template_ID, T1.Document_Description FROM Documents AS T1 WHERE T1.Document_Name = 'Robbin CV'"
+    },
+    {
+      "id": "dev_0319",
+      "gold_id": "dev_0319",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_ID, T1.Version_Number, T1.Template_Type_Code FROM Templates AS T1"
+    },
+    {
+      "id": "dev_0320",
+      "gold_id": "dev_0319",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_ID, T1.Version_Number, T1.Template_Type_Code FROM Templates AS T1"
+    },
+    {
+      "id": "dev_0321",
+      "gold_id": "dev_0321",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Template_Type_Code FROM Templates AS T1"
+    },
+    {
+      "id": "dev_0322",
+      "gold_id": "dev_0321",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Template_Type_Code FROM Templates AS T1"
+    },
+    {
+      "id": "dev_0323",
+      "gold_id": "dev_0323",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_ID FROM Templates AS T1 WHERE T1.Template_Type_Code = 'PP' OR T1.Template_Type_Code = 'PPT'"
+    },
+    {
+      "id": "dev_0324",
+      "gold_id": "dev_0323",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_ID FROM Templates AS T1 WHERE T1.Template_Type_Code = 'PP' OR T1.Template_Type_Code = 'PPT'"
+    },
+    {
+      "id": "dev_0327",
+      "gold_id": "dev_0327",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Version_Number, T1.Template_Type_Code FROM Templates AS T1 WHERE T1.Version_Number > 5"
+    },
+    {
+      "id": "dev_0328",
+      "gold_id": "dev_0327",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Version_Number, T1.Template_Type_Code FROM Templates AS T1 WHERE T1.Version_Number > 5"
+    },
+    {
+      "id": "dev_0337",
+      "gold_id": "dev_0337",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_Type_Code FROM Templates AS T1 JOIN Documents AS T2 ON T2.Template_ID = T1.Template_ID WHERE T2.Document_Name = 'Data base'"
+    },
+    {
+      "id": "dev_0338",
+      "gold_id": "dev_0337",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_Type_Code FROM Templates AS T1 JOIN Documents AS T2 ON T2.Template_ID = T1.Template_ID WHERE T2.Document_Name = 'Data base'"
+    },
+    {
+      "id": "dev_0339",
+      "gold_id": "dev_0339",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Document_Name FROM Documents AS T1 JOIN Templates AS T2 ON T2.Template_ID = T1.Template_ID WHERE T2.Template_Type_Code = 'BK'"
+    },
+    {
+      "id": "dev_0340",
+      "gold_id": "dev_0339",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Document_Name FROM Documents AS T1 JOIN Templates AS T2 ON T2.Template_ID = T1.Template_ID WHERE T2.Template_Type_Code = 'BK'"
+    },
+    {
+      "id": "dev_0347",
+      "gold_id": "dev_0347",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_Type_Code, T1.Template_Type_Description FROM Ref_Template_Types AS T1"
+    },
+    {
+      "id": "dev_0348",
+      "gold_id": "dev_0347",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_Type_Code, T1.Template_Type_Description FROM Ref_Template_Types AS T1"
+    },
+    {
+      "id": "dev_0349",
+      "gold_id": "dev_0349",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_Type_Description FROM Ref_Template_Types AS T1 WHERE T1.Template_Type_Code = 'AD'"
+    },
+    {
+      "id": "dev_0350",
+      "gold_id": "dev_0349",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_Type_Description FROM Ref_Template_Types AS T1 WHERE T1.Template_Type_Code = 'AD'"
+    },
+    {
+      "id": "dev_0351",
+      "gold_id": "dev_0351",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_Type_Code FROM Ref_Template_Types AS T1 WHERE T1.Template_Type_Description = 'Book'"
+    },
+    {
+      "id": "dev_0352",
+      "gold_id": "dev_0351",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_Type_Code FROM Ref_Template_Types AS T1 WHERE T1.Template_Type_Description = 'Book'"
+    },
+    {
+      "id": "dev_0353",
+      "gold_id": "dev_0353",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Template_Type_Description FROM Ref_Template_Types AS T1 JOIN Templates AS T2 ON T2.Template_Type_Code = T1.Template_Type_Code JOIN Documents AS T3 ON T3.Template_ID = T2.Template_ID"
+    },
+    {
+      "id": "dev_0354",
+      "gold_id": "dev_0353",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Template_Type_Description FROM Ref_Template_Types AS T1 JOIN Templates AS T2 ON T2.Template_Type_Code = T1.Template_Type_Code JOIN Documents AS T3 ON T3.Template_ID = T2.Template_ID"
+    },
+    {
+      "id": "dev_0355",
+      "gold_id": "dev_0355",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_ID FROM Templates AS T1 JOIN Ref_Template_Types AS T2 ON T2.Template_Type_Code = T1.Template_Type_Code WHERE T2.Template_Type_Description = 'Presentation'"
+    },
+    {
+      "id": "dev_0356",
+      "gold_id": "dev_0355",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Template_ID FROM Templates AS T1 JOIN Ref_Template_Types AS T2 ON T2.Template_Type_Code = T1.Template_Type_Code WHERE T2.Template_Type_Description = 'Presentation'"
+    },
+    {
+      "id": "dev_0361",
+      "gold_id": "dev_0361",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Other_Details FROM Paragraphs AS T1 WHERE T1.Paragraph_Text LIKE 'korea'"
+    },
+    {
+      "id": "dev_0362",
+      "gold_id": "dev_0361",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Other_Details FROM Paragraphs AS T1 WHERE T1.Paragraph_Text LIKE 'korea'"
+    },
+    {
+      "id": "dev_0363",
+      "gold_id": "dev_0363",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Paragraph_ID, T1.Paragraph_Text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T2.Document_ID = T1.Document_ID WHERE T2.Document_Name = 'Welcome to NY'"
+    },
+    {
+      "id": "dev_0364",
+      "gold_id": "dev_0363",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Paragraph_ID, T1.Paragraph_Text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T2.Document_ID = T1.Document_ID WHERE T2.Document_Name = 'Welcome to NY'"
+    },
+    {
+      "id": "dev_0365",
+      "gold_id": "dev_0365",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Paragraph_Text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T2.Document_ID = T1.Document_ID WHERE T2.Document_Name = 'Customer reviews'"
+    },
+    {
+      "id": "dev_0366",
+      "gold_id": "dev_0365",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Paragraph_Text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T2.Document_ID = T1.Document_ID WHERE T2.Document_Name = 'Customer reviews'"
+    },
+    {
+      "id": "dev_0385",
+      "gold_id": "dev_0385",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Age, T1.Hometown FROM teacher AS T1"
+    },
+    {
+      "id": "dev_0386",
+      "gold_id": "dev_0385",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Age, T1.Hometown FROM teacher AS T1"
+    },
+    {
+      "id": "dev_0387",
+      "gold_id": "dev_0387",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM teacher AS T1 WHERE T1.Hometown != 'little lever urban district'"
+    },
+    {
+      "id": "dev_0388",
+      "gold_id": "dev_0387",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM teacher AS T1 WHERE T1.Hometown != 'little lever urban district'"
+    },
+    {
+      "id": "dev_0389",
+      "gold_id": "dev_0389",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM teacher AS T1 WHERE T1.Age = 32 OR T1.Age = 33"
+    },
+    {
+      "id": "dev_0390",
+      "gold_id": "dev_0389",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM teacher AS T1 WHERE T1.Age = 32 OR T1.Age = 33"
+    },
+    {
+      "id": "dev_0399",
+      "gold_id": "dev_0399",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name, T2.Course FROM teacher AS T1 JOIN course_arrange AS T3 ON T3.Teacher_ID = T1.Teacher_ID JOIN course AS T2 ON T3.Course_ID = T2.Course_ID"
+    },
+    {
+      "id": "dev_0400",
+      "gold_id": "dev_0399",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name, T2.Course FROM teacher AS T1 JOIN course_arrange AS T3 ON T3.Teacher_ID = T1.Teacher_ID JOIN course AS T2 ON T3.Course_ID = T2.Course_ID"
+    },
+    {
+      "id": "dev_0403",
+      "gold_id": "dev_0403",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM teacher AS T1 JOIN course_arrange AS T2 ON T2.Teacher_ID = T1.Teacher_ID JOIN course AS T3 ON T2.Course_ID = T3.Course_ID WHERE T3.Course = 'Math'"
+    },
+    {
+      "id": "dev_0404",
+      "gold_id": "dev_0403",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM teacher AS T1 JOIN course_arrange AS T2 ON T2.Teacher_ID = T1.Teacher_ID JOIN course AS T3 ON T2.Course_ID = T3.Course_ID WHERE T3.Course = 'Math'"
+    },
+    {
+      "id": "dev_0417",
+      "gold_id": "dev_0417",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Num_of_Staff, T1.Open_Year FROM museum AS T1 WHERE T1.Name = 'Plaza Museum'"
+    },
+    {
+      "id": "dev_0433",
+      "gold_id": "dev_0433",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name, T1.birth_date FROM players AS T1 WHERE T1.country_code = 'USA'"
+    },
+    {
+      "id": "dev_0434",
+      "gold_id": "dev_0433",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name, T1.birth_date FROM players AS T1 WHERE T1.country_code = 'USA'"
+    },
+    {
+      "id": "dev_0493",
+      "gold_id": "dev_0493",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.name, T1.date FROM battle AS T1"
+    },
+    {
+      "id": "dev_0496",
+      "gold_id": "dev_0496",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.killed, T1.injured FROM death AS T1 JOIN ship AS T2 ON T2.id = T1.caused_by_ship_id WHERE T2.tonnage = 't'"
+    },
+    {
+      "id": "dev_0497",
+      "gold_id": "dev_0497",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.name, T1.result FROM battle AS T1 WHERE T1.bulgarian_commander != 'Boril'"
+    },
+    {
+      "id": "dev_0498",
+      "gold_id": "dev_0498",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.id, T1.name FROM battle AS T1 JOIN ship AS T2 ON T2.lost_in_battle = T1.id WHERE T2.ship_type = 'Brig'"
+    },
+    {
+      "id": "dev_0501",
+      "gold_id": "dev_0501",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.name FROM battle AS T1 WHERE T1.bulgarian_commander = 'Kaloyan' AND T1.latin_commander = 'Baldwin I'"
+    },
+    {
+      "id": "dev_0506",
+      "gold_id": "dev_0506",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.note FROM death AS T1 WHERE T1.note LIKE '%East%'"
+    },
+    {
+      "id": "dev_0507",
+      "gold_id": "dev_0507",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.line_1, T1.line_2 FROM Addresses AS T1"
+    },
+    {
+      "id": "dev_0508",
+      "gold_id": "dev_0507",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.line_1, T1.line_2 FROM Addresses AS T1"
+    },
+    {
+      "id": "dev_0511",
+      "gold_id": "dev_0511",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.course_description FROM Courses AS T1 WHERE T1.course_name = 'math'"
+    },
+    {
+      "id": "dev_0512",
+      "gold_id": "dev_0511",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.course_description FROM Courses AS T1 WHERE T1.course_name = 'math'"
+    },
+    {
+      "id": "dev_0513",
+      "gold_id": "dev_0513",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.zip_postcode FROM Addresses AS T1 WHERE T1.city = 'Port Chelsea'"
+    },
+    {
+      "id": "dev_0514",
+      "gold_id": "dev_0513",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.zip_postcode FROM Addresses AS T1 WHERE T1.city = 'Port Chelsea'"
+    },
+    {
+      "id": "dev_0523",
+      "gold_id": "dev_0523",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.section_name, T1.section_description FROM Sections AS T1"
+    },
+    {
+      "id": "dev_0524",
+      "gold_id": "dev_0523",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.section_name, T1.section_description FROM Sections AS T1"
+    },
+    {
+      "id": "dev_0531",
+      "gold_id": "dev_0531",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.department_description FROM Departments AS T1 WHERE T1.department_name LIKE '%computer%'"
+    },
+    {
+      "id": "dev_0532",
+      "gold_id": "dev_0531",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.department_description FROM Departments AS T1 WHERE T1.department_name LIKE '%computer%'"
+    },
+    {
+      "id": "dev_0535",
+      "gold_id": "dev_0535",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.first_name, T1.middle_name, T1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T2.student_id = T1.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_summary_name = 'Bachelor'"
+    },
+    {
+      "id": "dev_0536",
+      "gold_id": "dev_0535",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.first_name, T1.middle_name, T1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T2.student_id = T1.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_summary_name = 'Bachelor'"
+    },
+    {
+      "id": "dev_0545",
+      "gold_id": "dev_0545",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T2.course_id = T1.course_id"
+    },
+    {
+      "id": "dev_0546",
+      "gold_id": "dev_0545",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T2.course_id = T1.course_id"
+    },
+    {
+      "id": "dev_0553",
+      "gold_id": "dev_0553",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.cell_mobile_number FROM Students AS T1 WHERE T1.first_name = 'Timmothy' AND T1.last_name = 'Ward'"
+    },
+    {
+      "id": "dev_0554",
+      "gold_id": "dev_0554",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.cell_mobile_number FROM Students AS T1 WHERE T1.first_name = 'timmothy' AND T1.last_name = 'ward'"
+    },
+    {
+      "id": "dev_0559",
+      "gold_id": "dev_0559",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name FROM Students AS T1 WHERE T1.current_address_id != T1.permanent_address_id"
+    },
+    {
+      "id": "dev_0560",
+      "gold_id": "dev_0559",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name FROM Students AS T1 WHERE T1.current_address_id != T1.permanent_address_id"
+    },
+    {
+      "id": "dev_0581",
+      "gold_id": "dev_0581",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.section_description FROM Sections AS T1 WHERE T1.section_name = 'h'"
+    },
+    {
+      "id": "dev_0582",
+      "gold_id": "dev_0581",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.section_description FROM Sections AS T1 WHERE T1.section_name = 'h'"
+    },
+    {
+      "id": "dev_0583",
+      "gold_id": "dev_0583",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.permanent_address_id = T2.address_id WHERE T2.country = 'haiti' OR T1.cell_mobile_number = '09700166582'"
+    },
+    {
+      "id": "dev_0584",
+      "gold_id": "dev_0583",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.permanent_address_id = T2.address_id WHERE T2.country = 'haiti' OR T1.cell_mobile_number = '09700166582'"
+    },
+    {
+      "id": "dev_0587",
+      "gold_id": "dev_0587",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Title FROM Cartoon AS T1 WHERE T1.Directed_by = 'Ben Jones'"
+    },
+    {
+      "id": "dev_0588",
+      "gold_id": "dev_0587",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Title FROM Cartoon AS T1 WHERE T1.Directed_by = 'Ben Jones'"
+    },
+    {
+      "id": "dev_0593",
+      "gold_id": "dev_0593",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Title FROM Cartoon AS T1 WHERE T1.Directed_by = 'Ben Jones' OR T1.Directed_by = 'Brandon Vietti'"
+    },
+    {
+      "id": "dev_0594",
+      "gold_id": "dev_0593",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Title FROM Cartoon AS T1 WHERE T1.Directed_by = 'Ben Jones' OR T1.Directed_by = 'Brandon Vietti'"
+    },
+    {
+      "id": "dev_0599",
+      "gold_id": "dev_0599",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Content FROM TV_Channel AS T1 WHERE T1.series_name = 'Sky Radio'"
+    },
+    {
+      "id": "dev_0600",
+      "gold_id": "dev_0599",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Content FROM TV_Channel AS T1 WHERE T1.series_name = 'Sky Radio'"
+    },
+    {
+      "id": "dev_0601",
+      "gold_id": "dev_0601",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Package_Option FROM TV_Channel AS T1 WHERE T1.series_name = 'Sky Radio'"
+    },
+    {
+      "id": "dev_0602",
+      "gold_id": "dev_0601",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Package_Option FROM TV_Channel AS T1 WHERE T1.series_name = 'Sky Radio'"
+    },
+    {
+      "id": "dev_0609",
+      "gold_id": "dev_0609",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.series_name FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T2.Channel = T1.id WHERE T2.Title = 'The Rise of the Blue Beetle!'"
+    },
+    {
+      "id": "dev_0610",
+      "gold_id": "dev_0609",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.series_name FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T2.Channel = T1.id WHERE T2.Title = 'The Rise of the Blue Beetle!'"
+    },
+    {
+      "id": "dev_0611",
+      "gold_id": "dev_0611",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Title FROM Cartoon AS T1 JOIN TV_Channel AS T2 ON T2.id = T1.Channel WHERE T2.series_name = 'Sky Radio'"
+    },
+    {
+      "id": "dev_0612",
+      "gold_id": "dev_0611",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Title FROM Cartoon AS T1 JOIN TV_Channel AS T2 ON T2.id = T1.Channel WHERE T2.series_name = 'Sky Radio'"
+    },
+    {
+      "id": "dev_0619",
+      "gold_id": "dev_0619",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Air_Date FROM TV_series AS T1 WHERE T1.Episode = 'A Love of a Lifetime'"
+    },
+    {
+      "id": "dev_0620",
+      "gold_id": "dev_0619",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Air_Date FROM TV_series AS T1 WHERE T1.Episode = 'A Love of a Lifetime'"
+    },
+    {
+      "id": "dev_0621",
+      "gold_id": "dev_0621",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Weekly_Rank FROM TV_series AS T1 WHERE T1.Episode = 'A Love of a Lifetime'"
+    },
+    {
+      "id": "dev_0622",
+      "gold_id": "dev_0621",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Weekly_Rank FROM TV_series AS T1 WHERE T1.Episode = 'A Love of a Lifetime'"
+    },
+    {
+      "id": "dev_0623",
+      "gold_id": "dev_0623",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.series_name FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T2.Channel = T1.id WHERE T2.Episode = 'A Love of a Lifetime'"
+    },
+    {
+      "id": "dev_0624",
+      "gold_id": "dev_0623",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.series_name FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T2.Channel = T1.id WHERE T2.Episode = 'A Love of a Lifetime'"
+    },
+    {
+      "id": "dev_0625",
+      "gold_id": "dev_0625",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Episode FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T2.id = T1.Channel WHERE T2.series_name = 'Sky Radio'"
+    },
+    {
+      "id": "dev_0626",
+      "gold_id": "dev_0625",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Episode FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T2.id = T1.Channel WHERE T2.series_name = 'Sky Radio'"
+    },
+    {
+      "id": "dev_0631",
+      "gold_id": "dev_0631",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Package_Option, T1.series_name FROM TV_Channel AS T1 WHERE T1.Hight_definition_TV = 'yes'"
+    },
+    {
+      "id": "dev_0632",
+      "gold_id": "dev_0631",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Package_Option, T1.series_name FROM TV_Channel AS T1 WHERE T1.Hight_definition_TV = 'yes'"
+    },
+    {
+      "id": "dev_0633",
+      "gold_id": "dev_0633",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Country FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T2.Channel = T1.id WHERE T2.Written_by = 'Todd Casey'"
+    },
+    {
+      "id": "dev_0634",
+      "gold_id": "dev_0633",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Country FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T2.Channel = T1.id WHERE T2.Written_by = 'Todd Casey'"
+    },
+    {
+      "id": "dev_0639",
+      "gold_id": "dev_0639",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Pixel_aspect_ratio_PAR, T1.Country FROM TV_Channel AS T1 WHERE T1.Language != 'English'"
+    },
+    {
+      "id": "dev_0640",
+      "gold_id": "dev_0639",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Pixel_aspect_ratio_PAR, T1.Country FROM TV_Channel AS T1 WHERE T1.Language != 'English'"
+    },
+    {
+      "id": "dev_0651",
+      "gold_id": "dev_0651",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Final_Table_Made, T1.Best_Finish FROM poker_player AS T1"
+    },
+    {
+      "id": "dev_0652",
+      "gold_id": "dev_0651",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Final_Table_Made, T1.Best_Finish FROM poker_player AS T1"
+    },
+    {
+      "id": "dev_0659",
+      "gold_id": "dev_0659",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T2.People_ID = T1.People_ID"
+    },
+    {
+      "id": "dev_0660",
+      "gold_id": "dev_0659",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T2.People_ID = T1.People_ID"
+    },
+    {
+      "id": "dev_0661",
+      "gold_id": "dev_0661",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T2.People_ID = T1.People_ID WHERE T2.Earnings > 300000"
+    },
+    {
+      "id": "dev_0662",
+      "gold_id": "dev_0661",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T2.People_ID = T1.People_ID WHERE T2.Earnings > 300000"
+    },
+    {
+      "id": "dev_0681",
+      "gold_id": "dev_0681",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM people AS T1 WHERE T1.Nationality != 'Russia'"
+    },
+    {
+      "id": "dev_0682",
+      "gold_id": "dev_0681",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM people AS T1 WHERE T1.Nationality != 'Russia'"
+    },
+    {
+      "id": "dev_0689",
+      "gold_id": "dev_0689",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.vote_id, T1.phone_number, T1.state FROM VOTES AS T1"
+    },
+    {
+      "id": "dev_0692",
+      "gold_id": "dev_0692",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.contestant_name FROM CONTESTANTS AS T1 WHERE T1.contestant_name != 'Jessie Alloway'"
+    },
+    {
+      "id": "dev_0693",
+      "gold_id": "dev_0693",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.state, T1.created FROM VOTES AS T1"
+    },
+    {
+      "id": "dev_0699",
+      "gold_id": "dev_0699",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.created, T1.state, T1.phone_number FROM VOTES AS T1 JOIN CONTESTANTS AS T2 ON T2.contestant_number = T1.contestant_number WHERE T2.contestant_name = 'Tabatha Gehling'"
+    },
+    {
+      "id": "dev_0701",
+      "gold_id": "dev_0701",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.contestant_name FROM CONTESTANTS AS T1 WHERE T1.contestant_name LIKE '%al%'"
+    },
+    {
+      "id": "dev_0702",
+      "gold_id": "dev_0702",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM country AS T1 WHERE T1.IndepYear > 1950"
+    },
+    {
+      "id": "dev_0703",
+      "gold_id": "dev_0702",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM country AS T1 WHERE T1.IndepYear > 1950"
+    },
+    {
+      "id": "dev_0708",
+      "gold_id": "dev_0708",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Continent FROM country AS T1 WHERE T1.Name = 'Anguilla'"
+    },
+    {
+      "id": "dev_0709",
+      "gold_id": "dev_0708",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Continent FROM country AS T1 WHERE T1.Name = 'Anguilla'"
+    },
+    {
+      "id": "dev_0710",
+      "gold_id": "dev_0710",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Region FROM country AS T1 JOIN city AS T2 ON T2.CountryCode = T1.Code WHERE T2.Name = 'Kabul'"
+    },
+    {
+      "id": "dev_0711",
+      "gold_id": "dev_0710",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Region FROM country AS T1 JOIN city AS T2 ON T2.CountryCode = T1.Code WHERE T2.Name = 'Kabul'"
+    },
+    {
+      "id": "dev_0714",
+      "gold_id": "dev_0714",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Population, T1.LifeExpectancy FROM country AS T1 WHERE T1.Name = 'Brazil'"
+    },
+    {
+      "id": "dev_0715",
+      "gold_id": "dev_0714",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Population, T1.LifeExpectancy FROM country AS T1 WHERE T1.Name = 'Brazil'"
+    },
+    {
+      "id": "dev_0716",
+      "gold_id": "dev_0716",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Population, T1.Region FROM country AS T1 WHERE T1.Name = 'Angola'"
+    },
+    {
+      "id": "dev_0717",
+      "gold_id": "dev_0716",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Population, T1.Region FROM country AS T1 WHERE T1.Name = 'Angola'"
+    },
+    {
+      "id": "dev_0752",
+      "gold_id": "dev_0752",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T2.CountryCode = T1.Code WHERE T2.Language = 'English' OR T2.Language = 'Dutch'"
+    },
+    {
+      "id": "dev_0753",
+      "gold_id": "dev_0752",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T2.CountryCode = T1.Code WHERE T2.Language = 'English' OR T2.Language = 'Dutch'"
+    },
+    {
+      "id": "dev_0768",
+      "gold_id": "dev_0768",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T2.Code = T1.CountryCode WHERE T2.HeadOfState = 'Beatrix' AND T1.IsOfficial = 'T'"
+    },
+    {
+      "id": "dev_0769",
+      "gold_id": "dev_0768",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T2.Code = T1.CountryCode WHERE T2.HeadOfState = 'Beatrix' AND T1.IsOfficial = 'T'"
+    },
+    {
+      "id": "dev_0780",
+      "gold_id": "dev_0780",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.CountryCode FROM countrylanguage AS T1 WHERE T1.Language != 'English'"
+    },
+    {
+      "id": "dev_0781",
+      "gold_id": "dev_0780",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.CountryCode FROM countrylanguage AS T1 WHERE T1.Language != 'English'"
+    },
+    {
+      "id": "dev_0786",
+      "gold_id": "dev_0786",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Name FROM city AS T1 JOIN country AS T2 ON T2.Code = T1.CountryCode JOIN countrylanguage AS T3 ON T3.CountryCode = T2.Code WHERE T3.IsOfficial = 't' AND T3.Language = 'chinese' AND T2.Continent = 'asia'"
+    },
+    {
+      "id": "dev_0787",
+      "gold_id": "dev_0787",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Name FROM city AS T1 JOIN country AS T2 ON T2.Code = T1.CountryCode JOIN countrylanguage AS T3 ON T3.CountryCode = T2.Code WHERE T3.IsOfficial = 'T' AND T3.Language = 'Chinese' AND T2.Continent = 'Asia'"
+    },
+    {
+      "id": "dev_0808",
+      "gold_id": "dev_0808",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM country AS T1 WHERE T1.Continent = 'Europe' AND T1.Population = 80000"
+    },
+    {
+      "id": "dev_0809",
+      "gold_id": "dev_0808",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM country AS T1 WHERE T1.Continent = 'Europe' AND T1.Population = 80000"
+    },
+    {
+      "id": "dev_0812",
+      "gold_id": "dev_0812",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM city AS T1 WHERE T1.Population BETWEEN 160000 AND 900000"
+    },
+    {
+      "id": "dev_0813",
+      "gold_id": "dev_0812",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM city AS T1 WHERE T1.Population BETWEEN 160000 AND 900000"
+    },
+    {
+      "id": "dev_0826",
+      "gold_id": "dev_0826",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM conductor AS T1 WHERE T1.Nationality != 'USA'"
+    },
+    {
+      "id": "dev_0827",
+      "gold_id": "dev_0826",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM conductor AS T1 WHERE T1.Nationality != 'USA'"
+    },
+    {
+      "id": "dev_0840",
+      "gold_id": "dev_0840",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name, T2.Orchestra FROM conductor AS T1 JOIN orchestra AS T2 ON T2.Conductor_ID = T1.Conductor_ID"
+    },
+    {
+      "id": "dev_0841",
+      "gold_id": "dev_0840",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name, T2.Orchestra FROM conductor AS T1 JOIN orchestra AS T2 ON T2.Conductor_ID = T1.Conductor_ID"
+    },
+    {
+      "id": "dev_0846",
+      "gold_id": "dev_0846",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T2.Conductor_ID = T1.Conductor_ID WHERE T2.Year_of_Founded > 2008"
+    },
+    {
+      "id": "dev_0847",
+      "gold_id": "dev_0846",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T2.Conductor_ID = T1.Conductor_ID WHERE T2.Year_of_Founded > 2008"
+    },
+    {
+      "id": "dev_0864",
+      "gold_id": "dev_0864",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.name, T1.grade FROM Highschooler AS T1"
+    },
+    {
+      "id": "dev_0865",
+      "gold_id": "dev_0864",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.name, T1.grade FROM Highschooler AS T1"
+    },
+    {
+      "id": "dev_0866",
+      "gold_id": "dev_0866",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.grade FROM Highschooler AS T1"
+    },
+    {
+      "id": "dev_0867",
+      "gold_id": "dev_0866",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.grade FROM Highschooler AS T1"
+    },
+    {
+      "id": "dev_0868",
+      "gold_id": "dev_0868",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.grade FROM Highschooler AS T1 WHERE T1.name = 'Kyle'"
+    },
+    {
+      "id": "dev_0869",
+      "gold_id": "dev_0868",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.grade FROM Highschooler AS T1 WHERE T1.name = 'Kyle'"
+    },
+    {
+      "id": "dev_0870",
+      "gold_id": "dev_0870",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.name FROM Highschooler AS T1 WHERE T1.grade = 10"
+    },
+    {
+      "id": "dev_0871",
+      "gold_id": "dev_0870",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.name FROM Highschooler AS T1 WHERE T1.grade = 10"
+    },
+    {
+      "id": "dev_0872",
+      "gold_id": "dev_0872",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.ID FROM Highschooler AS T1 WHERE T1.name = 'Kyle'"
+    },
+    {
+      "id": "dev_0873",
+      "gold_id": "dev_0872",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.ID FROM Highschooler AS T1 WHERE T1.name = 'Kyle'"
+    },
+    {
+      "id": "dev_0890",
+      "gold_id": "dev_0890",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T2.friend_id = T1.ID JOIN Highschooler AS T3 ON T2.student_id = T3.ID WHERE T3.name = 'Kyle'"
+    },
+    {
+      "id": "dev_0891",
+      "gold_id": "dev_0890",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T2.friend_id = T1.ID JOIN Highschooler AS T3 ON T2.student_id = T3.ID WHERE T3.name = 'Kyle'"
+    },
+    {
+      "id": "dev_0946",
+      "gold_id": "dev_0946",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.date_of_treatment, T2.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id"
+    },
+    {
+      "id": "dev_0947",
+      "gold_id": "dev_0946",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.date_of_treatment, T2.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id"
+    },
+    {
+      "id": "dev_0948",
+      "gold_id": "dev_0948",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.cost_of_treatment, T2.treatment_type_description FROM Treatments AS T1 JOIN Treatment_Types AS T2 ON T1.treatment_type_code = T2.treatment_type_code"
+    },
+    {
+      "id": "dev_0949",
+      "gold_id": "dev_0948",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.cost_of_treatment, T2.treatment_type_description FROM Treatments AS T1 JOIN Treatment_Types AS T2 ON T1.treatment_type_code = T2.treatment_type_code"
+    },
+    {
+      "id": "dev_0950",
+      "gold_id": "dev_0950",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name, T1.last_name, T2.size_code FROM Owners AS T1 JOIN Dogs AS T2 ON T2.owner_id = T1.owner_id"
+    },
+    {
+      "id": "dev_0951",
+      "gold_id": "dev_0950",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name, T1.last_name, T2.size_code FROM Owners AS T1 JOIN Dogs AS T2 ON T2.owner_id = T1.owner_id"
+    },
+    {
+      "id": "dev_0952",
+      "gold_id": "dev_0952",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name, T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T2.owner_id = T1.owner_id"
+    },
+    {
+      "id": "dev_0953",
+      "gold_id": "dev_0952",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name, T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T2.owner_id = T1.owner_id"
+    },
+    {
+      "id": "dev_0956",
+      "gold_id": "dev_0956",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name, T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T2.owner_id = T1.owner_id WHERE T1.state = 'Virginia'"
+    },
+    {
+      "id": "dev_0957",
+      "gold_id": "dev_0956",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name, T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T2.owner_id = T1.owner_id WHERE T1.state = 'Virginia'"
+    },
+    {
+      "id": "dev_0958",
+      "gold_id": "dev_0958",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.date_arrived, T1.date_departed FROM Dogs AS T1 JOIN Treatments AS T2 ON T2.dog_id = T1.dog_id"
+    },
+    {
+      "id": "dev_0959",
+      "gold_id": "dev_0958",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.date_arrived, T1.date_departed FROM Dogs AS T1 JOIN Treatments AS T2 ON T2.dog_id = T1.dog_id"
+    },
+    {
+      "id": "dev_0962",
+      "gold_id": "dev_0962",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.email_address FROM Professionals AS T1 WHERE T1.state = 'Hawaii' OR T1.state = 'Wisconsin'"
+    },
+    {
+      "id": "dev_0963",
+      "gold_id": "dev_0962",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.email_address FROM Professionals AS T1 WHERE T1.state = 'Hawaii' OR T1.state = 'Wisconsin'"
+    },
+    {
+      "id": "dev_0964",
+      "gold_id": "dev_0964",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.date_arrived, T1.date_departed FROM Dogs AS T1"
+    },
+    {
+      "id": "dev_0965",
+      "gold_id": "dev_0964",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.date_arrived, T1.date_departed FROM Dogs AS T1"
+    },
+    {
+      "id": "dev_0970",
+      "gold_id": "dev_0970",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.role_code, T1.street, T1.city, T1.state FROM Professionals AS T1 WHERE T1.city LIKE '%West%'"
+    },
+    {
+      "id": "dev_0971",
+      "gold_id": "dev_0970",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.role_code, T1.street, T1.city, T1.state FROM Professionals AS T1 WHERE T1.city LIKE '%West%'"
+    },
+    {
+      "id": "dev_0972",
+      "gold_id": "dev_0972",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name, T1.last_name, T1.email_address FROM Owners AS T1 WHERE T1.state LIKE '%North%'"
+    },
+    {
+      "id": "dev_0973",
+      "gold_id": "dev_0972",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.first_name, T1.last_name, T1.email_address FROM Owners AS T1 WHERE T1.state LIKE '%North%'"
+    },
+    {
+      "id": "dev_0984",
+      "gold_id": "dev_0984",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.name, T1.age, T1.weight FROM Dogs AS T1 WHERE T1.abandoned_yn = 1"
+    },
+    {
+      "id": "dev_0985",
+      "gold_id": "dev_0984",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.name, T1.age, T1.weight FROM Dogs AS T1 WHERE T1.abandoned_yn = 1"
+    },
+    {
+      "id": "dev_0990",
+      "gold_id": "dev_0990",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.charge_type, T1.charge_amount FROM Charges AS T1"
+    },
+    {
+      "id": "dev_0991",
+      "gold_id": "dev_0990",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.charge_type, T1.charge_amount FROM Charges AS T1"
+    },
+    {
+      "id": "dev_0994",
+      "gold_id": "dev_0994",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.email_address, T1.cell_number, T1.home_phone FROM Professionals AS T1"
+    },
+    {
+      "id": "dev_0995",
+      "gold_id": "dev_0994",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.email_address, T1.cell_number, T1.home_phone FROM Professionals AS T1"
+    },
+    {
+      "id": "dev_0996",
+      "gold_id": "dev_0996",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.breed_code, T1.size_code FROM Dogs AS T1"
+    },
+    {
+      "id": "dev_0997",
+      "gold_id": "dev_0996",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.breed_code, T1.size_code FROM Dogs AS T1"
+    },
+    {
+      "id": "dev_0998",
+      "gold_id": "dev_0998",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.first_name, T2.treatment_type_description FROM Professionals AS T1 JOIN Treatments AS T3 ON T3.professional_id = T1.professional_id JOIN Treatment_Types AS T2 ON T3.treatment_type_code = T2.treatment_type_code"
+    },
+    {
+      "id": "dev_0999",
+      "gold_id": "dev_0998",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.first_name, T2.treatment_type_description FROM Professionals AS T1 JOIN Treatments AS T3 ON T3.professional_id = T1.professional_id JOIN Treatment_Types AS T2 ON T3.treatment_type_code = T2.treatment_type_code"
+    },
+    {
+      "id": "dev_1004",
+      "gold_id": "dev_1004",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Birth_Year, T1.Citizenship FROM singer AS T1"
+    },
+    {
+      "id": "dev_1005",
+      "gold_id": "dev_1004",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Birth_Year, T1.Citizenship FROM singer AS T1"
+    },
+    {
+      "id": "dev_1006",
+      "gold_id": "dev_1006",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM singer AS T1 WHERE T1.Citizenship != 'France'"
+    },
+    {
+      "id": "dev_1007",
+      "gold_id": "dev_1006",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM singer AS T1 WHERE T1.Citizenship != 'France'"
+    },
+    {
+      "id": "dev_1008",
+      "gold_id": "dev_1008",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM singer AS T1 WHERE T1.Birth_Year = 1948 OR T1.Birth_Year = 1949"
+    },
+    {
+      "id": "dev_1009",
+      "gold_id": "dev_1008",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Name FROM singer AS T1 WHERE T1.Birth_Year = 1948 OR T1.Birth_Year = 1949"
+    },
+    {
+      "id": "dev_1018",
+      "gold_id": "dev_1018",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Title, T2.Name FROM song AS T1 JOIN singer AS T2 ON T1.Singer_ID = T2.Singer_ID"
+    },
+    {
+      "id": "dev_1019",
+      "gold_id": "dev_1018",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.Title, T2.Name FROM song AS T1 JOIN singer AS T2 ON T1.Singer_ID = T2.Singer_ID"
+    },
+    {
+      "id": "dev_1020",
+      "gold_id": "dev_1020",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Name FROM singer AS T1 JOIN song AS T2 ON T2.Singer_ID = T1.Singer_ID WHERE T2.Sales > 300000"
+    },
+    {
+      "id": "dev_1021",
+      "gold_id": "dev_1020",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT DISTINCT T1.Name FROM singer AS T1 JOIN song AS T2 ON T2.Singer_ID = T1.Singer_ID WHERE T2.Sales > 300000"
+    },
+    {
+      "id": "dev_1031",
+      "gold_id": "dev_1031",
+      "ok": true,
+      "em": 1,
+      "ex": 1,
+      "sql": "SELECT T1.feature_type_name FROM Ref_Feature_Types AS T1 JOIN Other_Available_Features AS T2 ON T2.feature_type_code = T1.feature_type_code WHERE T2.feature_name = 'AirCon'"
+    }
+  ]
+}

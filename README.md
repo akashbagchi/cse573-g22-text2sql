@@ -252,6 +252,20 @@ The current dev subset has 259 of 1,034 queries (73 easy, 160 medium, 18 hard, 8
 
 Results go to `<run>/eval_trc/` (`metrics.json`, `metrics.md`, `per_example.jsonl`). In a TRC prediction line, `status` is `"gate_failed"` when a gate stopped the final try. `intermediate` is `{"trc": ..., "gate_failed": null | "parse" | "schema" | "scope" | "nesting" | "execute", "tries": [{"trc", "gate_failed", "error"}, ...]}`, and `attempts` is 1 or 2. The module docstring of `text2sql/trc_evaluation.py` has the full contract.
 
+#### Gold TRC set
+
+`reports/trc_gold/gold_trc.jsonl` has hand-written TRC (see `docs/trc_spec.md`) for every distinct gold query in the TRC subset: 138 lines covering all 259 subset ids across 20 databases. Paraphrased questions that share a gold query share a line (`covers`). The TRC is written the way a model should write it: free variables for the projected relations, `EXISTS` for relations that are only tested for existence, links along foreign keys, and values as gold has them.
+
+```bash
+.venv/bin/python scripts/check_gold_trc.py   # compile all lines, require EX = EM = 1 vs gold for every id
+```
+
+All 138 lines pass G1–G3, and their translations match gold on EX and EM for all 259 ids. The check writes `reports/trc_gold/check.json`; `tests/test_trc_gold.py` runs the same check.
+
+- **Translator tests:** the check above is the translator's acceptance test.
+- **Few-shot pool:** use `fewshot_pool(load_gold_trc(), exclude_db=db_id)` from `text2sql/trc_gold.py`. It skips the 8 lines marked `fewshot_ok: false`, where gold disagrees with its question (for example a lowercase literal that matches no rows, or a column the question asks for that gold leaves out; `note` says which). It also skips the question's own database. The dev subset is the evaluation set, so examples from the same database would leak its schema, and the ids used should be reported.
+- Each line's `features` gives its relation count, `EXISTS` depth (91 lines at depth 0, 45 at 1, 2 at 2), and whether it uses DISTINCT, OR, LIKE, BETWEEN or `!=`, for picking varied examples.
+
 #### Heuristic baseline
 
 A rule-based system (`text2sql/heuristic.py`, CPU only, no training) that gives the lower
