@@ -1,0 +1,24 @@
+{"kind": "fixed", "id": "dev_0041", "verdict": "agree", "note": "base calls YEAR(), which SQLite lacks; QLoRA writes the INTERSECT gold uses"}
+{"kind": "fixed", "id": "dev_0354", "verdict": "agree", "note": "base adds a needless IN (SELECT ...) on Paragraphs"}
+{"kind": "fixed", "id": "dev_0395", "verdict": "agree", "note": "base joins course_arrange for no reason"}
+{"kind": "fixed", "id": "dev_0519", "verdict": "agree", "note": "base lists the names instead of counting them"}
+{"kind": "fixed", "id": "dev_0565", "verdict": "agree", "note": "base adds a join and a subquery instead of ORDER BY ... LIMIT 1"}
+{"kind": "fixed", "id": "dev_0613", "verdict": "agree", "note": "base sorts DESC; QLoRA keeps gold's ascending order"}
+{"kind": "fixed", "id": "dev_0652", "verdict": "agree", "note": "base adds Poker_Player_ID"}
+{"kind": "fixed", "id": "dev_0753", "verdict": "agree", "note": "base adds GROUP BY / HAVING"}
+{"kind": "fixed", "id": "dev_0806", "verdict": "agree", "note": "base counts a CountryCode column that country does not have"}
+{"kind": "fixed", "id": "dev_0837", "verdict": "agree", "note": "base adds Year_of_Work to the SELECT list"}
+{"kind": "fixed", "id": "dev_0910", "verdict": "agree", "note": "base moves the grade filter into HAVING and counts distinct friends"}
+{"kind": "fixed", "id": "dev_0919", "verdict": "agree", "note": "base joins the two tables instead of INTERSECT"}
+{"kind": "broken", "id": "dev_0073", "verdict": "agree", "note": "pet_type instead of PetType: a Spider-style name that does not exist"}
+{"kind": "broken", "id": "dev_0103", "verdict": "agree", "note": "skips car_names / cars_data and asks model_list for a year"}
+{"kind": "broken", "id": "dev_0232", "verdict": "tie (prediction correct)", "note": "every airline has exactly 100 flights, so LIMIT 1 can return any of them"}
+{"kind": "broken", "id": "dev_0367", "verdict": "disagree", "note": "sorts by count(*) instead of document_id: an ORDER BY key error, not aggregation"}
+{"kind": "broken", "id": "dev_0457", "verdict": "agree", "note": "'left' instead of 'L' (the base had it right)"}
+{"kind": "broken", "id": "dev_0514", "verdict": "agree", "note": "line_1 instead of city"}
+{"kind": "broken", "id": "dev_0535", "verdict": "agree", "note": "skips the Student_Enrolment bridge table"}
+{"kind": "broken", "id": "dev_0703", "verdict": "agree", "note": "independyear instead of IndepYear"}
+{"kind": "broken", "id": "dev_0712", "verdict": "agree", "note": "counts rows instead of ordering by Percentage"}
+{"kind": "broken", "id": "dev_0740", "verdict": "tie (prediction correct)", "note": "five countries tie with 12 languages, so LIMIT 1 can return any of them"}
+{"kind": "broken", "id": "dev_0780", "verdict": "agree", "note": "an IN subquery and a lowercase 'english'"}
+{"kind": "broken", "id": "dev_0909", "verdict": "agree", "note": "joins on liked_id, so it counts how often a student is liked, not how many they like"}
