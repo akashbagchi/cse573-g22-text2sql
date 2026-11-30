@@ -26,7 +26,7 @@ from text2sql.inference import make_backend, run_inference
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--system", required=True, choices=["mistral7b-base", "flant5", "heuristic", "bilstm"])
+    parser.add_argument("--system", required=True, choices=["mistral7b-base", "mistral7b-qlora", "flant5", "heuristic", "bilstm"])
     parser.add_argument("--split", default="dev", choices=["dev", "train"])
     parser.add_argument("--limit", type=int, default=20, help="first N examples, in order (default 20; 0 = the whole split)")
     parser.add_argument("--suffix", default="a", help="last part of the run_id (default a)")
@@ -35,6 +35,20 @@ def main() -> int:
     parser.add_argument("--timeout", type=float, default=120.0, help="seconds per Ollama request (mistral7b-base only)")
     parser.add_argument("--checkpoint", type=Path, default=Path("models/bilstm/bilstm.pt"), help="trained model (bilstm only)")
     parser.add_argument("--device", default=None, help="cuda, mps or cpu (bilstm only; default: best available)")
+
+    parser.add_argument(
+        "--adapter",
+        type=Path,
+        default=None,
+        help="trained LoRA adapter directory (mistral7b-qlora only)",
+    )
+    parser.add_argument(
+        "--max-new-tokens",
+        type=int,
+        default=256,
+        help="maximum generated tokens (mistral7b-qlora only)",
+    )
+
     args = parser.parse_args()
 
     options = {}
@@ -42,6 +56,19 @@ def main() -> int:
         options = {"model": args.ollama_model, "timeout_s": args.timeout}
     elif args.system == "bilstm":
         options = {"checkpoint": args.checkpoint, "device": args.device}
+
+    elif args.system == "mistral7b-qlora":
+        if args.adapter is None:
+            parser.error("--adapter is required for mistral7b-qlora")
+
+        if args.max_new_tokens <= 0:
+            parser.error("--max-new-tokens must be positive")
+
+        options = {
+            "adapter": args.adapter,
+            "max_new_tokens": args.max_new_tokens,
+        }
+
     backend = make_backend(args.system, **options)
     result = run_inference(args.system, backend, args.split, args.limit or None, args.suffix, args.runs_dir)
 

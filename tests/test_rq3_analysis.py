@@ -80,3 +80,10 @@ def test_compare_on_toy_runs():
 
     with pytest.raises(ValueError):
         compare(trc, direct[:3], records)
+
+
+def test_specific_parse_problem_beats_the_comma_message():
+    # same order as scripts/analyze_trc_run.py: a two-argument binding is named before the comma
+    error = "G1 parse check failed: col 30: expected '}' to close the query but found ','"
+    assert classify_gate_error("parse", error, "{ p.a | Has_Pet(x, y), Student(s) }") == "malformed_binding"
+    assert classify_gate_error("parse", error, "{ p.a | Has_Pet(x), Student(s), p.b = 1 }") == "comma_for_and"

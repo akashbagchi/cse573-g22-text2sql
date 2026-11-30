@@ -273,7 +273,195 @@ class FlanT5Backend:
         return f"device: {self.device}{gpu}; torch {self._torch.__version__}"
 
 
+
+class MistralQLoRABackend:
+    name = "mistral7b-qlora"
+    prompt_version = "mistral_sql_v1"
+    schema_format_version = "serialize_schema_v1"
+
+    hf_id = "mistralai/Mistral-7B-Instruct-v0.3"
+
+    def __init__(
+        self,
+        adapter: Path | str,
+        max_new_tokens: int = 256,
+    ):
+        import torch
+        import transformers
+        import peft
+
+        from transformers import (
+            AutoModelForCausalLM,
+            AutoTokenizer,
+            BitsAndBytesConfig,
+        )
+
+        from peft import PeftModel
+
+        self._torch = torch
+        self.adapter = Path(adapter)
+
+        self.transformers_version = transformers.__version__
+        self.peft_version = peft.__version__
+
+        if not torch.cuda.is_available():
+            raise RuntimeError(
+                "QLoRA inference requires a CUDA GPU."
+            )
+
+        if not (
+            self.adapter / "adapter_model.safetensors"
+        ).is_file():
+            raise FileNotFoundError(
+                f"Adapter weights not found: {self.adapter}"
+            )
+
+        if not (
+            self.adapter / "adapter_config.json"
+        ).is_file():
+            raise FileNotFoundError(
+                f"Adapter config not found: {self.adapter}"
+            )
+
+        self.device = "cuda:0"
+        self.max_new_tokens = max_new_tokens
+
+        self.decoding = {
+            "do_sample": False,
+            "max_new_tokens": max_new_tokens,
+            "num_beams": 1,
+            "use_cache": True,
+        }
+
+        # Load the tokenizer saved during training
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            str(self.adapter)
+        )
+
+        if self.tokenizer.pad_token_id is None:
+            self.tokenizer.pad_token = self.tokenizer.eos_token
+
+        self.tokenizer.padding_side = "left"
+
+        # Match the original training quantization
+        quantization_config = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=torch.float16,
+        )
+
+        base_model = AutoModelForCausalLM.from_pretrained(
+            self.hf_id,
+            quantization_config=quantization_config,
+            dtype=torch.float16,
+            device_map={"": 0},
+            attn_implementation="sdpa",
+        )
+
+        self.base_revision = getattr(
+            base_model.config,
+            "_commit_hash",
+            None,
+        )
+
+        # Load the trained LoRA adapter
+        self.model = PeftModel.from_pretrained(
+            base_model,
+            str(self.adapter),
+            is_trainable=False,
+        )
+
+        self.model.eval()
+        self.model.config.use_cache = True
+
+    def build_prompt(
+        self,
+        entry: dict[str, Any],
+        question: str,
+    ) -> str:
+
+        return build_mistral_prompt(entry, question)
+
+    def generate(self, prompt: str) -> str:
+
+        # Match the chat template used during training
+        messages = [
+            {
+                "role": "user",
+                "content": prompt,
+            }
+        ]
+
+        formatted_prompt = self.tokenizer.apply_chat_template(
+            messages,
+            tokenize=False,
+            add_generation_prompt=True,
+        )
+
+        inputs = self.tokenizer(
+            formatted_prompt,
+            return_tensors="pt",
+            add_special_tokens=False,
+        )
+
+        inputs = {
+            key: value.to(self.device)
+            for key, value in inputs.items()
+        }
+
+        input_length = inputs["input_ids"].shape[1]
+
+        with self._torch.inference_mode():
+
+            outputs = self.model.generate(
+                **inputs,
+                **self.decoding,
+                pad_token_id=self.tokenizer.pad_token_id,
+                eos_token_id=self.tokenizer.eos_token_id,
+            )
+
+        # Decode only the newly generated tokens
+        generated_tokens = outputs[0, input_length:]
+
+        return self.tokenizer.decode(
+            generated_tokens,
+            skip_special_tokens=True,
+        ).strip()
+
+    def model_string(self) -> str:
+
+        base = self.hf_id
+
+        if self.base_revision:
+            base += f"@{self.base_revision}"
+
+        return (
+            f"{base} + Full QLoRA Adapter "
+            "(4-bit NF4, rank 16)"
+        )
+
+    def notes(self) -> str:
+
+        return (
+            f"adapter: {self.adapter}; "
+            f"device: {self.device}; "
+            f"GPU: {self._torch.cuda.get_device_name(0)}; "
+            f"torch: {self._torch.__version__}; "
+            f"transformers: {self.transformers_version}; "
+            f"peft: {self.peft_version}; "
+            "quantization: 4-bit NF4; "
+            "double quantization: enabled; "
+            "compute dtype: float16; "
+            "training steps: 2166; "
+            "training epochs: 2; "
+            "training samples: 8659"
+        )
+
+
 def make_backend(system: str, **options: Any):
+    if system == "mistral7b-qlora":
+        return MistralQLoRABackend(**options)
     if system == "mistral7b-base":
         return OllamaBackend(**options)
     if system == "flant5":
@@ -286,7 +474,7 @@ def make_backend(system: str, **options: Any):
         from text2sql.bilstm import BiLSTMBackend
 
         return BiLSTMBackend(**options)
-    raise ValueError(f"unknown system {system!r}; expected mistral7b-base, flant5, heuristic or bilstm")
+    raise ValueError(f"unknown system {system!r}; expected mistral7b-base, mistral7b-qlora, flant5, heuristic or bilstm")
 
 
 # --------------------------------------------------------------------------- the run

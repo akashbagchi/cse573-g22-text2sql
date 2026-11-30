@@ -1,0 +1,48 @@
+{
+  "task": "Task 2 - QLoRA Pilot",
+  "status": "completed",
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "gpu": "NVIDIA Tesla T4",
+  "training": {
+    "original_samples": 500,
+    "retained_samples": 464,
+    "skipped_samples": 36,
+    "epochs": 2,
+    "optimizer_steps": 116,
+    "duration_minutes": 29.911268843483334,
+    "peak_gpu_memory_gib": 5.9,
+    "trainable_parameters": 42532864,
+    "trainable_percentage": 0.5834,
+    "first_logged_loss": 1.881056547164917,
+    "last_logged_loss": 0.08747891187667847,
+    "minimum_logged_loss": 0.05600354671478271,
+    "average_training_loss": 0.23583523068448592,
+    "logged_loss_reduction_pct": 95.34947995005655
+  },
+  "evaluation": {
+    "before_qlora": {
+      "total_examples": 50,
+      "sql_extracted": 50,
+      "sql_parsed": 50,
+      "errors": 0,
+      "extraction_rate": 1.0,
+      "parse_rate": 1.0
+    },
+    "after_qlora": {
+      "total_examples": 50,
+      "sql_extracted": 50,
+      "sql_parsed": 50,
+      "errors": 0,
+      "extraction_rate": 1.0,
+      "parse_rate": 1.0
+    }
+  },
+  "limitations": [
+    "Pilot used only 464 training examples.",
+    "36 examples exceeding 1024 tokens were excluded.",
+    "Evaluation was limited to 50 Spider dev examples.",
+    "SQL parse success does not imply execution accuracy.",
+    "Hugging Face baseline may differ from Ollama baseline.",
+    "Exact base model revision has not been confirmed."
+  ]
+}

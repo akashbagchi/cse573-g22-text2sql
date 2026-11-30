@@ -1,0 +1,1034 @@
+{"id": "dev_0000", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0001", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0002", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0003", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0004", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0005", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0006", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0007", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "other_structure", "structures": ["order_by", "limit"]}
+{"id": "dev_0008", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0009", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0010", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0011", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0012", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0013", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0014", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0015", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0016", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "aggregation_grouping", "structures": ["aggregation"]}
+{"id": "dev_0017", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0018", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0019", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0020", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0021", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0022", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0023", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0024", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0025", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0026", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0027", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0028", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_hallucination", "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0029", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_hallucination", "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0030", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0031", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "set_operation"]}
+{"id": "dev_0032", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "set_operation"]}
+{"id": "dev_0033", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0034", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0035", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0036", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0037", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins"]}
+{"id": "dev_0038", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "multiple_joins"]}
+{"id": "dev_0039", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0040", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0041", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0042", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0043", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation", "nested_query", "order_by", "limit"]}
+{"id": "dev_0044", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query", "order_by", "limit"]}
+{"id": "dev_0045", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0046", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0047", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_hallucination", "structures": ["order_by", "limit"]}
+{"id": "dev_0048", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_hallucination", "structures": ["order_by", "limit"]}
+{"id": "dev_0049", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_hallucination", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0050", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_hallucination", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0051", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0052", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0053", "base_ex": 0, "qlora_ex": 0, "base_primary": "condition", "qlora_primary": "condition", "structures": ["join", "multiple_joins", "aggregation"]}
+{"id": "dev_0054", "base_ex": 0, "qlora_ex": 0, "base_primary": "condition", "qlora_primary": "condition", "structures": ["join", "multiple_joins", "aggregation"]}
+{"id": "dev_0055", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_hallucination", "structures": ["aggregation"]}
+{"id": "dev_0056", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "schema_hallucination", "structures": ["aggregation"]}
+{"id": "dev_0057", "base_ex": 0, "qlora_ex": 0, "base_primary": "condition", "qlora_primary": "condition", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0058", "base_ex": 0, "qlora_ex": 0, "base_primary": "condition", "qlora_primary": "condition", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0059", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0060", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0061", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "nested_query"]}
+{"id": "dev_0062", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "nested_query"]}
+{"id": "dev_0063", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0064", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0065", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "nested_query"]}
+{"id": "dev_0066", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "nested_query"]}
+{"id": "dev_0067", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_hallucination", "structures": ["order_by", "limit"]}
+{"id": "dev_0068", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_hallucination", "structures": ["order_by", "limit"]}
+{"id": "dev_0069", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0070", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0071", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_hallucination", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0072", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_hallucination", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0073", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_hallucination", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0074", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_hallucination", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0075", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0076", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0077", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0078", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0079", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0080", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0081", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0082", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0083", "base_ex": 0, "qlora_ex": 0, "base_primary": "condition", "qlora_primary": "condition", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0084", "base_ex": 0, "qlora_ex": 0, "base_primary": "condition", "qlora_primary": "condition", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0085", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0086", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0087", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0088", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0089", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "unexplained", "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0090", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0091", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0092", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0093", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0094", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0095", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "join", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0096", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_hallucination", "qlora_primary": "join", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0097", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0098", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0099", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0100", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0101", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "nested_query", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0102", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "nested_query", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0103", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0104", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0105", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_linking", "structures": ["join", "multiple_joins", "aggregation", "group_by"]}
+{"id": "dev_0106", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation", "group_by"]}
+{"id": "dev_0107", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0108", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0109", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0110", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0111", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_linking", "structures": ["join"]}
+{"id": "dev_0112", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "schema_linking", "structures": ["join"]}
+{"id": "dev_0113", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "aggregation"]}
+{"id": "dev_0114", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "aggregation"]}
+{"id": "dev_0115", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation"]}
+{"id": "dev_0116", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation"]}
+{"id": "dev_0117", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0118", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0119", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0120", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0121", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "join", "structures": ["simple"]}
+{"id": "dev_0122", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "join", "structures": ["simple"]}
+{"id": "dev_0123", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0124", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0125", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0126", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0127", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0128", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0129", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation", "group_by", "having"]}
+{"id": "dev_0130", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation", "group_by", "having"]}
+{"id": "dev_0131", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "join", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0132", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0133", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0134", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_linking", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0135", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0136", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0137", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "aggregation"]}
+{"id": "dev_0138", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "aggregation"]}
+{"id": "dev_0139", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0140", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0141", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0142", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_linking", "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0143", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0144", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0145", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0146", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0147", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0148", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_linking", "structures": ["join", "aggregation"]}
+{"id": "dev_0149", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0150", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0151", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "join", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0152", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_linking", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0153", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0154", "base_ex": 0, "qlora_ex": 0, "base_primary": "condition", "qlora_primary": "nested_query", "structures": ["simple"]}
+{"id": "dev_0155", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0156", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0157", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_linking", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0158", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "schema_linking", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0159", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "nested_query", "order_by", "limit"]}
+{"id": "dev_0160", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "nested_query", "order_by", "limit"]}
+{"id": "dev_0161", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0162", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0163", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0164", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0165", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0166", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0167", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "nested_query", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0168", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0169", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0170", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0171", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0172", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0173", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "set_operation"]}
+{"id": "dev_0174", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "set_operation"]}
+{"id": "dev_0175", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation", "group_by", "having", "set_operation"]}
+{"id": "dev_0176", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation", "group_by", "having", "set_operation"]}
+{"id": "dev_0177", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "aggregation", "group_by", "having", "set_operation"]}
+{"id": "dev_0178", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "aggregation", "group_by", "having", "set_operation"]}
+{"id": "dev_0179", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0180", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "condition", "structures": ["simple"]}
+{"id": "dev_0181", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0182", "base_ex": 0, "qlora_ex": 0, "base_primary": "condition", "qlora_primary": "condition", "structures": ["simple"]}
+{"id": "dev_0183", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0184", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0185", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0186", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0187", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0188", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0189", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0190", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0191", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0192", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0193", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0194", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0195", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0196", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0197", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0198", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0199", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0200", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0201", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0202", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0203", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0204", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0205", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0206", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0207", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0208", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0209", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0210", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0211", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins", "aggregation"]}
+{"id": "dev_0212", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins", "aggregation"]}
+{"id": "dev_0213", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0214", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "condition", "structures": ["join", "aggregation"]}
+{"id": "dev_0215", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0216", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0217", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0218", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0219", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins", "aggregation"]}
+{"id": "dev_0220", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins", "aggregation"]}
+{"id": "dev_0221", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0222", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0223", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0224", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0225", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0226", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0227", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0228", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0229", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "unexplained", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0230", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "unexplained", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0231", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "unexplained", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0232", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "unexplained", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0233", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0234", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0235", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0236", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0237", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0238", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0239", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0240", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0241", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0242", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0243", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0244", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0245", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0246", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0247", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0248", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0249", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0250", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0251", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0252", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0253", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0254", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0255", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0256", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0257", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "nested_query", "structures": ["nested_query", "set_operation"]}
+{"id": "dev_0258", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["nested_query", "set_operation"]}
+{"id": "dev_0259", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0260", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0261", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0262", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0263", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0264", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0265", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0266", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0267", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0268", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0269", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0270", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0271", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0272", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0273", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0274", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0275", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0276", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0277", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0278", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0279", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0280", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0281", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0282", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0283", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0284", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0285", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0286", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0287", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0288", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0289", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0290", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0291", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0292", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0293", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0294", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0295", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0296", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0297", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0298", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0299", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0300", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0301", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0302", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0303", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_linking", "structures": ["simple"]}
+{"id": "dev_0304", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0305", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0306", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0307", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0308", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0309", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0310", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0311", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0312", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0313", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0314", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0315", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0316", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0317", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0318", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0319", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0320", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0321", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0322", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "schema_linking", "structures": ["simple"]}
+{"id": "dev_0323", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0324", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0325", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0326", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0327", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0328", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0329", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0330", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0331", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0332", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0333", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0334", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0335", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "aggregation_grouping", "structures": ["aggregation"]}
+{"id": "dev_0336", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "aggregation_grouping", "structures": ["aggregation"]}
+{"id": "dev_0337", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0338", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0339", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0340", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0341", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0342", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0343", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0344", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0345", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "set_operation"]}
+{"id": "dev_0346", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "set_operation"]}
+{"id": "dev_0347", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0348", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0349", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0350", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0351", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0352", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0353", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins"]}
+{"id": "dev_0354", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "multiple_joins"]}
+{"id": "dev_0355", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0356", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0357", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0358", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0359", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0360", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0361", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0362", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_hallucination", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0363", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_linking", "structures": ["join"]}
+{"id": "dev_0364", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0365", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0366", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0367", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "group_by", "order_by"]}
+{"id": "dev_0368", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by"]}
+{"id": "dev_0369", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0370", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0371", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0372", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0373", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0374", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0375", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0376", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0377", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0378", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0379", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0380", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0381", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0382", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0383", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0384", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0385", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0386", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0387", "base_ex": 0, "qlora_ex": 0, "base_primary": "condition", "qlora_primary": "condition", "structures": ["simple"]}
+{"id": "dev_0388", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "condition", "structures": ["simple"]}
+{"id": "dev_0389", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0390", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0391", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0392", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0393", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0394", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0395", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0396", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0397", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0398", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0399", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins"]}
+{"id": "dev_0400", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins"]}
+{"id": "dev_0401", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins", "order_by"]}
+{"id": "dev_0402", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins", "order_by"]}
+{"id": "dev_0403", "base_ex": 0, "qlora_ex": 1, "base_primary": "condition", "qlora_primary": null, "structures": ["join", "multiple_joins"]}
+{"id": "dev_0404", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins"]}
+{"id": "dev_0405", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0406", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0407", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0408", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0409", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0410", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0411", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0412", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0413", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0414", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0415", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0416", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0417", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0418", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0419", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0420", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0421", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0422", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0423", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0424", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0425", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_linking", "structures": ["join", "aggregation"]}
+{"id": "dev_0426", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0427", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0428", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0429", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0430", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0431", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0432", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0433", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0434", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0435", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0436", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0437", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["aggregation"]}
+{"id": "dev_0438", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["aggregation"]}
+{"id": "dev_0439", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["aggregation"]}
+{"id": "dev_0440", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0441", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0442", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0443", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0444", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0445", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0446", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0447", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_hallucination", "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0448", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_hallucination", "qlora_primary": "join", "structures": ["set_operation"]}
+{"id": "dev_0449", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0450", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0451", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0452", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0453", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0454", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0455", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0456", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0457", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "condition", "structures": ["order_by"]}
+{"id": "dev_0458", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "condition", "structures": ["order_by"]}
+{"id": "dev_0459", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0460", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "aggregation_grouping", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0461", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0462", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0463", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "join", "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0464", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0465", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_hallucination", "structures": ["order_by", "limit"]}
+{"id": "dev_0466", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_hallucination", "structures": ["order_by", "limit"]}
+{"id": "dev_0467", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0468", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["order_by", "limit"]}
+{"id": "dev_0469", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0470", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0471", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0472", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0473", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0474", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0475", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0476", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0477", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0478", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0479", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0480", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0481", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0482", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0483", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0484", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0485", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_hallucination", "structures": ["aggregation"]}
+{"id": "dev_0486", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_hallucination", "structures": ["aggregation"]}
+{"id": "dev_0487", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_hallucination", "qlora_primary": null, "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0488", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0489", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0490", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0491", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0492", "base_ex": 0, "qlora_ex": 1, "base_primary": "other_structure", "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0493", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "schema_linking", "structures": ["simple"]}
+{"id": "dev_0494", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0495", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0496", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0497", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0498", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_linking", "structures": ["join"]}
+{"id": "dev_0499", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation", "group_by", "having"]}
+{"id": "dev_0500", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0501", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0502", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0503", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0504", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0505", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "set_operation"]}
+{"id": "dev_0506", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0507", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0508", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0509", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0510", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0511", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "condition", "structures": ["simple"]}
+{"id": "dev_0512", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "condition", "structures": ["simple"]}
+{"id": "dev_0513", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0514", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_linking", "structures": ["simple"]}
+{"id": "dev_0515", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0516", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0517", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0518", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0519", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0520", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0521", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0522", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_linking", "structures": ["join", "aggregation"]}
+{"id": "dev_0523", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0524", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0525", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0526", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "condition", "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0527", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0528", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0529", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0530", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_hallucination", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0531", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0532", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0533", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0534", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0535", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0536", "base_ex": 0, "qlora_ex": 0, "base_primary": "condition", "qlora_primary": "join", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0537", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0538", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0539", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0540", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0541", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0542", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0543", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0544", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0545", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0546", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0547", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0548", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0549", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0550", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0551", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0552", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0553", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0554", "base_ex": 0, "qlora_ex": 0, "base_primary": "condition", "qlora_primary": "condition", "structures": ["simple"]}
+{"id": "dev_0555", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0556", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0557", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0558", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0559", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0560", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0561", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0562", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0563", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0564", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0565", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0566", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0567", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0568", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0569", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0570", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0571", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0572", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0573", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0574", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0575", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0576", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0577", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0578", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["aggregation"]}
+{"id": "dev_0579", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0580", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0581", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0582", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0583", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["join"]}
+{"id": "dev_0584", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "nested_query", "structures": ["join"]}
+{"id": "dev_0585", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0586", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0587", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0588", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0589", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0590", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0591", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0592", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0593", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0594", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0595", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0596", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0597", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0598", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0599", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0600", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0601", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0602", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0603", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "condition", "structures": ["aggregation"]}
+{"id": "dev_0604", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "condition", "structures": ["aggregation"]}
+{"id": "dev_0605", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0606", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0607", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0608", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0609", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0610", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "condition", "structures": ["join"]}
+{"id": "dev_0611", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0612", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0613", "base_ex": 0, "qlora_ex": 1, "base_primary": "other_structure", "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0614", "base_ex": 0, "qlora_ex": 1, "base_primary": "other_structure", "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0615", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0616", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0617", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0618", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0619", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0620", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0621", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0622", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0623", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0624", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join"]}
+{"id": "dev_0625", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0626", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0627", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0628", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0629", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0630", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0631", "base_ex": 0, "qlora_ex": 0, "base_primary": "condition", "qlora_primary": "condition", "structures": ["simple"]}
+{"id": "dev_0632", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "schema_hallucination", "structures": ["simple"]}
+{"id": "dev_0633", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0634", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0635", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "set_operation"]}
+{"id": "dev_0636", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "set_operation"]}
+{"id": "dev_0637", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0638", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0639", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "condition", "structures": ["simple"]}
+{"id": "dev_0640", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "condition", "structures": ["simple"]}
+{"id": "dev_0641", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0642", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0643", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0644", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0645", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "nested_query", "structures": ["nested_query"]}
+{"id": "dev_0646", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "nested_query", "structures": ["nested_query"]}
+{"id": "dev_0647", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0648", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0649", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0650", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0651", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0652", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0653", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0654", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0655", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0656", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0657", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0658", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0659", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0660", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0661", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0662", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0663", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "order_by"]}
+{"id": "dev_0664", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "order_by"]}
+{"id": "dev_0665", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0666", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0667", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0668", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0669", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0670", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0671", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "order_by"]}
+{"id": "dev_0672", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "order_by"]}
+{"id": "dev_0673", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0674", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0675", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0676", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0677", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0678", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0679", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0680", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0681", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0682", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0683", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0684", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0685", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0686", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0687", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0688", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0689", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0690", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0691", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0692", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0693", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0694", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0695", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0696", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0697", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0698", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "join", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0699", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0700", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0701", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0702", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0703", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "schema_hallucination", "structures": ["simple"]}
+{"id": "dev_0704", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0705", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0706", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0707", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "schema_linking", "structures": ["aggregation"]}
+{"id": "dev_0708", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0709", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["simple"]}
+{"id": "dev_0710", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0711", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0712", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "aggregation_grouping", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0713", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0714", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0715", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0716", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0717", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0718", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0719", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_linking", "structures": ["aggregation"]}
+{"id": "dev_0720", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0721", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0722", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0723", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0724", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0725", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0726", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0727", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0728", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "aggregation_grouping", "structures": ["aggregation"]}
+{"id": "dev_0729", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0730", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0731", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_linking", "structures": ["aggregation"]}
+{"id": "dev_0732", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0733", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0734", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0735", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0736", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0737", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "aggregation"]}
+{"id": "dev_0738", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "aggregation"]}
+{"id": "dev_0739", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "aggregation"]}
+{"id": "dev_0740", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0741", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0742", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0743", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0744", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation", "nested_query", "set_operation"]}
+{"id": "dev_0745", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "aggregation", "nested_query", "set_operation"]}
+{"id": "dev_0746", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "condition", "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0747", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "condition", "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0748", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_linking", "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0749", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_linking", "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0750", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0751", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "nested_query", "structures": ["join", "aggregation"]}
+{"id": "dev_0752", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "condition", "structures": ["join"]}
+{"id": "dev_0753", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0754", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0755", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0756", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0757", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "nested_query", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0758", "base_ex": 0, "qlora_ex": 1, "base_primary": "condition", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0759", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "nested_query", "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0760", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "nested_query", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0761", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "order_by", "limit"]}
+{"id": "dev_0762", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0763", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0764", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0765", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0766", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0767", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "join", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0768", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "condition", "structures": ["join"]}
+{"id": "dev_0769", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "condition", "structures": ["join"]}
+{"id": "dev_0770", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "schema_linking", "structures": ["join", "aggregation"]}
+{"id": "dev_0771", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_linking", "qlora_primary": "schema_linking", "structures": ["join", "aggregation"]}
+{"id": "dev_0772", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0773", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0774", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0775", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0776", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0777", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0778", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["set_operation"]}
+{"id": "dev_0779", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["set_operation"]}
+{"id": "dev_0780", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "nested_query", "structures": ["simple"]}
+{"id": "dev_0781", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "nested_query", "structures": ["simple"]}
+{"id": "dev_0782", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["set_operation"]}
+{"id": "dev_0783", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["set_operation"]}
+{"id": "dev_0784", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "nested_query"]}
+{"id": "dev_0785", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "nested_query"]}
+{"id": "dev_0786", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_linking", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0787", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_linking", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0788", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_hallucination", "structures": ["order_by", "limit"]}
+{"id": "dev_0789", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_hallucination", "structures": ["order_by", "limit"]}
+{"id": "dev_0790", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0791", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0792", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0793", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0794", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "group_by", "nested_query"]}
+{"id": "dev_0795", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "nested_query"]}
+{"id": "dev_0796", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0797", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0798", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "syntax_execution", "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0799", "base_ex": 0, "qlora_ex": 1, "base_primary": "condition", "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0800", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0801", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0802", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0803", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0804", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0805", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0806", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0807", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0808", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0809", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0810", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "condition", "structures": ["aggregation"]}
+{"id": "dev_0811", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "condition", "structures": ["aggregation"]}
+{"id": "dev_0812", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0813", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0814", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0815", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0816", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "join", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0817", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0818", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "nested_query", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0819", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "nested_query", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0820", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "nested_query", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0821", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "group_by"]}
+{"id": "dev_0822", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0823", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0824", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0825", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0826", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0827", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0828", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0829", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0830", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0831", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0832", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0833", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0834", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0835", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0836", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0837", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_0838", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0839", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0840", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0841", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0842", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0843", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0844", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0845", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0846", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0847", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0848", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0849", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0850", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by"]}
+{"id": "dev_0851", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by"]}
+{"id": "dev_0852", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0853", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0854", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0855", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_0856", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0857", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0858", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0859", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0860", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0861", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0862", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0863", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0864", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0865", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0866", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0867", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0868", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0869", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0870", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0871", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0872", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0873", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0874", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0875", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0876", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0877", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0878", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0879", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0880", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0881", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by", "having"]}
+{"id": "dev_0882", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0883", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0884", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0885", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0886", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0887", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0888", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0889", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0890", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins"]}
+{"id": "dev_0891", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "multiple_joins"]}
+{"id": "dev_0892", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0893", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "aggregation"]}
+{"id": "dev_0894", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0895", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0896", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "set_operation"]}
+{"id": "dev_0897", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "set_operation"]}
+{"id": "dev_0898", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["set_operation"]}
+{"id": "dev_0899", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "nested_query", "structures": ["set_operation"]}
+{"id": "dev_0900", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0901", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["join", "multiple_joins", "set_operation"]}
+{"id": "dev_0902", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0903", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_0904", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0905", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_0906", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0907", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0908", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0909", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "join", "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0910", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0911", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0912", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0913", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation"]}
+{"id": "dev_0914", "base_ex": 0, "qlora_ex": 1, "base_primary": "aggregation_grouping", "qlora_primary": null, "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0915", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0916", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0917", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0918", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0919", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_0920", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0921", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0922", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "aggregation", "group_by", "having", "set_operation"]}
+{"id": "dev_0923", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having", "set_operation"]}
+{"id": "dev_0924", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["aggregation", "group_by", "having", "nested_query"]}
+{"id": "dev_0925", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["aggregation", "group_by", "having", "nested_query"]}
+{"id": "dev_0926", "base_ex": 1, "qlora_ex": 0, "base_primary": null, "qlora_primary": "unexplained", "structures": ["set_operation"]}
+{"id": "dev_0927", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "unexplained", "structures": ["set_operation"]}
+{"id": "dev_0928", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_hallucination", "qlora_primary": "join", "structures": ["join", "set_operation"]}
+{"id": "dev_0929", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "set_operation"]}
+{"id": "dev_0930", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0931", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0932", "base_ex": 0, "qlora_ex": 0, "base_primary": "schema_hallucination", "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0933", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_hallucination", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0934", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0935", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0936", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0937", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0938", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0939", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0940", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0941", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "multiple_joins", "aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_0942", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0943", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_0944", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "join", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0945", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "join", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0946", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0947", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0948", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0949", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0950", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_linking", "structures": ["join"]}
+{"id": "dev_0951", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_linking", "structures": ["join"]}
+{"id": "dev_0952", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0953", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0954", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "group_by", "nested_query", "order_by", "limit"]}
+{"id": "dev_0955", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "schema_linking", "structures": ["join", "aggregation", "group_by", "nested_query", "order_by", "limit"]}
+{"id": "dev_0956", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0957", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0958", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0959", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_0960", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "nested_query", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0961", "base_ex": 0, "qlora_ex": 0, "base_primary": "nested_query", "qlora_primary": "nested_query", "structures": ["join", "aggregation", "nested_query"]}
+{"id": "dev_0962", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0963", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0964", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0965", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0966", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0967", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0968", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0969", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0970", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0971", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0972", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0973", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0974", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0975", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0976", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0977", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_0978", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0979", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0980", "base_ex": 0, "qlora_ex": 1, "base_primary": "schema_linking", "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0981", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0982", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0983", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "nested_query"]}
+{"id": "dev_0984", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0985", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0986", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0987", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0988", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0989", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0990", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0991", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0992", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_0993", "base_ex": 0, "qlora_ex": 0, "base_primary": "syntax_execution", "qlora_primary": "schema_hallucination", "structures": ["aggregation"]}
+{"id": "dev_0994", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0995", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_0996", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_hallucination", "structures": ["simple"]}
+{"id": "dev_0997", "base_ex": 0, "qlora_ex": 0, "base_primary": "join", "qlora_primary": "schema_hallucination", "structures": ["simple"]}
+{"id": "dev_0998", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins"]}
+{"id": "dev_0999", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "multiple_joins"]}
+{"id": "dev_1000", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_1001", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_1002", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_1003", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by"]}
+{"id": "dev_1004", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_1005", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_1006", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_1007", "base_ex": 0, "qlora_ex": 1, "base_primary": "condition", "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_1008", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_1009", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["simple"]}
+{"id": "dev_1010", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_1011", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["order_by", "limit"]}
+{"id": "dev_1012", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_1013", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_1014", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_1015", "base_ex": 0, "qlora_ex": 1, "base_primary": "join", "qlora_primary": null, "structures": ["aggregation", "group_by", "order_by", "limit"]}
+{"id": "dev_1016", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_1017", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["aggregation", "group_by"]}
+{"id": "dev_1018", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_1019", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_1020", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_1021", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_1022", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_1023", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by", "having"]}
+{"id": "dev_1024", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_1025", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join", "aggregation", "group_by"]}
+{"id": "dev_1026", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_1027", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["nested_query"]}
+{"id": "dev_1028", "base_ex": 0, "qlora_ex": 1, "base_primary": "syntax_execution", "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_1029", "base_ex": 0, "qlora_ex": 1, "base_primary": "condition", "qlora_primary": null, "structures": ["set_operation"]}
+{"id": "dev_1030", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["aggregation"]}
+{"id": "dev_1031", "base_ex": 1, "qlora_ex": 1, "base_primary": null, "qlora_primary": null, "structures": ["join"]}
+{"id": "dev_1032", "base_ex": 0, "qlora_ex": 0, "base_primary": "aggregation_grouping", "qlora_primary": "aggregation_grouping", "structures": ["join", "group_by"]}
+{"id": "dev_1033", "base_ex": 0, "qlora_ex": 1, "base_primary": "nested_query", "qlora_primary": null, "structures": ["set_operation"]}

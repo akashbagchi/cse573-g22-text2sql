@@ -130,15 +130,16 @@
       "ex_on_repaired": 0.35294117647058826
     },
     "gate_error_types": {
-      "comma_for_and": 34,
+      "comma_for_and": 30,
       "misattributed_attribute": 13,
-      "sql_in_trc": 12,
       "variable_binding": 11,
       "unknown_relation": 11,
+      "sql_in_trc": 10,
+      "malformed_binding": 6,
       "binding_in_or": 3,
-      "unclosed": 2,
-      "other_parse": 2,
-      "hallucinated_attribute": 1
+      "unclosed": 3,
+      "hallucinated_attribute": 1,
+      "other_parse": 1
     },
     "primary_categories": {
       "direct": {
@@ -352,15 +353,16 @@
       "ex_on_repaired": 0.35294117647058826
     },
     "gate_error_types": {
-      "comma_for_and": 34,
-      "sql_in_trc": 16,
+      "comma_for_and": 30,
+      "sql_in_trc": 13,
       "misattributed_attribute": 13,
       "variable_binding": 12,
       "unknown_relation": 11,
-      "other_parse": 3,
+      "malformed_binding": 8,
       "binding_in_or": 3,
+      "unclosed": 3,
       "hallucinated_attribute": 2,
-      "unclosed": 2
+      "other_parse": 1
     },
     "primary_categories": {
       "direct": {
@@ -576,10 +578,10 @@
       "ex_on_repaired": null
     },
     "gate_error_types": {
-      "sql_in_trc": 4,
+      "sql_in_trc": 3,
+      "malformed_binding": 2,
       "variable_binding": 1,
-      "hallucinated_attribute": 1,
-      "other_parse": 1
+      "hallucinated_attribute": 1
     },
     "primary_categories": {
       "direct": {
@@ -604,5 +606,97 @@
       "dev_0038",
       "dev_0077"
     ]
+  },
+  "fewshot_control": {
+    "held_out": {
+      "n": 244,
+      "zero_shot": {
+        "em": 0.5122950819672131,
+        "ex": 0.6557377049180327,
+        "val": 0.9344262295081968
+      },
+      "few_shot": {
+        "em": 0.45081967213114754,
+        "ex": 0.6065573770491803,
+        "val": 0.8934426229508197
+      },
+      "trc": {
+        "em": 0.46311475409836067,
+        "ex": 0.48360655737704916,
+        "val": 0.6352459016393442,
+        "cov": 0.6352459016393442
+      },
+      "paired_ex": {
+        "trc_vs_few_shot": {
+          "n": 244,
+          "both": 89,
+          "only_trc": 29,
+          "only_direct": 59,
+          "neither": 67,
+          "mcnemar_p": 0.001824028645627199
+        },
+        "trc_vs_few_shot_on_passed": {
+          "n": 155,
+          "both": 89,
+          "only_trc": 29,
+          "only_direct": 14,
+          "neither": 23,
+          "mcnemar_p": 0.03153949735315109
+        },
+        "few_shot_vs_zero_shot": {
+          "n": 244,
+          "both": 130,
+          "only_trc": 18,
+          "only_direct": 30,
+          "neither": 66,
+          "mcnemar_p": 0.11140289106101875
+        }
+      }
+    },
+    "all": {
+      "n": 259,
+      "zero_shot": {
+        "em": 0.5019305019305019,
+        "ex": 0.640926640926641,
+        "val": 0.918918918918919
+      },
+      "few_shot": {
+        "em": 0.4362934362934363,
+        "ex": 0.5907335907335908,
+        "val": 0.8803088803088803
+      },
+      "trc": {
+        "em": 0.4671814671814672,
+        "ex": 0.4826254826254826,
+        "val": 0.6293436293436293,
+        "cov": 0.6293436293436293
+      },
+      "paired_ex": {
+        "trc_vs_few_shot": {
+          "n": 259,
+          "both": 92,
+          "only_trc": 33,
+          "only_direct": 61,
+          "neither": 73,
+          "mcnemar_p": 0.005078435812829811
+        },
+        "trc_vs_few_shot_on_passed": {
+          "n": 163,
+          "both": 92,
+          "only_trc": 33,
+          "only_direct": 14,
+          "neither": 24,
+          "mcnemar_p": 0.007942726509483578
+        },
+        "few_shot_vs_zero_shot": {
+          "n": 259,
+          "both": 134,
+          "only_trc": 19,
+          "only_direct": 32,
+          "neither": 74,
+          "mcnemar_p": 0.09191454981585423
+        }
+      }
+    }
   }
 }
