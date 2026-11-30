@@ -1,5 +1,6 @@
-# Spider data is large and fetched by scripts/download_spider.py
-data/
+# Spider data is large and fetched by scripts/download_spider.py (data/README.md is tracked)
+data/*
+!data/README.md
 
 # Per-run model output
 runs/
@@ -22,3 +23,4 @@ misc/
 
 # Run folders shared outside git (Drive), unpacked at the repo root
 /*_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*/
+.claude/launch.json

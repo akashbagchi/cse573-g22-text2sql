@@ -1,6 +1,61 @@
 # cse573-g22-text2sql
 
-Repository for Group 22's CSE573 Semantic Web Mining Project — Text2SQL
+Repository for Group 22's CSE573 Semantic Web Mining Project: **Failure-Aware Text2SQL: Fine-Tuning and Tuple Relational Calculus for Improved SQL Generation**. Akshaya Nadathur, Akash Bagchi, Bruce Dong, Darren Ferrao.
+
+The project answers three questions on Spider:
+- **RQ1:** how classical and modern Text-to-SQL systems fail, broken down by SQL structure.
+- **RQ2:** which failure categories QLoRA fine-tuning fixes.
+- **RQ3:** whether a Tuple Relational Calculus (TRC) intermediate step beats direct SQL generation.
+
+### Repository layout
+
+| Part | Where | What |
+| --- | --- | --- |
+| **CODE** | `text2sql/` | the library: data loading, SQL runner, evaluator, failure labeler, the heuristic / BiLSTM / FLAN-T5 / Mistral / QLoRA backends, the TRC language (`text2sql/trc/`) and pipeline, the RQ analyses |
+| | `scripts/` | command-line entry points: download, prepare, train, run inference, evaluate, analyses, figures |
+| | `app/` | the demo app (`app/streamlit_app.py`) |
+| | `text2sql/notebooks/` | the QLoRA training and inference notebooks (Colab) |
+| | `tests/` | unit and end-to-end tests (`pytest`) |
+| **DATA** | `data/` | Spider and the tagged splits; not in git, recreated by two scripts (see [`data/README.md`](data/README.md)) |
+| | `reports/trc_subset/`, `reports/trc_gold/` | the frozen TRC subset and the hand-written gold TRC |
+| **EVALUATIONS** | `reports/rq1/`, `reports/rq2/`, `reports/rq3/` | tables, metrics, hand checks and written findings for each research question |
+| | `reports/demo/predictions.jsonl` | every system's prediction and score for each dev question |
+| | `reports/figures/` | the result charts (PNG) |
+| | `experiments/` | QLoRA pilot and full-training logs, configs and the base-vs-QLoRA comparison |
+| | `docs/` | the TRC language spec and the TRC prompt development notes |
+
+### Results at a glance
+
+| System (Spider dev) | EX | EM | VAL |
+| --- | --: | --: | --: |
+| Heuristic (rules) | 46.7 | 39.7 | 100.0 |
+| BiLSTM seq2seq | 7.2 | 4.2 | 28.2 |
+| FLAN-T5 (text-to-SQL checkpoint) | 50.4 | 48.4 | 63.2 |
+| Mistral-7B, zero-shot (Ollama) | 55.3 | 27.3 | 81.8 |
+| Mistral-7B base, 4-bit (HF) | 58.1 | 30.7 | 84.8 |
+| Mistral-7B + QLoRA | 75.0 | 70.2 | 90.7 |
+
+On the 244 held-out TRC questions, Mistral-7B scores 65.6% EX with zero-shot direct SQL, 60.7% with 8-shot direct SQL, 48.4% with TRC → SQL (63.5% of TRCs pass the gates) and 78.7% with QLoRA. The findings are in `reports/rq*/findings.md` and the charts in `reports/figures/`.
+
+### Demo
+
+```bash
+uv pip install --python .venv/bin/python -e '.[demo]'
+.venv/bin/streamlit run app/streamlit_app.py        # Windows: .venv\Scripts\streamlit run app\streamlit_app.py
+```
+
+The app has four pages:
+- **Question explorer:** every system's SQL for any dev question side by side, with result rows, failure category and, on the TRC subset, each TRC try and the gate that stopped it.
+- **Ask a new question:** live answers. The heuristic always answers; Mistral direct SQL and Text → TRC → SQL answer when Ollama is serving `mistral`.
+- **TRC playground:** edit TRC and watch gates G1–G4 and the translation.
+- **Results dashboard:** interactive RQ1–RQ3 charts.
+
+It works offline once Spider is downloaded. To rebuild its data and the slide figures after new runs:
+
+```bash
+.venv/bin/python scripts/build_demo_data.py   # reports/demo/predictions.jsonl (needs the scored runs/)
+.venv/bin/python scripts/make_figures.py      # reports/figures/*.png
+```
 
 ### Data Setup
 

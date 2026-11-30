@@ -19,6 +19,8 @@ dev = ["pytest>=8"]
 infer = ["transformers>=4.40", "torch>=2.2", "sentencepiece>=0.2"]
 # Only for the BiLSTM baseline (scripts/train_bilstm.py, --system bilstm). Same torch note as above.
 bilstm = ["torch>=2.2", "numpy>=1.24"]
+# The demo app (app/streamlit_app.py) and the slide figures (scripts/make_figures.py).
+demo = ["streamlit>=1.30", "pandas>=2", "matplotlib>=3.8"]
 
 [build-system]
 requires = ["setuptools>=68"]
