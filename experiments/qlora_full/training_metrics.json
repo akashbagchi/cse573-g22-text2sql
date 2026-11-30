@@ -1,0 +1,18 @@
+{
+  "train_runtime": 19868.4667,
+  "train_samples_per_second": 0.831,
+  "train_steps_per_second": 0.104,
+  "total_flos": 3.90636223213142e+17,
+  "train_loss": 0.08140279025575083,
+  "epoch": 2.0,
+  "gpu": "NVIDIA L4",
+  "resumed_from": "/content/drive/MyDrive/Text2SQL/qlora_full/checkpoints/checkpoint-100",
+  "resume_step": 100,
+  "global_step": 2166,
+  "training_samples": 8659,
+  "session_start_time": "2026-11-29T09:02:47.803034-07:00",
+  "session_finish_time": "2026-11-29T14:34:05.993594-07:00",
+  "session_elapsed_seconds": 19878.190557137998,
+  "session_elapsed_hours": 5.521719599204999,
+  "peak_gpu_memory_gib": 8.080008506774902
+}

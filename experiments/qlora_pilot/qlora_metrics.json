@@ -1,0 +1,8 @@
+{
+  "total_examples": 50,
+  "sql_extracted": 50,
+  "sql_parsed": 50,
+  "errors": 0,
+  "extraction_rate": 1.0,
+  "parse_rate": 1.0
+}

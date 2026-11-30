@@ -1,0 +1,46 @@
+{
+  "system": "mistral7b-qlora",
+  "run_id": "mistral7b-qlora_2026-11-29_full-230023",
+  "split": "dev",
+  "gpu": "NVIDIA L4",
+  "total_examples": 1034,
+  "sequential_examples": 576,
+  "batched_examples": 458,
+  "initial_batch_size": 16,
+  "final_batch_size": 16,
+  "batch_session_elapsed_seconds": 357.72987889499973,
+  "batch_session_elapsed_minutes": 5.9621646482499955,
+  "batch_seconds_per_example": 0.7810696045742352,
+  "batch_examples_per_second": 1.2802956281279243,
+  "status_counts": {
+    "ok": 1034
+  },
+  "peak_gpu_memory_gib": 8.859432697296143,
+  "start_time": "2026-11-29T16:50:15.512962-07:00",
+  "finish_time": "2026-11-29T16:56:13.242870-07:00",
+  "benchmark": [
+    {
+      "batch_size": 8,
+      "samples": 32,
+      "elapsed_seconds": 54.01899840899978,
+      "seconds_per_example": 1.688093700281243,
+      "examples_per_second": 0.5923841785757485,
+      "speedup": 2.652215039517109,
+      "identical_predictions": 32,
+      "extraction_success": 32,
+      "peak_gpu_memory_gib": 6.4521708488464355
+    },
+    {
+      "batch_size": 16,
+      "samples": 32,
+      "elapsed_seconds": 42.28474052999991,
+      "seconds_per_example": 1.3213981415624971,
+      "examples_per_second": 0.7567741837577753,
+      "speedup": 3.388219915843015,
+      "identical_predictions": 32,
+      "extraction_success": 32,
+      "peak_gpu_memory_gib": 8.76750373840332
+    }
+  ],
+  "latency_note": "Sequential latency is measured per request. Batched latency is amortized per example."
+}

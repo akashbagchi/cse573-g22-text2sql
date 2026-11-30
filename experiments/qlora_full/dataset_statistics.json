@@ -1,0 +1,59 @@
+{
+  "train_examples": 8659,
+  "dev_examples": 1034,
+  "train_databases": 146,
+  "dev_databases": 20,
+  "missing_dev_databases": 0,
+  "token_length": {
+    "min": 137,
+    "max": 3472,
+    "mean": 525.3738306963853,
+    "median": 443.0,
+    "p95": 1069.0,
+    "p99": 1642.42
+  },
+  "sequence_length_comparison": [
+    {
+      "max_length": 512,
+      "retained": 5290,
+      "skipped": 3369,
+      "coverage_pct": 61.09250490818802
+    },
+    {
+      "max_length": 1024,
+      "retained": 8120,
+      "skipped": 539,
+      "coverage_pct": 93.77526273241715
+    },
+    {
+      "max_length": 1536,
+      "retained": 8495,
+      "skipped": 164,
+      "coverage_pct": 98.1060168610694
+    },
+    {
+      "max_length": 2048,
+      "retained": 8577,
+      "skipped": 82,
+      "coverage_pct": 99.0530084305347
+    },
+    {
+      "max_length": 3072,
+      "retained": 8577,
+      "skipped": 82,
+      "coverage_pct": 99.0530084305347
+    },
+    {
+      "max_length": 4096,
+      "retained": 8659,
+      "skipped": 0,
+      "coverage_pct": 100.0
+    },
+    {
+      "max_length": 8192,
+      "retained": 8659,
+      "skipped": 0,
+      "coverage_pct": 100.0
+    }
+  ]
+}
