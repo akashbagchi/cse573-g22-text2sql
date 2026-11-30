@@ -1,0 +1,9 @@
+# Demo app settings (app/streamlit_app.py)
+[client]
+toolbarMode = "viewer"     # no Deploy button or developer prompts during the demo
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
