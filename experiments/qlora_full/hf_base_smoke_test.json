@@ -1,0 +1,222 @@
+[
+  {
+    "id": "dev_0000",
+    "db_id": "concert_singer",
+    "question": "How many singers do we have?",
+    "gold_sql": "SELECT count(*) FROM singer",
+    "base_sql": "SELECT COUNT(DISTINCT singer.Singer_ID) FROM singer",
+    "qlora_sql": "SELECT count(*) FROM singer",
+    "base_raw_output": "SELECT COUNT(DISTINCT singer.Singer_ID) FROM singer;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0001",
+    "db_id": "concert_singer",
+    "question": "What is the total number of singers?",
+    "gold_sql": "SELECT count(*) FROM singer",
+    "base_sql": "SELECT COUNT(DISTINCT singer.Singer_ID) FROM singer",
+    "qlora_sql": "SELECT count(*) FROM singer",
+    "base_raw_output": "SELECT COUNT(DISTINCT singer.Singer_ID) FROM singer;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0002",
+    "db_id": "concert_singer",
+    "question": "Show name, country, age for all singers ordered by age from the oldest to the youngest.",
+    "gold_sql": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+    "base_sql": "SELECT singer.Name, singer.Country, singer.Age FROM singer ORDER BY singer.Age DESC",
+    "qlora_sql": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+    "base_raw_output": "SELECT singer.Name, singer.Country, singer.Age FROM singer ORDER BY singer.Age DESC;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0003",
+    "db_id": "concert_singer",
+    "question": "What are the names, countries, and ages for every singer in descending order of age?",
+    "gold_sql": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+    "base_sql": "SELECT singer.Name, singer.Country, singer.Age\nFROM singer\nORDER BY singer.Age DESC",
+    "qlora_sql": "SELECT Name ,  Country ,  Age FROM singer ORDER BY Age DESC",
+    "base_raw_output": "SELECT singer.Name, singer.Country, singer.Age\nFROM singer\nORDER BY singer.Age DESC;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0004",
+    "db_id": "concert_singer",
+    "question": "What is the average, minimum, and maximum age of all singers from France?",
+    "gold_sql": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'",
+    "base_sql": "SELECT AVG(singer.Age), MIN(singer.Age), MAX(singer.Age)\nFROM singer\nWHERE singer.Country = 'France'",
+    "qlora_sql": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  \"France\"",
+    "base_raw_output": "SELECT AVG(singer.Age), MIN(singer.Age), MAX(singer.Age)\nFROM singer\nWHERE singer.Country = 'France';",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0005",
+    "db_id": "concert_singer",
+    "question": "What is the average, minimum, and maximum age for all French singers?",
+    "gold_sql": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'",
+    "base_sql": "SELECT AVG(singer.Age), MIN(singer.Age), MAX(singer.Age)\nFROM singer\nWHERE singer.Country = 'France'",
+    "qlora_sql": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  \"France\"",
+    "base_raw_output": "SELECT AVG(singer.Age), MIN(singer.Age), MAX(singer.Age)\nFROM singer\nWHERE singer.Country = 'France';",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0006",
+    "db_id": "concert_singer",
+    "question": "Show the name and the release year of the song by the youngest singer.",
+    "gold_sql": "SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1",
+    "base_sql": "SELECT singer.Name, singer.Song_release_year\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nORDER BY singer.Age ASC\nLIMIT 1",
+    "qlora_sql": "SELECT Song_Name ,  Song_release_year FROM singer ORDER BY Age ASC LIMIT 1",
+    "base_raw_output": "SELECT singer.Name, singer.Song_release_year\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nORDER BY singer.Age ASC\nLIMIT 1;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0007",
+    "db_id": "concert_singer",
+    "question": "What are the names and release years for all the songs of the youngest singer?",
+    "gold_sql": "SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1",
+    "base_sql": "SELECT singer.Song_Name, singer.Song_release_year\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nWHERE singer.Age = (SELECT MIN(Age) FROM singer)\nORDER BY singer.Age ASC, singer.Song_release_year ASC",
+    "qlora_sql": "SELECT Song_Name ,  Song_release_year FROM singer ORDER BY Age DESC LIMIT 1",
+    "base_raw_output": "SELECT singer.Song_Name, singer.Song_release_year\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nWHERE singer.Age = (SELECT MIN(Age) FROM singer)\nORDER BY singer.Age ASC, singer.Song_release_year ASC;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0008",
+    "db_id": "concert_singer",
+    "question": "What are all distinct countries where singers above age 20 are from?",
+    "gold_sql": "SELECT DISTINCT country FROM singer WHERE age  >  20",
+    "base_sql": "SELECT DISTINCT singer.Country\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nWHERE singer.Age > 20",
+    "qlora_sql": "SELECT DISTINCT Country FROM singer WHERE Age  >  20",
+    "base_raw_output": "SELECT DISTINCT singer.Country\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nWHERE singer.Age > 20;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0009",
+    "db_id": "concert_singer",
+    "question": "What are  the different countries with singers above age 20?",
+    "gold_sql": "SELECT DISTINCT country FROM singer WHERE age  >  20",
+    "base_sql": "SELECT DISTINCT singer.Country\nFROM singer\nWHERE singer.Age > 20",
+    "qlora_sql": "SELECT DISTINCT Country FROM singer WHERE Age  >  20",
+    "base_raw_output": "SELECT DISTINCT singer.Country\nFROM singer\nWHERE singer.Age > 20;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0010",
+    "db_id": "concert_singer",
+    "question": "Show all countries and the number of singers in each country.",
+    "gold_sql": "SELECT country ,  count(*) FROM singer GROUP BY country",
+    "base_sql": "SELECT Country, COUNT(*) as Number_of_Singers FROM singer GROUP BY Country",
+    "qlora_sql": "SELECT Country ,  COUNT(*) FROM singer GROUP BY Country",
+    "base_raw_output": "SELECT Country, COUNT(*) as Number_of_Singers FROM singer GROUP BY Country;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0011",
+    "db_id": "concert_singer",
+    "question": "How many singers are from each country?",
+    "gold_sql": "SELECT country ,  count(*) FROM singer GROUP BY country",
+    "base_sql": "SELECT Country, COUNT(*) as Number_of_Singers\nFROM singer\nGROUP BY Country",
+    "qlora_sql": "SELECT Country ,  COUNT(*) FROM singer GROUP BY Country",
+    "base_raw_output": "SELECT Country, COUNT(*) as Number_of_Singers\nFROM singer\nGROUP BY Country;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0012",
+    "db_id": "concert_singer",
+    "question": "List all song names by singers above the average age.",
+    "gold_sql": "SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer)",
+    "base_sql": "SELECT singer.Song_Name\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nWHERE singer.Age > (SELECT Average FROM stadium WHERE Stadium_ID = concert.Stadium_ID)",
+    "qlora_sql": "SELECT Song_Name FROM singer WHERE Age  >  (SELECT avg(Age) FROM singer)",
+    "base_raw_output": "SELECT singer.Song_Name\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nWHERE singer.Age > (SELECT Average FROM stadium WHERE Stadium_ID = concert.Stadium_ID);",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0013",
+    "db_id": "concert_singer",
+    "question": "What are all the song names by singers who are older than average?",
+    "gold_sql": "SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer)",
+    "base_sql": "SELECT singer.Song_Name\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nJOIN concert ON singer_in_concert.concert_ID = concert.concert_ID\nLEFT JOIN (\n  SELECT Stadium_ID, AVG(Age) AS Average_Age\n  FROM singer\n  GROUP BY Stadium_ID\n) AS Averages ON singer.Stadium_ID = Averages.Stadium_ID AND singer.Age > Averages.Average_Age",
+    "qlora_sql": "SELECT Song_Name FROM singer WHERE Age  >  (SELECT avg(Age) FROM singer)",
+    "base_raw_output": "SELECT singer.Song_Name\nFROM singer\nJOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID\nJOIN concert ON singer_in_concert.concert_ID = concert.concert_ID\nLEFT JOIN (\n  SELECT Stadium_ID, AVG(Age) AS Average_Age\n  FROM singer\n  GROUP BY Stadium_ID\n) AS Averages ON singer.Stadium_ID = Averages.Stadium_ID AND singer.Age > Averages.Average_Age;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0014",
+    "db_id": "concert_singer",
+    "question": "Show location and name for all stadiums with a capacity between 5000 and 10000.",
+    "gold_sql": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+    "base_sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+    "qlora_sql": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+    "base_raw_output": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0015",
+    "db_id": "concert_singer",
+    "question": "What are the locations and names of all stations with capacity between 5000 and 10000?",
+    "gold_sql": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+    "base_sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+    "qlora_sql": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+    "base_raw_output": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0016",
+    "db_id": "concert_singer",
+    "question": "What is the maximum capacity and the average of all stadiums ?",
+    "gold_sql": "select max(capacity), average from stadium",
+    "base_sql": "SELECT Max(Capacity) as Max_Capacity, Average(Capacity) as Average_Capacity FROM stadium",
+    "qlora_sql": "SELECT max(capacity) ,  avg(capacity) FROM stadium",
+    "base_raw_output": "SELECT Max(Capacity) as Max_Capacity, Average(Capacity) as Average_Capacity FROM stadium;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0017",
+    "db_id": "concert_singer",
+    "question": "What is the average and maximum capacities for all stadiums ?",
+    "gold_sql": "select avg(capacity) ,  max(capacity) from stadium",
+    "base_sql": "SELECT AVG(Capacity) AS Average, MAX(Capacity) AS Maximum FROM stadium",
+    "qlora_sql": "SELECT avg(capacity) ,  max(capacity) FROM stadium",
+    "base_raw_output": "SELECT AVG(Capacity) AS Average, MAX(Capacity) AS Maximum FROM stadium;",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0018",
+    "db_id": "concert_singer",
+    "question": "What is the name and capacity for the stadium with highest average attendance?",
+    "gold_sql": "SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1",
+    "base_sql": "SELECT Name, Capacity FROM stadium\nWHERE Stadium_ID = (\n  SELECT stadium.Stadium_ID\n  FROM stadium\n  JOIN (\n    SELECT concert_ID, AVG(COUNT(*)) as Avg_Attendance\n    FROM singer_in_concert\n    GROUP BY concert_ID\n  ) as Avg_Attendance\n  ON stadium.Stadium_ID = Avg_Attendance.concert_ID\n  ORDER BY Avg_Attendance.Avg_Attendance DESC\n  LIMIT 1\n)",
+    "qlora_sql": "SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1",
+    "base_raw_output": "SELECT Name, Capacity FROM stadium\nWHERE Stadium_ID = (\n  SELECT stadium.Stadium_ID\n  FROM stadium\n  JOIN (\n    SELECT concert_ID, AVG(COUNT(*)) as Avg_Attendance\n    FROM singer_in_concert\n    GROUP BY concert_ID\n  ) as Avg_Attendance\n  ON stadium.Stadium_ID = Avg_Attendance.concert_ID\n  ORDER BY Avg_Attendance.Avg_Attendance DESC\n  LIMIT 1\n);",
+    "parse_valid": true,
+    "identical": false
+  },
+  {
+    "id": "dev_0019",
+    "db_id": "concert_singer",
+    "question": "What is the name and capacity for the stadium with the highest average attendance?",
+    "gold_sql": "SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1",
+    "base_sql": "SELECT Name, Capacity FROM stadium\nJOIN (\n  SELECT Stadium_ID, AVG(COUNT(*)) AS Average_Attendance\n  FROM singer_in_concert\n  GROUP BY Stadium_ID\n) AS AvgAttendance\nON stadium.Stadium_ID = AvgAttendance.Stadium_ID\nORDER BY Average_Attendance DESC\nLIMIT 1",
+    "qlora_sql": "SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1",
+    "base_raw_output": "SELECT Name, Capacity FROM stadium\nJOIN (\n  SELECT Stadium_ID, AVG(COUNT(*)) AS Average_Attendance\n  FROM singer_in_concert\n  GROUP BY Stadium_ID\n) AS AvgAttendance\nON stadium.Stadium_ID = AvgAttendance.Stadium_ID\nORDER BY Average_Attendance DESC\nLIMIT 1;",
+    "parse_valid": true,
+    "identical": false
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "total_examples": 1034,
+  "both_correct": 541,
+  "fixed": 235,
+  "regression": 60,
+  "both_incorrect": 198,
+  "base_correct": 601,
+  "qlora_correct": 776,
+  "base_failed": 433,
+  "qlora_failed": 258,
+  "net_correct_gain": 175,
+  "fix_rate": 0.5427251732101617,
+  "regression_rate": 0.09983361064891846,
+  "base_execution_accuracy": 0.5812379110251451,
+  "qlora_execution_accuracy": 0.7504835589941973,
+  "execution_accuracy_gain_pp": 16.924564796905223,
+  "mcnemar_exact_p_value": 1.2348162178673972e-25
+}
